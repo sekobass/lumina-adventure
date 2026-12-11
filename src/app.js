@@ -1,28 +1,28 @@
-import {adventureRules as rules} from './data/gameplay.js?v=0.3';
-import {prepareExpedition,encounterIds,encounterNames,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward} from './expedition.js?v=0.3';
+import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.4';
+import {adventureRules as rules} from './data/gameplay.js?v=0.4';
+import {prepareExpedition,encounterIds,encounterNames,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.4';
 import {
   art,regions,byId,items,stages,starters,equipment,subjects,elementNames,roleNames,saveKey,newGame,teamById,
-  lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,summon,equip,upgrade,train,retryQuestions,grantXp,linksFor,linkDirections,arrows
-} from './game.js?v=0.3';
-import {enemiesFor,skillHelp} from './battle.js?v=0.3';
-import {questions,generateQuestion} from './data/questions.js?v=0.3';
-import {load,persist,parseSave,csv} from './storage.js?v=0.3';
-import {mountArena} from './arena.js?v=0.3';
+  lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,summon,equip,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
+} from './game.js?v=0.4';
+import {enemiesFor,skillHelp} from './battle.js?v=0.4';
+import {questions,generateQuestion} from './data/questions.js?v=0.4';
+import {load,persist,parseSave,csv} from './storage.js?v=0.4';
+import {mountArena} from './arena.js?v=0.4';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
 let g,loadIssue=false;
 try {g=load();} catch {g=prepareExpedition(newGame());loadIssue=true;}
-let statusOrder=[];
+let statusOrder=[],openTeam=null,sortieMessage='',itemFlow=null;
 let page='title',uid=null,arena,question,feedback,startedAt,hinted=false,category='reading',teamQuery='',bookQuery='',bookFilter='all',noticeTimer;
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.3';
+const version='v0.4';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
-const gearNames={weapon:'武器',armor:'防具',accessory:'お守り'};
 const rarity=m=>'<span class="stars" aria-label="レア度 '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
 const nav={adventure:'冒険',teams:'チーム',book:'仲間',inventory:'アイテム',summoning:'召喚',study:'修行',parents:'設定'};
 const stageLabel=s=>s.number+'．'+regions[s.region].name+(s.boss?'の守護者':'');
@@ -37,6 +37,8 @@ function say(text) {
 }
 function go(next) {
   arena?.stop();arena=null;
+  if(next==='teams'&&page!=='teams')openTeam=null;
+  if(next==='adventure')sortieMessage='';
   page=next;render();
   if(next==='teams') app.querySelector('.team-scroll').scrollTop=g.teamScroll;
 }
@@ -64,12 +66,17 @@ function dispatchButton(teamId,label='出撃！'){
   return issue?'<button disabled title="'+escape(issue)+'">'+label+'</button>':button(label,'dispatch',teamId,'primary');
 }
 function memberState(id){
-  if(g.expedition?.phase==='active'&&g.expedition.used.includes(id))return '出撃済み';
-  return hpRatio(g,id)===0?'戦闘不能':'';
+  const run=g.expedition;
+  const used=run?.phase==='active'&&run.used.includes(id);
+  const down=hpRatio(g,id)===0;
+  if(!used&&!down)return '';
+  return [used?'出撃済み':'',down?'戦闘不能':'',used?(run.remaining===1?'ターン終了で遠征終了':'ターン終了で再出撃可能'):''].filter(Boolean).join(' · ');
 }
 function readinessTag(teamId){
   const state=teamReadiness(g,teamId);
-  return '<small class="readiness '+(state.issue?'unavailable':'')+'">'+state.label+'</small>';
+  const run=g.expedition;
+  const note=state.used.length?(run.remaining===1?'ターン終了で遠征終了':'ターン終了で再出撃可能'):'';
+  return '<small class="readiness '+(state.issue?'unavailable':'')+'">'+state.label+(note?'<span>'+note+'</span>':'')+'</small>';
 }
 function adventure(){
   const run=g.expedition;
@@ -82,45 +89,104 @@ function adventure(){
     const locked=id==='boss'&&!hasKey(run);
     const selected=id===run?.selected;
     const label=clear?'CLEAR':locked?'BOSS · 未解放':id==='boss'?'BOSS · 挑戦可能':encounterNames[id]+' · 挑戦可能';
-    return '<button class="field-enemy '+(selected?'selected':'')+'" aria-pressed="'+selected+'" data-action="enemy" data-value="'+id+'" '+(!active||clear||locked?'disabled':'')+'>'+img(e[0])+'<span class="enemy-type">'+label+'</span><b>'+escape(e[0].name)+(e.length>1?' ＋'+(e.length-1):'')+'</b>'+rankTag(rank(e.reduce((p,m)=>p+power(m.stats),0),true))+'</button>';
+    const name=e[0].name+(e.length>1?' ＋'+(e.length-1):'');
+    return '<div class="field-foe '+(locked||clear?'inactive-foe':'')+'"><button class="field-enemy '+(selected?'selected':'')+'" data-action="enemy" data-value="'+id+'" aria-label="'+escape(name+' '+label)+'">'+img(e[0])+'<span class="enemy-type">'+label+'</span><b>'+escape(name)+'</b>'+rankTag(rank(e.reduce((p,m)=>p+power(m.stats),0),true))+'</button>'+
+      '<button class="foe-info" data-action="enemy-info" data-value="'+id+'" aria-label="'+escape(name+'の魔物情報')+'">魔物情報</button></div>';
   }).join('');
   const team=teamById(g);
   const party=lineup(g);
   const turnReady=active&&run.used.length>0;
-  const promptTurn=turnReady&&g.teams.every(t=>sortieIssue(g,t.id));
+  const available=readyTeamCount(g);
+  const promptTurn=turnReady&&!available;
   const next=run?.phase==='clear'&&floor<g.frontier?'次の階へ':'冒険をはじめる';
-  const controls=active?dispatchButton(team.id)+
-    (turnReady?button('ターン終了','end-turn','',promptTurn?'primary turn-next':'turn-next'):'<button disabled>ターン終了</button>')+
+  const controls=active?(turnReady?button('ターン終了','end-turn','',promptTurn?'primary turn-next':'turn-next'):'<button disabled>ターン終了</button>')+
     button('撤退','retreat'):button(next,'next-stage','','primary')+
     '<label>探索済みの階<select id="stage">'+stages.slice(0,g.frontier).map(s=>option(stageLabel(s),s.number,s.number===g.frontier)).join('')+'</select></label>';
   return '<section class="adventure-v3" style="'+escape(scene(stage.region))+'">'+
     '<header class="field-header"><h1>'+floor+'階 · '+regions[stage.region].name+'</h1><div class="adventure-metrics"><b>残り '+(run?.remaining??'—')+' ターン</b><span>出撃コンボ '+(run?.combo??0)+'</span><span>戦闘力 ＋'+Math.round((run?.combo??0)*rules.comboPower*100)+'%</span><span>EXP ＋'+Math.round((run?.combo??0)*rules.comboXp*100)+'%</span><span>冒険金貨 '+(run?.gold??0)+'</span>'+(bossFocus(g)>0?'<span>対ボス修行 ＋'+Math.round(bossFocus(g)*100)+'%</span>':'')+'</div></header>'+
-    '<div class="adventure-field">'+enemyCards+button('魔物情報','enemy-info','','field-info')+'</div>'+
-    '<footer class="field-footer"><p class="field-goal" role="status">'+(hasKey(run)?'<span class="key-badge">◆ カギ</span> ':'')+expeditionGoal(g)+'</p>'+
-    '<div class="adventure-team"><label>出撃チーム<select id="active">'+g.teams.map(t=>option(t.name,t.id,t.id===g.active)).join('')+'</select></label>'+rankTag(rank(teamScore(team).score,true))+readinessTag(team.id)+
-    '<div class="roster-mini">'+party.map(m=>{const state=memberState(m.uid);return '<div class="'+(state?'spent':'')+'">'+img(m)+'<small>'+escape(state||'Lv.'+m.level)+'</small>'+gauge('HP',Math.ceil(m.stats.hp*hpRatio(g,m.uid)),m.stats.hp)+gauge('EXP',g.members[m.uid].xp,nextXp(m.level))+'</div>';}).join('')+'</div></div>'+
-    '<div class="actions adventure-actions">'+controls+button('チーム編成','nav','teams')+'</div>'+
-    (active?'<small class="turn-help">'+(run.remaining===1?'残り −1 · この冒険を終了':'残り −1 · 出撃制限解除 · HP ＋'+Math.round(rules.recovery*100)+'%')+'</small>':'')+
+    '<div class="adventure-field">'+enemyCards+'</div>'+
+    '<footer class="field-footer"><p class="field-goal" role="status">'+(hasKey(run)?'<span class="key-badge">◆ カギ</span> ':'')+expeditionGoal(g)+'</p>'+(sortieMessage?'<p class="sortie-message" role="alert">'+escape(sortieMessage)+'</p>':'')+
+    '<div class="adventure-team"><label>選択中の出撃チーム<select id="active">'+g.teams.map(t=>option(t.name,t.id,t.id===g.active)).join('')+'</select></label>'+rankTag(rank(teamScore(team).score,true))+readinessTag(team.id)+
+    '<div class="roster-mini">'+party.map(m=>{const state=memberState(m.uid);return '<div class="'+(state?'spent':'')+'" title="'+escape(state)+'">'+img(m)+'<small>'+escape(state?(state.includes('戦闘不能')?'戦闘不能':'出撃済み'):'Lv.'+m.level)+'</small>'+gauge('HP',Math.ceil(m.stats.hp*hpRatio(g,m.uid)),m.stats.hp)+gauge('EXP',g.members[m.uid].xp,nextXp(m.level))+'</div>';}).join('')+'</div></div>'+
+    '<div class="actions adventure-actions">'+controls+button('チーム編成','nav','teams')+(active?'<b class="ready-count">出撃可能 '+available+'チーム</b>':'')+'</div>'+
+    (active?'<small class="turn-help">'+(run.remaining===1?'残りターン −1 · 最終ターンのため遠征終了':'出撃済み解除 · 残りターン −1 · HP '+Math.round(rules.recovery*100)+'%回復')+'</small>':'')+
     '</footer></section>';
 }
-function showEnemyInfo(){
+function showEnemyInfo(id){
   const run=g.expedition;
   if(!run)return;
-  const stage=encounter(run.floor,run.selected);
+  const stage=encounter(run.floor,id||run.selected);
   const enemies=enemiesFor(stage);
   const {claimed,xp,gold}=encounterReward(g,stage);
   const rewards=claimed?'報酬受け取り済み':xp+' EXP · 金貨 '+gold+(stage.boss?' · 装備・未所持の仲間の候補':stage.id==='elite'?' · 仲間が加入することがあります':'');
   modal('<section class="monster-info"><div class="screen-heading"><h2>魔物情報</h2>'+button('とじる','close')+'</div>'+
     '<p>'+encounterNames[stage.id]+' '+rankTag(rank(enemies.reduce((sum,m)=>sum+power(m.stats),0),true))+'</p>'+
-    '<p>勝利報酬：'+rewards+'</p><p>'+(hasKey(run)?'カギ入手済み':'ボス解放：通常敵か強敵を倒す')+'</p>'+
+    '<p>勝利報酬：'+rewards+'</p><p>'+(hasKey(run)?'カギ入手済み':'ボス解放：通常敵か強敵を倒す')+'</p>'+(run.phase==='active'&&!run.wins.includes(stage.id)&&(stage.id!=='boss'||hasKey(run))?button('チーム一覧の出撃先にする','set-target',stage.id):'')+
     enemies.map(m=>'<article>'+img(m)+'<div><b>'+escape(m.name)+'</b> '+rankTag(rank(power(m.stats)))+' · Lv.'+m.level+' · '+elementNames[m.element]+'属性'+
       gauge('HP',Math.ceil(m.stats.hp*(run.foes[stage.id]?.[m.slot]??1)),m.stats.hp)+
       '<p>攻撃 '+m.stats.atk+' · 防御 '+m.stats.def+' · 魔力 '+m.stats.mag+' · 耐性 '+m.stats.res+' · 速度 '+m.stats.spd+'</p><p>スキル：'+escape(m.boss?m.evolutionSkill:m.skill)+'</p></div></article>').join('')+'</section>');
   app.querySelector('dialog').classList.add('monster-dialog');
 }
+const materialsForUse=[
+  ['stone','強化素材','強化に使う'],['evolve','進化素材','進化に使う'],['awaken','覚醒素材','覚醒に使う']
+];
+function itemCard(item,count,action,label){
+  return '<article class="item-card panel">'+img(item)+'<b>'+escape(item.name)+'</b><small>×'+count+' · レア '+item.rank+'</small><small>'+itemEffect(item)+'</small>'+button(label,action,item.id)+'</article>';
+}
 function inventory(){
-  const list=Object.entries(g.inventory).map(([id,n])=>'<article class="item-card panel">'+img(items[id])+'<b>'+escape(items[id].name)+'</b><small>×'+n+(items[id].study?' · 修行限定':'')+'</small></article>');
-  return '<section class="screen paper"><h1>アイテム</h1><div class="actions"><b>進化素材 '+g.materials.evolve+'</b><b>覚醒素材 '+g.materials.awaken+'</b><b>強化素材 '+g.materials.stone+'</b>'+button('光装備交換券 ×'+g.materials.gear,'gear-ticket')+'</div><div class="book-grid">'+list.join('')+'</div></section>';
+  const resources=materialsForUse.map(([id,name,label])=>'<article class="inventory-token panel"><b>'+name+' ×'+g.materials[id]+'</b>'+(g.materials[id]?button(label,'use-item',id):'')+'</article>');
+  for(const [id,name,action] of [['gear','光装備交換券','gear-ticket'],['ticket','召喚チケット','summon'],['rare','レア召喚チケット','summon']]){
+    resources.push('<article class="inventory-token panel"><b>'+name+' ×'+g.materials[id]+'</b>'+(g.materials[id]?button(id==='gear'?'交換する':'召喚に使う',action,id):'')+'</article>');
+  }
+  const owned=Object.entries(g.inventory).map(([id,n])=>[items[id],n]);
+  const group=(title,gear)=>'<h2>'+title+'</h2><div class="book-grid">'+owned.filter(([item])=>isGear(item)===gear).map(([item,n])=>itemCard(item,n,gear?'item-pick':'use-item',gear?'装備する':'使用する')).join('')+'</div>';
+  return '<section class="screen paper inventory-v4"><h1>アイテム</h1><div class="inventory-resources">'+resources.join('')+'</div>'+group('装備',true)+group('消耗品',false)+'</section>';
+}
+function equipmentDeltas(compare){
+  return '<dl class="stat-comparison">'+Object.entries(statNames).map(([key,name])=>{
+    const delta=compare.after[key]-compare.before[key];
+    return '<div><dt>'+name+'</dt><dd>'+compare.before[key]+' → '+compare.after[key]+' <small class="'+(delta<0?'decrease':'increase')+'">('+(delta>0?'+':'')+delta+')</small></dd></div>';
+  }).join('')+'</dl>';
+}
+function itemModal(html,restore=null){
+  const dialog=modal('<section class="item-flow">'+html+'</section>');
+  dialog.classList.add('item-dialog');
+  dialog.returnFromEquipment=restore;
+  if(restore)dialog.addEventListener('close',restore,{once:true});
+}
+function pickEquipment(id,restore){
+  const item=items[id];
+  if(!isGear(item))return;
+  itemFlow={id,restore};
+  const candidates=equipmentCandidates(g,id);
+  const rows=candidates.map((c,index)=>'<article class="equip-candidate panel">'+img(c.species)+'<div><b>'+escape(c.species.name)+'</b> Lv.'+c.member.level+' '+(index===0&&c.gain>0?'<small class="recommend">おすすめ</small>':'')+'<p>現在：'+escape(c.current?.name??'装備なし')+'</p><p>'+rankTag(c.from)+' → '+rankTag(c.to)+'　戦力 '+(c.gain>0?'+':'')+c.gain+'</p>'+equipmentDeltas(c)+'</div>'+button('比較する','item-compare',c.uid)+'</article>').join('');
+  itemModal('<div class="screen-heading"><h2>装備する仲間を選ぶ</h2>'+button('もどる','close')+'</div><p>'+escape(item.name)+' · '+gearNames[item.slot]+' · '+itemEffect(item)+'</p>'+(rows||'<p>装備できる仲間がいません。使用中の装備は仲間のステータスから解除できます。</p>'),restore);
+}
+function compareEquipment(uid){
+  if(!itemFlow)return;
+  const {id,restore}=itemFlow;
+  const c=equipmentPreview(g,uid,id);
+  if(!c){say('この装備は使用中です。');return;}
+  const item=items[id];
+  itemModal('<h2>装備前後の比較</h2><div class="equip-head">'+img(c.species)+'<p>'+escape(c.species.name)+' · Lv.'+c.member.level+'<br>'+rankTag(c.from)+' → '+rankTag(c.to)+'</p></div><p>'+escape(c.current?.name??'装備なし')+' → <b>'+escape(item.name)+'</b></p>'+equipmentDeltas(c)+'<div class="actions">'+button(c.current?'装備を交換する':'装備を確定する','item-equip',uid,'primary')+button('対象を選び直す','item-pick',id)+button('あとで','close')+'</div>',restore);
+}
+function lootCards(ids){
+  const cards=ids.map(id=>{
+    const item=items[id];
+    return '<article class="loot-card panel">'+img(item)+'<div><b>'+escape(item.name)+'</b><small>レア '+item.rank+' · '+(gearNames[item.slot]??'消耗品')+'</small><p>'+itemEffect(item)+'</p>'+(isGear(item)?button('装備する','item-pick',id):'')+'</div></article>';
+  });
+  return '<section class="loot-list"><h2>ITEM GET!</h2>'+(ids.some(id=>isGear(items[id]))?'<p>このアイテムを装備しますか？</p>':'')+cards.join('')+'</section>';
+}
+function chooseItemUser(id){
+  const material=materialsForUse.find(([key])=>key===id);
+  const item=items[id];
+  if(!material&&(!item||isGear(item)||!g.inventory[id]))return;
+  const options=memberEntries().filter(([,m])=>{
+    if(id==='evolve')return byId[m.species].evolution&&m.level>=byId[m.species].evolutionLevel;
+    if(id==='awaken')return m.level>=8&&m.awaken<5;
+    return m.level<999;
+  });
+  itemModal('<h2>'+escape(material?.[1]??item.name)+'を使う</h2>'+(options.length?options.map(([uid,m])=>'<div class="resource-choice">'+img(byId[m.species])+'<span>'+escape(byId[m.species].name)+' Lv.'+m.level+'</span><button data-action="apply-item" data-value="'+uid+'" data-item="'+id+'">使う</button></div>').join(''):'<p>条件を満たす仲間がいません。</p>')+button('とじる','close'));
 }
 function summoning(){
   return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光の祭壇</span><h1>仲間を召喚</h1><div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('召喚 · 金貨75','summon','','primary')+button('召喚チケット ×'+g.materials.ticket,'summon','ticket')+button('レア召喚 ×'+g.materials.rare,'summon','rare')+'</div></div></section>';
@@ -133,8 +199,9 @@ function teamRows(){
   const rows=g.teams.filter(t=>t.name.includes(teamQuery)||t.slots.some(id=>byId[g.members[id]?.species]?.name.includes(teamQuery))).map(t=>({...teamScore(t),t}));
   rows.sort((a,b)=>g.sort==='name'?a.t.name.localeCompare(b.t.name,'ja'):g.sort==='power'?b.score-a.score:b.avg-a.avg);
   return rows.map(({t,party,score})=>{
-    const open=g.openTeam===t.id;
-    return '<article class="team panel"><div class="team-line"><button class="team-heading" aria-expanded="'+open+'" aria-controls="details-'+t.id+'" data-action="team-open" data-value="'+t.id+'"><span aria-hidden="true">'+(open?'▾':'▸')+'</span><b>'+escape(t.name)+'</b></button><span class="team-thumb">'+party.map(m=>{const state=memberState(m.uid);return '<span class="'+(state?'spent':'')+'" title="'+escape(m.name+' · '+(state||'Lv.'+m.level))+'">'+img(m)+(state?'<i aria-label="'+state+'">•</i>':'')+'</span>';}).join('')+'</span>'+rankTag(rank(score,true))+readinessTag(t.id)+dispatchButton(t.id,'出撃')+'</div>'+(open?teamDetails(t):'')+'</article>';
+    const open=openTeam===t.id;
+    const active=g.active===t.id;
+    return '<article class="team panel '+(active?'active-team':'')+'"><div class="team-line" data-action="team-open" data-value="'+t.id+'"><button class="team-heading" aria-expanded="'+open+'" aria-controls="details-'+t.id+'" data-action="team-open" data-value="'+t.id+'"><span aria-hidden="true">'+(open?'▾':'▸')+'</span><b>'+escape(t.name)+'</b>'+(active?'<small class="team-selected">選択中</small>':'')+'</button><span class="team-thumb">'+party.map(m=>{const state=memberState(m.uid);return '<span class="'+(state?'spent':'')+'" title="'+escape(m.name+' · '+(state||'Lv.'+m.level))+'">'+img(m)+(state?'<i aria-label="'+state+'">'+(state.includes('戦闘不能')?'×':'✓')+'</i>':'')+'</span>';}).join('')+'</span>'+rankTag(rank(score,true))+readinessTag(t.id)+dispatchButton(t.id,'出撃')+'</div>'+(open?teamDetails(t):'')+'</article>';
   }).join('')||'<p>見つかりませんでした。</p>';
 }
 function teamDetails(t){
@@ -163,7 +230,7 @@ function visibleOwner(species){
 function bookRows(){
   return visibleMonsters().map(m=>{
     const id=visibleOwner(m.id);
-    return '<button class="book-card '+(g.seen[m.id]?'':'locked')+'" data-action="book-entry" data-value="'+m.id+'">'+img(m)+'<b>'+escape(g.seen[m.id]?m.name:'？？？')+'</b>'+rarity(m)+'<small>'+(id?rank(power(stats(m,g.members[id])))+' · Lv.'+g.members[id].level:m.id.toUpperCase())+'</small></button>';
+    return '<button class="book-card '+(g.seen[m.id]?'':'locked')+'" data-action="book-entry" data-value="'+m.id+'">'+img(m)+'<b>'+escape(g.seen[m.id]?m.name:'？？？')+'</b>'+rarity(m)+(id?'<span>'+rankTag(rank(power(stats(m,g.members[id]))))+' <small>Lv.'+g.members[id].level+'</small></span>':'<small>'+m.id.toUpperCase()+'</small>')+'</button>';
   }).join('');
 }
 function book(){
@@ -183,7 +250,7 @@ function status(){
   const duplicates=memberEntries().filter(([,x])=>x.species===m.species);
   const index=statusOrder.indexOf(uid);
   const arrow=(direction,label,letter)=>'<button data-action="status-step" data-value="'+direction+'" aria-label="'+label+'" '+(statusOrder.length<2?'disabled':'')+'>'+letter+'</button>';
-  return '<section class="screen paper status"><div class="status-pager">'+arrow(-1,'前の仲間','←')+'<small>'+(index+1)+' / '+statusOrder.length+'</small>'+arrow(1,'次の仲間','→')+'</div><div class="screen-heading"><div><span class="chapter">'+s.id.toUpperCase()+' · '+elementNames[s.element]+'属性 · '+roleNames[s.role]+'</span><h1>'+escape(s.name)+'</h1>'+rarity(s)+'</div><div class="actions">'+button(m.favorite?'★ お気に入り':'☆ お気に入り','favorite')+button('とじる','close')+'</div></div><div class="status-grid"><div class="portrait panel">'+img(s)+'<strong>Lv.'+m.level+'　'+rank(p)+'</strong>'+gauge('HP',Math.ceil(stat.hp*hpRatio(g,uid)),stat.hp)+'<progress aria-label="経験値" value="'+m.xp+'" max="'+nextXp(m.level)+'"></progress><small>経験値 '+m.xp+' / '+nextXp(m.level)+'</small>'+(duplicates.length>1?'<label>個体<select id="individual">'+duplicates.map(([id,x])=>option(id+'　Lv.'+x.level,id,id===uid)).join('')+'</select></label>':'')+'</div><div class="panel stat-panel"><h2>戦力 '+p+'</h2>'+radar(stat)+'<p>HP '+stat.hp+'・攻撃 '+stat.atk+'・防御 '+stat.def+'・魔力 '+stat.mag+'・速度 '+stat.spd+'</p><h2>スキル</h2><p>'+escape(m.evolved?s.evolutionSkill:s.skill)+'</p><p>'+escape(skillHelp[s.effect]??s.effect)+' · リンク '+linkDirections(s).map(d=>arrows[d]).join('')+'</p></div><div class="panel stat-panel"><h2>装備</h2>'+equipment.map(slot=>'<label>'+gearNames[slot]+(m.gear[slot]?img(items[m.gear[slot]],'gear-icon'):'')+'<select data-equip="'+slot+'">'+option('装備なし','',!m.gear[slot])+Object.entries(g.inventory).filter(([id])=>items[id].slot===slot).map(([id,n])=>option(items[id].name+' ×'+n,id,m.gear[slot]===id)).join('')+'</select></label>').join('')+'<div class="actions">'+button('おまかせ装備','auto-gear')+button('装備全解除','clear-gear')+(g.materials.gear?button('装備交換券を使う','gear-ticket'):'')+'</div><h2>育成</h2><p>'+(s.evolution?'進化：Lv.'+s.evolutionLevel+' ＋ 進化素材':'進化先なし')+'<br>覚醒：Lv.8 ＋ 覚醒素材（'+m.awaken+'/5）</p><div class="actions">'+button('強化 ×'+g.materials.stone,'upgrade','stone')+button('進化 ×'+g.materials.evolve,'upgrade','evolve','primary')+button('覚醒 ×'+g.materials.awaken,'upgrade','awaken')+'</div><div class="actions">'+Object.entries(g.inventory).filter(([id])=>Number(id.slice(1))>60).map(([id,n])=>button(escape(items[id].name)+' ×'+n,'material',id)).join('')+'</div>'+(duplicates.length>1?button('この個体を強化素材に交換','salvage'):'')+'</div></div></section>';
+  return '<section class="screen paper status"><div class="status-pager">'+arrow(-1,'前の仲間','←')+'<small>'+(index+1)+' / '+statusOrder.length+'</small>'+arrow(1,'次の仲間','→')+'</div><div class="screen-heading"><div><span class="chapter">'+s.id.toUpperCase()+' · '+elementNames[s.element]+'属性 · '+roleNames[s.role]+'</span><h1>'+escape(s.name)+'</h1>'+rarity(s)+'</div><div class="actions">'+button(m.favorite?'★ お気に入り':'☆ お気に入り','favorite')+button('とじる','close')+'</div></div><div class="status-grid"><div class="portrait panel">'+img(s)+'<strong>Lv.'+m.level+'　'+rankTag(rank(p))+'</strong>'+gauge('HP',Math.ceil(stat.hp*hpRatio(g,uid)),stat.hp)+'<progress aria-label="経験値" value="'+m.xp+'" max="'+nextXp(m.level)+'"></progress><small>経験値 '+m.xp+' / '+nextXp(m.level)+'</small>'+(duplicates.length>1?'<label>個体<select id="individual">'+duplicates.map(([id,x])=>option(id+'　Lv.'+x.level,id,id===uid)).join('')+'</select></label>':'')+'</div><div class="panel stat-panel"><h2>戦力 '+p+'</h2>'+radar(stat)+'<p>HP '+stat.hp+'・攻撃 '+stat.atk+'・防御 '+stat.def+'・魔力 '+stat.mag+'・速度 '+stat.spd+'</p><h2>スキル</h2><p>'+escape(m.evolved?s.evolutionSkill:s.skill)+'</p><p>'+escape(skillHelp[s.effect]??s.effect)+' · リンク '+linkDirections(s).map(d=>arrows[d]).join('')+'</p></div><div class="panel stat-panel"><h2>装備</h2>'+equipment.map(slot=>'<label>'+gearNames[slot]+(m.gear[slot]?img(items[m.gear[slot]],'gear-icon'):'')+'<select data-equip="'+slot+'">'+option('装備なし','',!m.gear[slot])+Object.entries(g.inventory).filter(([id])=>items[id].slot===slot).map(([id,n])=>option(items[id].name+' ×'+n,id,m.gear[slot]===id)).join('')+'</select></label>').join('')+'<div class="actions">'+button('おまかせ装備','auto-gear')+button('装備全解除','clear-gear')+(g.materials.gear?button('装備交換券を使う','gear-ticket'):'')+'</div><h2>育成</h2><p>'+(s.evolution?'進化：Lv.'+s.evolutionLevel+' ＋ 進化素材':'進化先なし')+'<br>覚醒：Lv.8 ＋ 覚醒素材（'+m.awaken+'/5）</p><div class="actions">'+button('強化 ×'+g.materials.stone,'upgrade','stone')+button('進化 ×'+g.materials.evolve,'upgrade','evolve','primary')+button('覚醒 ×'+g.materials.awaken,'upgrade','awaken')+'</div><div class="actions">'+Object.entries(g.inventory).filter(([id])=>Number(id.slice(1))>60).map(([id,n])=>button(escape(items[id].name)+' ×'+n,'material',id)).join('')+'</div>'+(duplicates.length>1?button('この個体を強化素材に交換','salvage'):'')+'</div></div></section>';
 }
 function drawQuestion(){
   const pool=category==='retry'?retryQuestions(g):questions.filter(q=>q.subject===category);
@@ -253,31 +320,42 @@ function resetGame(start){
   if(start)startGame(true);else go('title');
 }
 
-function fight(teamId=g.active){
+function fight(teamId=g.active,target=null){
   if(page==='battle')return;
-  ensureRun();
-  if(g.expedition.phase!=='active')beginExpedition(g);
-  const id=g.expedition.selected;
-  const issue=sortieIssue(g,teamId,id);
-  if(issue){say(issue);return;}
-  const plan=planSortie(g,teamId,id,Date.now()>>>0);
+  const next=structuredClone(g);
+  if(next.expedition?.phase!=='active'&&!target)beginExpedition(next);
+  const id=target??next.expedition?.selected;
+  const issue=sortieGuidance(next,teamId,id);
+  if(issue){
+    if(page==='adventure'){sortieMessage=issue;render();app.querySelector('[data-action="enemy"][data-value="'+id+'"]')?.focus({preventScroll:true});}
+    else say(issue);
+    return;
+  }
+  const plan=planSortie(next,teamId,id,Date.now()>>>0);
   const {stage:s,outcome}=plan;
   const units=[...plan.allies.map(u=>({...u,key:'0-'+u.slot})),...plan.enemies.map(u=>({...u,key:'1-'+u.slot}))];
-  g.active=teamId;
-  const r=commitSortie(g,plan);
-  save();
+  next.active=teamId;
+  const r=commitSortie(next,plan);
+  if(!r)return;
+  try {persist(next);} catch {say('保存できなかったため出撃を中止しました。');return;}
+  g=next;
   go('battle');
   app.querySelector('#main').innerHTML='<section class="battle-screen"><div class="battle-top"><div><span class="chapter">'+(s.boss?'BOSS':'オートバトル')+'</span><h1>'+escape(stageLabel(s))+'</h1></div><details class="battle-log"><summary>戦闘ログ</summary><ol></ol></details></div><div class="battlefield"><div class="battle-message"></div><div class="field-vignette"></div></div><footer class="battle-controls"><strong class="battle-playback" role="status">オートバトル中…</strong><div class="actions speed" aria-label="戦闘速度">'+[1,2,4].map(v=>button('×'+v,'speed',v,g.speed===v?'current':'')).join('')+'<button data-action="pause" aria-label="一時停止">Ⅱ</button>'+button('結果へ','skip')+'</div></footer></section>';
   const finish=()=>{
     arena?.stop();arena=null;
     app.querySelector('.battle-playback').textContent='戦闘終了';
     for(const control of app.querySelectorAll('.battle-controls button'))control.disabled=true;
+    showResults();
+  };
+  function showResults(){
     const m=r.recruit?byId[g.members[r.recruit].species]:null;
     const rareGear=r.gear&&items[r.gear].rank>=5;
     const heading=r.cleared?'BOSS 撃破！':r.won?'勝利！':'いったん立て直そう';
-    const resultDialog=modal('<div class="reveal '+(m?.rarity>=4||r.cleared||rareGear?'rare':'')+'"><span class="chapter">'+heading+'</span><h2>'+(m?escape(m.name)+'が仲間になった！':r.cleared?s.number+'階 CLEAR':r.won?'敵を撃破！':'敵と仲間のHPを引き継ぎます')+'</h2>'+(m?img(m)+rarity(m):'')+'<p>経験値 ＋'+r.xp+'　金貨 ＋'+r.gold+(r.levels?'　Lv.アップ！':'')+'</p>'+(r.key?'<p class="key-badge">◆ カギを手に入れた！ ボス解放</p>':'')+(r.gear?'<p>'+(rareGear?'レア装備！ ':'')+img(items[r.gear],'result-item')+escape(items[r.gear].name)+'を獲得</p>':'')+'<div class="actions">'+(r.cleared?button('次の階へ','next-stage','','primary'):button('冒険を続ける','nav','adventure','primary')+button('ターン終了','result-turn'))+button('チームを変更','nav','teams')+button('修行へ','nav','study')+'</div></div>');
+    const resultDialog=modal('<div class="reveal '+(m?.rarity>=4||r.cleared||rareGear?'rare':'')+'"><span class="chapter">'+heading+'</span><h2>'+(m?escape(m.name)+'が仲間になった！':r.cleared?s.number+'階 CLEAR':r.won?'敵を撃破！':'敵と仲間のHPを引き継ぎます')+'</h2>'+(m?img(m)+rarity(m):'')+'<p>経験値 ＋'+r.xp+'　金貨 ＋'+r.gold+(r.levels?'　Lv.アップ！':'')+'</p>'+(r.key?'<p class="key-badge">◆ カギを手に入れた！ ボス解放</p>':'')+(r.loot.length?lootCards(r.loot):'')+(r.gear&&s.number%5===0?'<p>進化素材 ＋1'+(s.number%10===0?' · 覚醒素材 ＋1':'')+'</p>':'')+'<div class="actions">'+(r.loot.some(id=>isGear(items[id]))?button('あとで','nav','adventure'):'')+(r.cleared?button('次の階へ','next-stage','','primary'):button('冒険を続ける','nav','adventure','primary')+button('ターン終了','result-turn'))+button('チームを変更','nav','teams')+button('修行へ','nav','study')+'</div></div>');
+    resultDialog.classList.add('battle-results');
+    resultDialog.returnFromEquipment=showResults;
     resultDialog.addEventListener('close',()=>{if(page==='battle'&&!arena)go('adventure');},{once:true});
-  };
+  }
   arena=mountArena(app,s,units,outcome,{initialSpeed:g.speed,reduced:g.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches,finish});
   app.querySelector('[data-action="skip"]').addEventListener('click',finish,{once:true});
 }
@@ -319,14 +397,16 @@ app.addEventListener('click',event=>{
     go(value);
   } else if(action==='close') app.querySelector('dialog')?.close();
   else if(action==='quick'||action==='dispatch')fight(value||g.active);
-  else if(action==='enemy-info')showEnemyInfo();
-  else if(action==='enemy'){
-    g.expedition.selected=value;save();render();
+  else if(action==='enemy-info')showEnemyInfo(value);
+  else if(action==='enemy')fight(g.active,value);
+  else if(action==='set-target'){
+    g.expedition.selected=value;save();go('adventure');say('チーム一覧の出撃先を設定しました。');
   } else if(action==='next-stage'){
     beginExpedition(g,Number(app.querySelector('#stage')?.value)||g.frontier);save();go('adventure');
   } else if(action==='end-turn'||action==='result-turn'){
     if(!endTurn(g)){say('出撃するとターンを終了できます。');return;}
     save();go('adventure');
+    say(g.expedition.phase==='active'?'仲間が再出撃できるよ！ HP40%回復':'最終ターンが終了しました。');
   } else if(action==='retreat'){
     if(confirm('今の冒険から撤退しますか？ 獲得済みの報酬は残ります。')){retreat(g);save();go('adventure');}
   } else if(action==='speed'){
@@ -352,10 +432,10 @@ app.addEventListener('click',event=>{
     save();showStatus();
   }
   else if(action==='team-open'){
-    g.openTeam=g.openTeam===value?null:value;save();go('teams');
+    openTeam=openTeam===value?null:value;go('teams');
     const toggle=app.querySelector('.team-heading[data-value="'+value+'"]');
     toggle?.focus({preventScroll:true});
-    if(g.openTeam){
+    if(openTeam){
       const list=app.querySelector('.team-scroll'),details=document.getElementById('details-'+value);
       const frame=list.getBoundingClientRect();
       if(details.getBoundingClientRect().bottom>frame.bottom)list.scrollTop+=toggle.getBoundingClientRect().top-frame.top-2;
@@ -364,19 +444,19 @@ app.addEventListener('click',event=>{
   else if(action==='auto-add'){
     const {team:added,issue}=addUnassignedTeam(g);
     if(issue){say(issue);return;}
-    g.openTeam=null;teamQuery='';save();go('teams');
+    openTeam=null;teamQuery='';save();go('teams');
     app.querySelector('.team-heading[data-value="'+added.id+'"]')?.scrollIntoView({block:'nearest'});
     say(added.name+'を追加しました');
   } else if(action==='add-team'||action==='duplicate'){
     if(!addTeam(g,action==='duplicate'?team:null)){say('チームは50まで作れます。');return;}
     save();go('teams');
-    app.querySelector('[aria-expanded="true"]')?.scrollIntoView({block:'nearest'});
+    app.querySelector('.team-heading[data-value="t'+(g.nextTeam-1)+'"]')?.scrollIntoView({block:'nearest'});
   } else if(action==='rename'){
     const name=app.querySelector('#rename').value.trim();
     if(!name){say('チーム名を入力してね。');return;}
     team.name=name;save();go('teams');
   } else if(action==='team-active'){g.active=value;save();go('teams');say('出撃チームに選んだ！');}
-  else if(action==='delete'){if(confirm(team.name+'を削除しますか？')){deleteTeam(g,value);save();go('teams');}}
+  else if(action==='delete'){if(confirm(team.name+'を削除しますか？')){deleteTeam(g,value);if(openTeam===value)openTeam=null;save();go('teams');}}
   else if(action==='book-entry'){
     const b=byId[value];
     const owned=visibleOwner(value);
@@ -386,11 +466,31 @@ app.addEventListener('click',event=>{
     const id=summon(g,value==='ticket'?'ticket':value==='rare');
     if(id){save();acquisition(id);}else say('召喚に必要な金貨や交換券が足りません。');
   } else if(action==='favorite'){m.favorite=!m.favorite;save();showStatus();}
-  else if(action==='gear-ticket'){
+  else if(action==='item-pick'){
+    const dialog=node.closest('dialog');
+    const restore=dialog?.returnFromEquipment??null;
+    pickEquipment(value,restore);
+  } else if(action==='item-compare'){
+    compareEquipment(value);
+  } else if(action==='item-equip'){
+    const flow=itemFlow;
+    if(!flow||!equipmentPreview(g,value,flow.id)||!equip(g,value,items[flow.id].slot,flow.id)){say('この装備は使用中です。');return;}
+    itemFlow=null;save();
+    if(flow.restore)flow.restore();else render();
+    say(items[flow.id].name+'を装備しました。');
+  } else if(action==='use-item'){
+    chooseItemUser(value);
+  } else if(action==='apply-item'){
+    const id=node.dataset.item;
+    const changed=materialsForUse.some(([key])=>key===id)?upgrade(g,value,id):useConsumable(g,value,id);
+    if(!changed){say('使える条件を満たしていません。');return;}
+    save();render();say(byId[g.members[value].species].name+'に使用しました。');
+  } else if(action==='gear-ticket'){
     if(!g.materials.gear){say('修行の正解報酬で交換券を手に入れよう。');return;}
     const choices=rules.gear.map(id=>items[id]);
     const item=choices.find(x=>!g.inventory[x.id])??choices[0];
-    g.materials.gear--;g.inventory[item.id]=(g.inventory[item.id]??0)+1;save();render();modal('<div class="reveal rare"><span class="chapter">修行限定装備</span>'+img(item)+'<h2>'+escape(item.name)+'</h2>'+button('とじる','close','','primary')+'</div>');
+    g.materials.gear--;g.inventory[item.id]=(g.inventory[item.id]??0)+1;save();render();
+    itemModal(lootCards([item.id])+'<div class="actions">'+button('あとで','close')+'</div>');
   } else if(action==='upgrade'){
     const old=byId[m.species];
     if(!upgrade(g,uid,value)){say('素材やレベルを確認してね。');return;}
@@ -399,10 +499,8 @@ app.addEventListener('click',event=>{
     else if(value==='awaken')modal('<div class="reveal rare"><h2>覚醒！</h2>'+img(byId[m.species])+button('とじる','close')+'</div>');
     else {showStatus();say('経験値 ＋50');}
   } else if(action==='material'){
-    if(!(g.inventory[value]>0)||!Object.hasOwn(items,value))return;
-    const item=items[value];
-    if(--g.inventory[value]===0)delete g.inventory[value];
-    grantXp(m,item.value*5);save();showStatus();say('経験値 ＋'+item.value*5);
+    if(!useConsumable(g,uid,value)){say('使える条件を満たしていません。');return;}
+    save();showStatus();say(itemEffect(items[value]));
   } else if(action==='salvage'){
     if(memberEntries().filter(([,other])=>other.species===m.species).length<2||!confirm('この個体を強化素材に交換しますか？'))return;
     if(g.expedition?.used.includes(uid)&&g.expedition.phase==='active'){say('出撃した仲間の交換は次のターンからできます。');return;}
@@ -430,14 +528,24 @@ app.addEventListener('input',event=>{
 });
 app.addEventListener('change',async event=>{
   const el=event.target,{id,value}=el;
-  if(id==='active'){g.active=value;save();render();}
+  if(id==='active'){g.active=value;sortieMessage='';save();render();}
   if(id==='team-sort'){g.sort=value;g.teamScroll=0;save();go('teams');}
   if(id==='book-filter'){bookFilter=value;render();}
   if(id==='partner'){uid=value;render();}
   if(id==='individual'){statusOrder=statusOrder.map(x=>x===uid?value:x);uid=value;showStatus();}
   if(id==='subject'){category=value;drawQuestion();render();}
   if(el.dataset.team){setSlot(g,el.dataset.team,Number(el.dataset.slot),value);save();go('teams');}
-  if(el.dataset.equip){if(!equip(g,uid,el.dataset.equip,value))say('その装備は別の仲間が使っています。');save();showStatus();}
+  if(el.dataset.equip){
+    const slot=el.dataset.equip;
+    const before=member().gear[slot];
+    if(before&&value&&before!==value&&equipmentPreview(g,uid,value)){
+      itemFlow={id:value,restore:showStatus};
+      compareEquipment(uid);
+    } else {
+      if(!equip(g,uid,slot,value))say('その装備は別の仲間が使っています。');
+      save();showStatus();
+    }
+  }
   if(id==='import'&&el.files[0]){
     try {
       const next=prepareExpedition(parseSave(await el.files[0].text()));

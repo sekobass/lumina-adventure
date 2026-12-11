@@ -32,3 +32,12 @@ GitHub Pages はブランチのルートを配信できる静的構成です。�
 - [改善No.10～18の検証、20シード比較、画像・動画](docs/verification-v3.md)
 - `npm test` と `npm run simulate:v3` で検証を再実行できます。
 - Chromiumの実操作検証は `node tests/browser-v3.cjs`。サーバーは4175ポート、または `LUMINA_URL` で指定します。Playwright、Chromium、FFmpeg の設定は従来と同じです。
+
+## v0.4
+
+冒険の目的とランクを大きく表示し、敵の画像をクリックすると選択中のチームで出撃します。魔物情報は敵の下のボタンで確認できます。戦闘後は、獲得した装備の能力差を見て、その場で装備できます。
+
+- [第4次改修仕様](docs/gameplay-v4.md)
+- [改善No.19～24の検証、20シード比較、画像と動画](docs/verification-v4.md)
+- 自動テストは npm test。Chromiumの操作検証は node tests/browser-v4.cjs。ポート4176で配信するか、LUMINA_URLで指定してください。
+- v0.3との比較は、検証用に展開したv0.3の tests/simulate-v2.js の絶対パスを LUMINA_V3_SIMULATOR に設定し、npm run simulate:v4 を実行します。

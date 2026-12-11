@@ -1,5 +1,5 @@
 const config = {battle: {rounds: 18, step: 570, comboAttack: 0.04, comboDefense: 0.035, bossSupport: 0.015}};
-import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.3';
+import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.4';
 
 
 const advantages = { fire: 'wood', wood: 'water', water: 'fire', light: 'dark', dark: 'light' };

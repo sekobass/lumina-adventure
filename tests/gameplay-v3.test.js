@@ -13,14 +13,14 @@ function game(){
 }
 test('key, objective and readiness derive from the live run and survive the v2 save format',()=>{
   const g=game(),run=g.expedition;
-  assert.match(expeditionGoal(g),/カギを探そう/);
+  assert.match(expeditionGoal(g),/カギを手に入れよう/);
   assert.equal(teamReadiness(g,'t1').label,'出撃可能');
   assert.match(sortieIssue(g,'t1','boss'),/先に/);
   const result=commitSortie(g,planSortie(g,'t1','scout',64001),()=>.5);
   assert(result.key);
   assert(hasKey(parseSave(JSON.stringify(g)).expedition));
   assert.equal(teamReadiness(g,'t1').label,'出撃済み');
-  assert.match(expeditionGoal(g),/ターンを終了/);
+  assert.match(expeditionGoal(g),/ターン終了/);
   const t=addTeam(g);t.slots[0]='u1';t.slots[1]='u4';
   assert.equal(teamReadiness(g,t.id).label,'出撃済みの仲間を含む');
   assert.equal(teamReadiness(g,t.id).issue,sortieIssue(g,t.id,'boss'));

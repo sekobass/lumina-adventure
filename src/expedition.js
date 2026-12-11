@@ -1,6 +1,6 @@
-import {adventureRules as rules} from './data/gameplay.js?v=0.3';
-import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.3';
-import {enemiesFor,simulateBattle} from './battle.js?v=0.3';
+import {adventureRules as rules} from './data/gameplay.js?v=0.4';
+import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.4';
+import {enemiesFor,simulateBattle} from './battle.js?v=0.4';
 
 export const encounterIds = ['scout','elite','boss'];
 export const encounterNames = {scout:'通常敵',elite:'強敵',boss:'守護者'};
@@ -73,14 +73,35 @@ export function sortieIssue(g,teamId,id=g.expedition?.selected) {
   if(id==='boss'&&!hasKey(run)) return '通常敵か強敵を先に倒そう';
   return teamReadiness(g,teamId).issue;
 }
+export function readyTeamCount(g){
+  if(g.expedition?.phase!=='active')return 0;
+  return g.teams.filter(team=>!teamReadiness(g,team.id).issue).length;
+}
+export function sortieGuidance(g,teamId,id){
+  const issue=sortieIssue(g,teamId,id);
+  if(!issue)return '';
+  const run=g.expedition;
+  if(run?.phase!=='active')return '冒険を開始してください。';
+  if(run.wins.includes(id))return 'この敵は撃破済みです。別の敵を選んでください。';
+  if(id==='boss'&&!hasKey(run))return '先に通常敵か強敵を倒してカギを手に入れてください。';
+  const state=teamReadiness(g,teamId);
+  const next=run.remaining===1?'別のチームを選ぶか、ターンを終了して遠征を終えてください。':'別のチームを選ぶか、ターンを終了してください。';
+  if(state.used.length)return (state.label==='出撃済み'?'このチームは出撃済みです。':'出撃済みの仲間がいます。')+next;
+  if(state.down.length)return 'このチームは全員戦闘不能です。'+next;
+  return '出撃する仲間を編成するか、別のチームを選んでください。';
+}
 export function expeditionGoal(g) {
   const run=g.expedition;
-  if(run?.phase==='clear')return run.floor===100?'100階のボスを倒した！ 冒険達成！':'ボスを倒した！ 次の階へ進もう！';
+  if(run?.phase==='clear')return run.floor===100?'100階のボスを倒した！ 冒険達成！':'ボス撃破！ 次の階へ進もう！';
   if(run?.phase==='timeout')return 'ターンを使い切った。仲間を整えて再挑戦しよう！';
   if(run?.phase==='retreated')return '撤退した。仲間を整えて再挑戦しよう！';
-  const canSortie=g.teams.some(team=>!teamReadiness(g,team.id).issue);
-  if(!canSortie) return run?.used.length?'出撃できるチームがいない。ターンを終了しよう！':'仲間を編成して出撃しよう！';
-  return hasKey(run)?'カギを手に入れた！ ボスを倒そう！':'敵を倒してカギを探そう！';
+  if(!readyTeamCount(g)&&run?.phase==='active') {
+    if(!run.used.length)return '仲間を編成して出撃しよう！';
+    const formed=g.teams.map(team=>teamReadiness(g,team.id)).filter(state=>state.label!=='未編成');
+    const headline=formed.length&&formed.every(state=>state.label==='出撃済み')?'このターンは全チーム出撃済み！':'出撃できるチームがいないよ！';
+    return headline+(run.remaining===1?' ターンを終了して遠征を終えよう！':' ターン終了で再出撃できるよ！');
+  }
+  return hasKey(run)?'カギを手に入れた！ ボスを倒そう！':'敵を倒してカギを手に入れよう！';
 }
 export function planSortie(g,teamId,id,seed,{links=true}={}) {
   if(sortieIssue(g,teamId,id))return null;
@@ -116,7 +137,7 @@ export function commitSortie(g,plan,random=Math.random) {
       run.foes[id][slot]=unit.hp/unit.max;
     }
   }
-  const reward={key:outcome.won&&id!=='boss'&&!hasKey(run),won:outcome.won,xp:0,gold:0,recruit:null,gear:null,cleared:false,levels:0};
+  const reward={key:outcome.won&&id!=='boss'&&!hasKey(run),won:outcome.won,xp:0,gold:0,recruit:null,gear:null,loot:[],cleared:false,levels:0};
   if(!outcome.won) return reward;
   run.wins.push(id);
   const key=stage.number+'-'+id;
@@ -137,10 +158,12 @@ export function commitSortie(g,plan,random=Math.random) {
       const item=rules.gear.includes(stage.gear)?'i'+String(Number(stage.gear.slice(1))-1).padStart(3,'0'):stage.gear;
       g.inventory[item]=(g.inventory[item]??0)+1;
       reward.gear=item;
+      reward.loot.push(item);
       if(stage.number%5===0){
         g.materials.evolve++;
         const material='i'+String(60+stage.number/5).padStart(3,'0');
         g.inventory[material]=(g.inventory[material]??0)+1;
+        reward.loot.push(material);
       }
       if(stage.number%10===0)g.materials.awaken++;
     }
