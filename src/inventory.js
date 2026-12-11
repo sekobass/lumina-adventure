@@ -1,17 +1,17 @@
-import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.5';
+import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.6';
 
-export const gearNames={weapon:'武器',armor:'防具',accessory:'アクセサリー'};
-export const statNames={hp:'HP',atk:'攻撃',def:'防御',mag:'魔力',res:'耐性',spd:'速度'};
+export const gearNames={weapon:'ぶき',armor:'まもり',accessory:'アクセサリー'};
+export const statNames={hp:'たいりょく',atk:'こうげき',def:'まもり',mag:'まほう',res:'まほうへの まもり',spd:'すばやさ'};
 export const isGear=item=>equipment.includes(item?.slot);
 
 export function itemEffect(item){
   const value=item.value;
   const effects={
-    weapon:'攻撃 ＋'+value+'・魔力 ＋'+Math.ceil(value/2),
-    armor:'防御 ＋'+value+'・耐性 ＋'+Math.ceil(value/2),
-    accessory:'HP ＋'+value*3+'・速度 ＋'+Math.ceil(value/3)
+    weapon:'こうげき ＋'+value+'・まほう ＋'+Math.ceil(value/2),
+    armor:'まもり ＋'+value+'・まほうへの まもり ＋'+Math.ceil(value/2),
+    accessory:'たいりょく ＋'+value*3+'・すばやさ ＋'+Math.ceil(value/3)
   };
-  return effects[item.slot]??'経験値 ＋'+value*5;
+  return effects[item.slot]??'レベルアップに ＋'+value*5;
 }
 export function equipmentPreview(g,uid,id){
   const member=g.members[uid], item=items[id];

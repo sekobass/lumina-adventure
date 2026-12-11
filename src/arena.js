@@ -1,5 +1,6 @@
+import {battleLabel} from './simple-language.js?v=0.6';
 // Uses the tower battle's event snapshots and windup → impact → recovery model.
-import {art,regions,power,rank} from './game.js?v=0.5';
+import {art,regions,power,rank} from './game.js?v=0.6';
 
 const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
 export const playbackTiming=(count,boss,{rate=.75}={})=>({
@@ -31,7 +32,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     for(const {key,hp,max} of snapshot) {
       const node=positions.get(key);
       const bar=node.querySelector('progress');
-      bar.max=max;bar.value=hp;bar.setAttribute('aria-label',hp+' / '+max+' HP');
+      bar.max=max;bar.value=hp;bar.setAttribute('aria-label',hp+' / '+max+' たいりょく');
       node.classList.toggle('knocked-out',hp===0);
     }
   }
@@ -58,7 +59,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
   }
   function windup(e) {
     const actor=positions.get(e.actor),target=positions.get(e.target);
-    if(e.ultimate) {message.textContent=e.label;field.classList.add('ultimate-glow');}
+    if(e.ultimate) {message.textContent=battleLabel(e.label);field.classList.add('ultimate-glow');}
     if(reduced || e.kind==='status'||e.kind==='buff') return;
     const from=center(actor),to=center(target);
     if(e.ranged || e.kind==='heal') {
@@ -74,9 +75,9 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     const target=positions.get(e.target),p=center(target),healing=e.kind==='heal';
     state(e.state);
     const entry=document.createElement('li');
-    entry.textContent=e.label+(e.amount?' '+e.amount:'');
+    entry.textContent=battleLabel(e.label)+(e.amount?' '+e.amount:'');
     root.querySelector('.battle-log ol').prepend(entry);
-    if(!e.ultimate) message.textContent=e.label;
+    if(!e.ultimate) message.textContent=battleLabel(e.label);
     if(e.amount) {
       const color=healing?'#c7ffb9':e.critical?'#ffe392':'#fff4e7';
       const number=effect('damage',p,color,(healing?'+':'−')+e.amount);
@@ -103,7 +104,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     if(!paused) {
       elapsed+=delta*speed;
       if(index===0) {
-        if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='バトル開始！';if(result.events[0]) windup(result.events[0]);}
+        if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='たたかい スタート！';if(result.events[0]) windup(result.events[0]);}
       } else {
         const event=result.events[index-1];
         if(event && elapsed>=duration*.48&&!impact) {impact=true;land(event);}
@@ -117,7 +118,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     }
     frame=requestAnimationFrame(loop);
   }
-  message.textContent=stage.boss?'強敵出現！ '+units.find(u=>u.boss)?.name:result.combo?'出撃コンボ ×'+result.combo:'仲間たち、出撃！';
+  message.textContent=stage.boss?'つよい てきだ！ '+units.find(u=>u.boss)?.name:result.combo?'コンボ ×'+result.combo:'たたかうよ！';
   if(stage.boss) field.classList.add('boss-field');
   frame=requestAnimationFrame(loop);
   return {

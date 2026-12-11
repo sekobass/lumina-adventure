@@ -50,3 +50,12 @@ GitHub Pages はブランチのルートを配信できる静的構成です。�
 - [改善No.25の検証、20シード比較、スクリーンショット](docs/verification-v5.md)
 - 自動テストは npm test。Chromiumの操作検証は node tests/browser-v5.cjs。ポート4177で配信するか、LUMINA_URLで指定してください。
 - v0.4との比較は、検証用のv0.4の tests/simulate-v2.js の絶対パスを LUMINA_V4_SIMULATOR に設定し、npm run simulate:v5 を実行します。
+
+## v0.6
+
+わざの通常表示は短い説明と数値が中心です。確率や計算の説明は「くわしく見る」で開けます。レベルアップまでの残りの数をゲージで表示し、次の操作の文言を短くしました。
+
+- [第6次改修仕様・表示文言の変更前後](docs/gameplay-v6.md)
+- [No.26〜28の検証とスクリーンショット](docs/verification-v6.md)
+- 自動テストは npm test。Chromiumでの操作検証は node tests/browser-v6.cjs。配信ポートは4178、または LUMINA_URL で指定します。
+- バランス比較は、v0.5の tests/simulate-v2.js の絶対パスを LUMINA_V5_SIMULATOR に指定し、npm run simulate:v6 を実行します。
