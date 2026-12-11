@@ -1,4 +1,4 @@
-import {battleLabel} from './simple-language.js?v=0.6';
+import {battleLabel} from './simple-language.js?v=0.7';
 // Uses the tower battle's event snapshots and windup → impact → recovery model.
 import {art,regions,power,rank} from './game.js?v=0.6';
 
@@ -32,7 +32,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     for(const {key,hp,max} of snapshot) {
       const node=positions.get(key);
       const bar=node.querySelector('progress');
-      bar.max=max;bar.value=hp;bar.setAttribute('aria-label',hp+' / '+max+' たいりょく');
+      bar.max=max;bar.value=hp;bar.setAttribute('aria-label',hp+' / '+max+' 体力');
       node.classList.toggle('knocked-out',hp===0);
     }
   }
@@ -104,7 +104,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     if(!paused) {
       elapsed+=delta*speed;
       if(index===0) {
-        if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='たたかい スタート！';if(result.events[0]) windup(result.events[0]);}
+        if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='たたかいスタート！';if(result.events[0]) windup(result.events[0]);}
       } else {
         const event=result.events[index-1];
         if(event && elapsed>=duration*.48&&!impact) {impact=true;land(event);}
@@ -118,7 +118,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     }
     frame=requestAnimationFrame(loop);
   }
-  message.textContent=stage.boss?'つよい てきだ！ '+units.find(u=>u.boss)?.name:result.combo?'コンボ ×'+result.combo:'たたかうよ！';
+  message.textContent=stage.boss?'強いてきだ！ '+units.find(u=>u.boss)?.name:result.combo?'コンボ ×'+result.combo:'たたかうよ！';
   if(stage.boss) field.classList.add('boss-field');
   frame=requestAnimationFrame(loop);
   return {
