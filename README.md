@@ -41,3 +41,12 @@ GitHub Pages はブランチのルートを配信できる静的構成です。�
 - [改善No.19～24の検証、20シード比較、画像と動画](docs/verification-v4.md)
 - 自動テストは npm test。Chromiumの操作検証は node tests/browser-v4.cjs。ポート4176で配信するか、LUMINA_URLで指定してください。
 - v0.3との比較は、検証用に展開したv0.3の tests/simulate-v2.js の絶対パスを LUMINA_V3_SIMULATOR に設定し、npm run simulate:v4 を実行します。
+
+## v0.5
+
+仲間詳細で、スキルの自動発動条件、通常・必殺技の基準効果、対象と役割を確認できます。チームの編成枠と仲間選択肢にも役割を表示します。
+
+- [第5次改修仕様](docs/gameplay-v5.md) ・ [全100体のスキル一覧](docs/skill-information-v5.csv)
+- [改善No.25の検証、20シード比較、スクリーンショット](docs/verification-v5.md)
+- 自動テストは npm test。Chromiumの操作検証は node tests/browser-v5.cjs。ポート4177で配信するか、LUMINA_URLで指定してください。
+- v0.4との比較は、検証用のv0.4の tests/simulate-v2.js の絶対パスを LUMINA_V4_SIMULATOR に設定し、npm run simulate:v5 を実行します。

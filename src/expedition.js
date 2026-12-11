@@ -1,6 +1,6 @@
-import {adventureRules as rules} from './data/gameplay.js?v=0.4';
-import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.4';
-import {enemiesFor,simulateBattle} from './battle.js?v=0.4';
+import {adventureRules as rules} from './data/gameplay.js?v=0.5';
+import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.5';
+import {enemiesFor,simulateBattle} from './battle.js?v=0.5';
 
 export const encounterIds = ['scout','elite','boss'];
 export const encounterNames = {scout:'通常敵',elite:'強敵',boss:'守護者'};

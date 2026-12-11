@@ -1,5 +1,6 @@
 const config = {battle: {rounds: 18, step: 570, comboAttack: 0.04, comboDefense: 0.035, bossSupport: 0.015}};
-import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.4';
+import {activation,skillChance,isUltimate,skillName,skillStrength,healAmount,isMagical,rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers,burnAmount} from './skill-rules.js?v=0.5';
+import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.5';
 
 
 const advantages = { fire: 'wood', wood: 'water', water: 'fire', light: 'dark', dark: 'light' };
@@ -96,7 +97,7 @@ export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = fa
   for (let round = 0; round < battle.rounds && teams.every((team) => alive(team).length); round++) {
     const order = alive(units).sort(
       (a, b) =>
-        b.stats.spd * (b.effects.haste ? 1.35 : 1) - a.stats.spd * (a.effects.haste ? 1.35 : 1) ||
+        b.stats.spd * (b.effects.haste ? modifiers.haste : 1) - a.stats.spd * (a.effects.haste ? modifiers.haste : 1) ||
         a.slot - b.slot,
     );
     for (const actor of order) {
@@ -104,7 +105,7 @@ export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = fa
       const slept = !!actor.effects.sleep;
       if (actor.effects.burn) {
         const source = actor.effects.burn.source;
-        hit(source, actor, Math.max(1, Math.round(actor.stats.hp * 0.075)), 'status', 'やけど', {
+        hit(source, actor, burnAmount(actor.stats.hp), 'status', 'やけど', {
           element: 'fire',
           technique: 'burn',
         });
@@ -116,15 +117,13 @@ export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = fa
       if (slept) {
         act(actor, actor, 0, 'status', '眠りでおやすみ');
       } else {
-        const ultimate = actor.actions % 4 === 0;
-        const special = ultimate || actor.actions === 2 || random() < 0.25 + actor.stats.proc;
+        const ultimate = isUltimate(actor.actions);
+        const special = ultimate || actor.actions === activation.guaranteed || random() < skillChance(actor.stats.proc);
         const technique = special ? actor.effect : actor.role === 'magic' ? 'magic' : 'strike';
         const label = ultimate
-          ? `必殺技・${actor.evolved ? actor.evolutionSkill : actor.skill}`
+          ? `必殺技・${skillName(actor)}`
           : special
-            ? actor.evolved
-              ? actor.evolutionSkill
-              : actor.skill
+            ? skillName(actor)
             : technique === 'magic'
               ? '魔法攻撃'
               : '通常攻撃';
@@ -133,35 +132,33 @@ export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = fa
         const group = technique === 'pierce' && rear.length ? rear : front.length ? front : foes;
         const target = group[Math.floor(random() * group.length)];
         const wounded = [...friends].sort((a, b) => a.hp / a.stats.hp - b.hp / b.stats.hp)[0];
-        const strength =
-          (ultimate ? 1.67 : special ? 1.23 : 1) *
-          (special ? 1 + (actor.skillLevel - 1) * 0.11 + (actor.evolved ? 0.09 : 0) : 1);
+        const strength = skillStrength(actor,ultimate,special);
         if (technique === 'heal' && wounded.hp < wounded.stats.hp) {
           const healed = Math.min(
             wounded.stats.hp - wounded.hp,
-            Math.round(actor.stats.mag * 1.1 * actor.stats.heal * strength),
+            healAmount(actor.stats,strength),
           );
           wounded.hp += healed;
           actor.healing += healed;
           act(actor, wounded, healed, 'heal', label, { technique, ultimate });
         } else if (technique === 'guard' || technique === 'haste') {
-          for (const friend of friends) applyStatus(friend, technique, ultimate ? 3 : 2, actor);
+          for (const friend of friends) applyStatus(friend, technique, buffTurns(ultimate), actor);
           act(actor, actor, 0, 'buff', label, {
             technique,
             ultimate,
             recipients: friends.map((friend) => friend.key),
           });
         } else {
-          const magical = ['magic', 'burn', 'sleep', 'weaken', 'heal'].includes(technique);
-          const attack = actor.stats[magical ? 'mag' : 'atk'] * (actor.effects.weaken ? 0.76 : 1);
+          const magical = isMagical(technique);
+          const attack = actor.stats[magical ? 'mag' : 'atk'] * (actor.effects.weaken ? modifiers.weakenAttack : 1);
           const guarded = Boolean(target.effects.guard);
           const matchup = affinity(actor.element, target.element);
           const defense =
-            target.stats[magical ? 'res' : 'def'] * (guarded ? 1.36 : 1) * (target.effects.weaken ? 0.82 : 1);
+            target.stats[magical ? 'res' : 'def'] * (guarded ? modifiers.guard : 1) * (target.effects.weaken ? modifiers.weakenDefense : 1);
           const critical = random() < actor.stats.crit / 100;
-          if (special && effects[technique] && (ultimate || random() < 0.7))
-            applyStatus(target, technique, technique === 'sleep' ? 1 : 2, actor);
-          const positioning = actor.slot >= 3 && !magical && technique !== 'pierce' ? 0.88 : 1;
+          if (special && effects[technique] && (ultimate || random() < statusChance(false)))
+            applyStatus(target, technique, debuffTurns(technique), actor);
+          const positioning = actor.slot >= 3 ? rearAttackFactor(technique) : 1;
           hit(
             actor,
             target,

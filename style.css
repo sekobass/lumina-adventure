@@ -416,3 +416,54 @@ button:disabled{cursor:default;color:#705562;box-shadow:none}
   .field-enemy img{height:clamp(46px,14vh,105px)}
 }
 .field-foe.inactive-foe .field-enemy img{filter:grayscale(.45);opacity:.66}
+
+/* Skill cards keep the decision-making numbers visible; formulas are optional. */
+.status-dialog{height:min(580px,calc(100dvh - 25px))}
+.status-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.36fr) minmax(0,1.02fr)}
+.status-grid .portrait>img{height:clamp(76px,15vh,116px)}
+.status-grid .portrait .radar{width:min(100%,122px)}
+.status-grid .portrait{gap:.22rem}
+.member-values,.member-links{font-size:.83rem;text-align:center}
+.member-links{border-top:1px solid #ead1d7;width:100%;padding-top:.25rem}
+.member-links b{color:#754261;font-size:1.1rem}
+.skill-panel{display:grid;gap:.32rem;font-size:.91rem}
+.skill-panel h3,.skill-panel h4,.skill-panel p{margin:0}
+.skill-panel h3{font-size:1.14rem;color:#74334f}
+.skill-chips{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.skill-chips b,.skill-role{display:inline-block;background:#f0dfed;color:#67334f;border-radius:8px;padding:.12rem .36rem;font-weight:750}
+.skill-values{display:grid;grid-template-columns:1fr 1fr;gap:.25rem}
+.skill-values div{display:grid;gap:.05rem;background:#fff1d8;border-radius:9px;padding:.26rem .35rem;overflow-wrap:anywhere}
+.skill-values strong{font-size:clamp(.89rem,1.45vw,1.05rem);color:#744619}
+.skill-trigger{background:#f5e9ef;border-radius:9px;padding:.3rem .42rem}
+.skill-trigger small{display:block}
+.skill-details summary{cursor:pointer;color:#733852;font-weight:750}
+.skill-details p{margin:.25rem 0;font-size:.85rem}
+@media(max-width:760px){
+  .status-grid{grid-template-columns:1fr}
+  .status-grid .portrait{grid-template-columns:minmax(78px,1fr) minmax(0,1fr);align-items:center}
+  .status-grid .portrait>img{grid-row:span 4}
+  .member-links,.member-values{grid-column:1/-1}
+}
+.status .screen-heading>div:first-child{min-width:0;display:grid;grid-template-columns:auto auto;column-gap:.5rem;align-items:center;justify-content:start}
+.status .screen-heading .chapter{grid-column:1/-1}
+.status .screen-heading h1{font-size:clamp(1.45rem,2.65vw,2rem);margin:0;overflow-wrap:anywhere}
+.status-grid .portrait{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-items:stretch;min-width:0}
+.status-grid .portrait>img{grid-row:auto;height:104px}
+.status-basics{display:grid;justify-items:stretch;gap:.22rem;min-width:0;text-align:center}
+.status-basics>progress{width:100%;min-width:0}
+.status-basics .rank-tag{font-size:1.2rem}
+.combat-basics,.member-links,.individual-picker{grid-column:1/-1;min-width:0}
+.combat-basics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.15rem}
+.combat-basics h2{grid-column:1/-1;text-align:center}
+.combat-basics .member-values{grid-column:auto;overflow-wrap:anywhere}
+.status-grid select{min-width:0;background-color:#fffaf2}
+@media(max-width:760px){
+  .status-dialog{height:calc(100dvh - 32px)}
+  .status-grid .portrait>img{height:78px}
+  .status-grid .portrait .radar{width:82px}
+}
+.member-abilities{grid-column:1/-1;min-width:0}
+.member-abilities>summary,.member-equipment>summary{color:#733852;font-weight:750;cursor:pointer}
+@media(min-width:761px){
+  .member-abilities>summary,.member-equipment>summary{display:none}
+}

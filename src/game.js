@@ -1,7 +1,8 @@
-import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.4';
-import manifest from '../lumina_assets/manifest.json?v=0.4' with {type:'json'};
-import data from './data/adventure.json?v=0.4' with {type:'json'};
-import {questionFromId} from './data/questions.js?v=0.4';
+import {skillLevelFor} from './skill-rules.js?v=0.5';
+import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.5';
+import manifest from '../lumina_assets/manifest.json?v=0.5' with {type:'json'};
+import data from './data/adventure.json?v=0.5' with {type:'json'};
+import {questionFromId} from './data/questions.js?v=0.5';
 
 export const saveKey = 'lumina-adventure-v1';
 export const art = path => './lumina_assets/' + path;
@@ -100,7 +101,7 @@ export function lineup(g,id=g.active) {
     if (links) {
       for(const key of ['atk','mag','def','res'])s[key]=Math.round(s[key]*(1+bonus));
     } else if (matching) {s.atk=Math.round(s.atk*1.12);s.mag=Math.round(s.mag*1.12);}
-    return {...monster,uid,slot,level:member.level,evolved:member.evolved,skillLevel:1+member.awaken,stats:s,link:links?links.some(pair=>pair.includes(slot)):matching};
+    return {...monster,uid,slot,level:member.level,evolved:member.evolved,skillLevel:skillLevelFor(member),stats:s,link:links?links.some(pair=>pair.includes(slot)):matching};
   });
 }
 export function addTeam(g,source) {
