@@ -1,4 +1,4 @@
-import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.4';
+import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.5';
 
 export const gearNames={weapon:'武器',armor:'防具',accessory:'アクセサリー'};
 export const statNames={hp:'HP',atk:'攻撃',def:'防御',mag:'魔力',res:'耐性',spd:'速度'};

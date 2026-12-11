@@ -1,14 +1,15 @@
-import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.4';
-import {adventureRules as rules} from './data/gameplay.js?v=0.4';
-import {prepareExpedition,encounterIds,encounterNames,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.4';
+import {skillInformation,skillRole} from './skill-information.js?v=0.5';
+import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.5';
+import {adventureRules as rules} from './data/gameplay.js?v=0.5';
+import {prepareExpedition,encounterIds,encounterNames,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.5';
 import {
   art,regions,byId,items,stages,starters,equipment,subjects,elementNames,roleNames,saveKey,newGame,teamById,
   lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,summon,equip,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
-} from './game.js?v=0.4';
-import {enemiesFor,skillHelp} from './battle.js?v=0.4';
-import {questions,generateQuestion} from './data/questions.js?v=0.4';
-import {load,persist,parseSave,csv} from './storage.js?v=0.4';
-import {mountArena} from './arena.js?v=0.4';
+} from './game.js?v=0.5';
+import {enemiesFor} from './battle.js?v=0.5';
+import {questions,generateQuestion} from './data/questions.js?v=0.5';
+import {load,persist,parseSave,csv} from './storage.js?v=0.5';
+import {mountArena} from './arena.js?v=0.5';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
@@ -20,7 +21,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.4';
+const version='v0.5';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア度 '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -211,7 +212,7 @@ function teamDetails(t){
     const m=g.members[id];
     const u=summary.party.find(x=>x.uid===id);
     const choices=memberEntries().filter(([other])=>other===id||!t.slots.includes(other));
-    return '<div class="slot"><span>'+(i<3?'前衛 ':'後衛 ')+(i%3+1)+'</span>'+(m?'<div class="slot-body '+(memberState(id)?'spent':'')+'">'+img(u)+'<div><b>'+escape(u.name)+'</b> '+rankTag(rank(power(u.stats)))+'<br>Lv.'+m.level+'　'+linkDirections(u).map(d=>arrows[d]).join('')+(u.link?' · リンク':'')+(memberState(id)?' · '+memberState(id):'')+'<br><small>装備 '+Object.keys(m.gear).length+'/3</small>'+gauge('HP',Math.ceil(u.stats.hp*hpRatio(g,id)),u.stats.hp)+gauge('EXP',m.xp,nextXp(m.level))+'<button data-action="status" data-value="'+id+'" data-team-id="'+t.id+'">詳細</button>'+'</div></div>':'<div class="empty-slot">空き</div>')+'<label>変更<select data-team="'+t.id+'" data-slot="'+i+'">'+option('空き','',!id)+choices.map(([u,m])=>option(byId[m.species].name+' Lv.'+m.level+' ('+u+')',u,u===id)).join('')+'</select></label></div>';
+    return '<div class="slot"><span>'+(i<3?'前衛 ':'後衛 ')+(i%3+1)+'</span>'+(m?'<div class="slot-body '+(memberState(id)?'spent':'')+'">'+img(u)+'<div><b>'+escape(u.name)+'</b> '+rankTag(rank(power(u.stats)))+' <small class="skill-role">'+skillRole(u)+'</small><br>Lv.'+m.level+'　'+linkDirections(u).map(d=>arrows[d]).join('')+(u.link?' · リンク':'')+(memberState(id)?' · '+memberState(id):'')+'<br><small>装備 '+Object.keys(m.gear).length+'/3</small>'+gauge('HP',Math.ceil(u.stats.hp*hpRatio(g,id)),u.stats.hp)+gauge('EXP',m.xp,nextXp(m.level))+'<button data-action="status" data-value="'+id+'" data-team-id="'+t.id+'">詳細</button>'+'</div></div>':'<div class="empty-slot">空き</div>')+'<label>変更<select data-team="'+t.id+'" data-slot="'+i+'">'+option('空き','',!id)+choices.map(([u,m])=>option(byId[m.species].name+' · '+skillRole(byId[m.species])+' · Lv.'+m.level+' ('+u+')',u,u===id)).join('')+'</select></label></div>';
   }).join('')+'</div></div>';
 }
 function teams(){
@@ -244,13 +245,32 @@ function radar(s){
   const labels=['HP','攻撃','防御','魔力','速度'];
   return '<svg class="radar" viewBox="0 0 200 178" role="img" aria-label="能力レーダーチャート">'+[21,42,62].map(r=>'<polygon points="'+polygon(r)+'" class="radar-grid"/>').join('')+'<polygon points="'+polygonValues+'" class="radar-value"/>'+labels.map((l,i)=>{const [x,y]=point(i,79);return '<text x="'+x+'" y="'+y+'" text-anchor="middle">'+l+'</text>';}).join('')+'</svg>';
 }
+function skillPanel(skill){
+  return '<section class="panel stat-panel skill-panel"><h2>スキル Lv.'+skill.level+'</h2><h3>'+escape(skill.name)+'</h3>'+
+    '<p class="skill-chips"><b>'+skill.role+'</b> <span>'+skill.method+'</span></p>'+
+    '<div class="skill-values"><div><small>通常スキル</small><strong>'+skill.normal+'</strong></div><div><small>必殺技</small><strong>'+skill.ultimate+'</strong></div></div>'+
+    '<p>'+escape(skill.effect)+'</p><p><b>対象</b> '+escape(skill.target)+'</p>'+
+    (skill.status?'<p><b>'+escape(skill.status)+'</b>／'+skill.duration+'<br>付与成功率 '+skill.statusChance+'%・必殺技 '+skill.ultimateStatusChance+'%</p>':'')+
+    '<section class="skill-trigger"><h4>発動条件</h4><p>通常判定 '+skill.actualChance+'%'+(skill.actualChance!==skill.chance?'（基本 '+skill.chance+'% ＋覚醒）':'（基本）')+'<br>'+
+    skill.guarantee+'回目・'+skill.every+'の倍数回は確定<small>眠りで行動できないときは発動しません。</small></p></section>'+
+    '<p class="skill-placement"><b>推奨 '+skill.position+'</b> · '+skill.role+'担当</p>'+
+    '<details class="skill-details"><summary>効果量・発動の詳細</summary><p>'+escape(skill.activationNote)+'</p>'+
+    (skill.duration?'<p>継続 '+escape(skill.duration)+'</p>':'')+
+    skill.details.map(text=>'<p>'+escape(text)+'</p>').join('')+'</details></section>';
+}
+function linkPanel(species){
+  const directions=linkDirections(species);
+  const labels={up:'上',down:'下',left:'左',right:'右'};
+  return '<section class="member-links"><h2>チームリンク</h2><b>'+directions.map(d=>arrows[d]).join(' ')+'</b> '+directions.map(d=>labels[d]).join('・')+'の仲間とリンク可能</section>';
+}
 function status(){
   const m=member();if(!m)return book();
   const s=byId[m.species],stat=stats(s,m),p=power(stat);
   const duplicates=memberEntries().filter(([,x])=>x.species===m.species);
   const index=statusOrder.indexOf(uid);
+  const desktopOpen=matchMedia('(min-width:761px)').matches?' open':'';
   const arrow=(direction,label,letter)=>'<button data-action="status-step" data-value="'+direction+'" aria-label="'+label+'" '+(statusOrder.length<2?'disabled':'')+'>'+letter+'</button>';
-  return '<section class="screen paper status"><div class="status-pager">'+arrow(-1,'前の仲間','←')+'<small>'+(index+1)+' / '+statusOrder.length+'</small>'+arrow(1,'次の仲間','→')+'</div><div class="screen-heading"><div><span class="chapter">'+s.id.toUpperCase()+' · '+elementNames[s.element]+'属性 · '+roleNames[s.role]+'</span><h1>'+escape(s.name)+'</h1>'+rarity(s)+'</div><div class="actions">'+button(m.favorite?'★ お気に入り':'☆ お気に入り','favorite')+button('とじる','close')+'</div></div><div class="status-grid"><div class="portrait panel">'+img(s)+'<strong>Lv.'+m.level+'　'+rankTag(rank(p))+'</strong>'+gauge('HP',Math.ceil(stat.hp*hpRatio(g,uid)),stat.hp)+'<progress aria-label="経験値" value="'+m.xp+'" max="'+nextXp(m.level)+'"></progress><small>経験値 '+m.xp+' / '+nextXp(m.level)+'</small>'+(duplicates.length>1?'<label>個体<select id="individual">'+duplicates.map(([id,x])=>option(id+'　Lv.'+x.level,id,id===uid)).join('')+'</select></label>':'')+'</div><div class="panel stat-panel"><h2>戦力 '+p+'</h2>'+radar(stat)+'<p>HP '+stat.hp+'・攻撃 '+stat.atk+'・防御 '+stat.def+'・魔力 '+stat.mag+'・速度 '+stat.spd+'</p><h2>スキル</h2><p>'+escape(m.evolved?s.evolutionSkill:s.skill)+'</p><p>'+escape(skillHelp[s.effect]??s.effect)+' · リンク '+linkDirections(s).map(d=>arrows[d]).join('')+'</p></div><div class="panel stat-panel"><h2>装備</h2>'+equipment.map(slot=>'<label>'+gearNames[slot]+(m.gear[slot]?img(items[m.gear[slot]],'gear-icon'):'')+'<select data-equip="'+slot+'">'+option('装備なし','',!m.gear[slot])+Object.entries(g.inventory).filter(([id])=>items[id].slot===slot).map(([id,n])=>option(items[id].name+' ×'+n,id,m.gear[slot]===id)).join('')+'</select></label>').join('')+'<div class="actions">'+button('おまかせ装備','auto-gear')+button('装備全解除','clear-gear')+(g.materials.gear?button('装備交換券を使う','gear-ticket'):'')+'</div><h2>育成</h2><p>'+(s.evolution?'進化：Lv.'+s.evolutionLevel+' ＋ 進化素材':'進化先なし')+'<br>覚醒：Lv.8 ＋ 覚醒素材（'+m.awaken+'/5）</p><div class="actions">'+button('強化 ×'+g.materials.stone,'upgrade','stone')+button('進化 ×'+g.materials.evolve,'upgrade','evolve','primary')+button('覚醒 ×'+g.materials.awaken,'upgrade','awaken')+'</div><div class="actions">'+Object.entries(g.inventory).filter(([id])=>Number(id.slice(1))>60).map(([id,n])=>button(escape(items[id].name)+' ×'+n,'material',id)).join('')+'</div>'+(duplicates.length>1?button('この個体を強化素材に交換','salvage'):'')+'</div></div></section>';
+  return '<section class="screen paper status"><div class="status-pager">'+arrow(-1,'前の仲間','←')+'<small>'+(index+1)+' / '+statusOrder.length+'</small>'+arrow(1,'次の仲間','→')+'</div><div class="screen-heading"><div><span class="chapter">'+s.id.toUpperCase()+' · '+elementNames[s.element]+'属性 · '+roleNames[s.role]+'</span><h1>'+escape(s.name)+'</h1>'+rarity(s)+'</div><div class="actions">'+button(m.favorite?'★ お気に入り':'☆ お気に入り','favorite')+button('とじる','close')+'</div></div><div class="status-grid"><div class="portrait panel">'+img(s)+'<div class="status-basics"><strong>Lv.'+m.level+'　'+rankTag(rank(p))+'</strong>'+gauge('HP',Math.ceil(stat.hp*hpRatio(g,uid)),stat.hp)+'<progress aria-label="経験値" value="'+m.xp+'" max="'+nextXp(m.level)+'"></progress><small>経験値 '+m.xp+' / '+nextXp(m.level)+'</small></div>'+(duplicates.length>1?'<label class="individual-picker">個体<select id="individual">'+duplicates.map(([id,x])=>option(id+'　Lv.'+x.level,id,id===uid)).join('')+'</select></label>':'')+'<details class="member-abilities"'+desktopOpen+'><summary>能力値とレーダー</summary><div class="combat-basics"><h2>戦力 '+p+'</h2>'+radar(stat)+'<p class="member-values">HP '+stat.hp+'・攻撃 '+stat.atk+'・防御 '+stat.def+'<br>魔力 '+stat.mag+'・耐性 '+stat.res+'・速度 '+stat.spd+'</p></div></details>'+linkPanel(s)+'</div>'+skillPanel(skillInformation(s,m))+'<details class="panel stat-panel member-equipment"'+desktopOpen+'><summary>装備・進化・覚醒</summary><h2>装備</h2>'+equipment.map(slot=>'<label>'+gearNames[slot]+(m.gear[slot]?img(items[m.gear[slot]],'gear-icon'):'')+'<select data-equip="'+slot+'">'+option('装備なし','',!m.gear[slot])+Object.entries(g.inventory).filter(([id])=>items[id].slot===slot).map(([id,n])=>option(items[id].name+' ×'+n,id,m.gear[slot]===id)).join('')+'</select></label>').join('')+'<div class="actions">'+button('おまかせ装備','auto-gear')+button('装備全解除','clear-gear')+(g.materials.gear?button('装備交換券を使う','gear-ticket'):'')+'</div><h2>育成</h2><p>'+(s.evolution?'進化：Lv.'+s.evolutionLevel+' ＋ 進化素材':'進化先なし')+'<br>覚醒：Lv.8 ＋ 覚醒素材（'+m.awaken+'/5）</p><div class="actions">'+button('強化 ×'+g.materials.stone,'upgrade','stone')+button('進化 ×'+g.materials.evolve,'upgrade','evolve','primary')+button('覚醒 ×'+g.materials.awaken,'upgrade','awaken')+'</div><div class="actions">'+Object.entries(g.inventory).filter(([id])=>Number(id.slice(1))>60).map(([id,n])=>button(escape(items[id].name)+' ×'+n,'material',id)).join('')+'</div>'+(duplicates.length>1?button('この個体を強化素材に交換','salvage'):'')+'</details></div></section>';
 }
 function drawQuestion(){
   const pool=category==='retry'?retryQuestions(g):questions.filter(q=>q.subject===category);
@@ -493,11 +513,13 @@ app.addEventListener('click',event=>{
     itemModal(lootCards([item.id])+'<div class="actions">'+button('あとで','close')+'</div>');
   } else if(action==='upgrade'){
     const old=byId[m.species];
+    const returnToStatus=Boolean(node.closest('.status-dialog'));
     if(!upgrade(g,uid,value)){say('素材やレベルを確認してね。');return;}
     save();render();
     if(value==='evolve') modal('<div class="reveal evolution rare"><span class="chapter">進化</span><div class="evolution-art">'+img(old,'before')+img(byId[m.species],'after')+'</div><h2>'+escape(byId[m.species].name)+'へ進化した！</h2>'+button('とじる','close','','primary')+'</div>');
     else if(value==='awaken')modal('<div class="reveal rare"><h2>覚醒！</h2>'+img(byId[m.species])+button('とじる','close')+'</div>');
     else {showStatus();say('経験値 ＋50');}
+    if(returnToStatus&&(value==='evolve'||value==='awaken'))app.querySelector('dialog')?.addEventListener('close',()=>showStatus(),{once:true});
   } else if(action==='material'){
     if(!useConsumable(g,uid,value)){say('使える条件を満たしていません。');return;}
     save();showStatus();say(itemEffect(items[value]));
