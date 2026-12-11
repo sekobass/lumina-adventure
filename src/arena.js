@@ -1,0 +1,125 @@
+// Uses the tower battle's event snapshots and windup → impact → recovery model.
+import {art,regions} from './game.js';
+
+const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
+export function mountArena(root,stage,units,result,{reduced=false,finish}) {
+  const field=root.querySelector('.battlefield');
+  const message=root.querySelector('.battle-message');
+  field.style.backgroundImage='url("'+art(regions[stage.region].image)+'")';
+  const positions=new Map();
+  for(const [i,unit] of units.entries()) {
+    const side=Number(unit.key[0]);
+    const row=unit.slot%3;
+    const back=unit.slot>=3;
+    const x=(back?[12,16,9]:[38,28,39])[row];
+    const y=(back?37:44)+row*22;
+    const node=document.createElement('div');
+    node.className='fighter'+(unit.boss?' boss-unit':'');
+    node.style.cssText='left:'+(side?100-x:x)+'%;top:'+y+'%;z-index:'+(10+row*2+Number(!back));
+    node.innerHTML='<div class="fighter-label"><b></b><progress></progress></div><div class="fighter-art"><img alt=""></div>';
+    node.querySelector('b').textContent=unit.name+' Lv.'+unit.level;
+    node.querySelector('img').src=art(unit.image);
+    node.querySelector('.fighter-art').style.animationDelay=(-i*.23)+'s';
+    field.append(node);
+    positions.set(unit.key,node);
+  }
+  function state(snapshot) {
+    for(const {key,hp,max} of snapshot) {
+      const node=positions.get(key);
+      const bar=node.querySelector('progress');
+      bar.max=max;bar.value=hp;bar.setAttribute('aria-label',hp+' / '+max+' HP');
+      node.classList.toggle('knocked-out',hp===0);
+    }
+  }
+  state(result.initial);
+  const animations=new Set();
+  let speed=1,paused=false,closed=false,index=0,elapsed=0,impact=false,stepNodes=[],last=performance.now(),frame;
+  const opening=stage.boss?1800:850;
+  const duration=Math.min(stage.boss?34000:31500,Math.max(15500,result.events.length*610))/Math.max(1,result.events.length);
+  const center=node=>({
+    x:field.clientWidth*parseFloat(node.style.left)/100,
+    y:field.clientHeight*parseFloat(node.style.top)/100-node.offsetHeight*.33
+  });
+  function animate(node,frames,ms) {
+    const a=node.animate(frames,{duration:ms,fill:'both',easing:'ease-in-out'});
+    a.playbackRate=speed;
+    animations.add(a);
+    return a;
+  }
+  function effect(kind,p,color,text='') {
+    const node=document.createElement('span');
+    node.className='battle-effect '+kind;
+    node.textContent=text;
+    node.style.cssText='left:'+p.x+'px;top:'+p.y+'px;--effect:'+color;
+    field.append(node);stepNodes.push(node);return node;
+  }
+  function windup(e) {
+    const actor=positions.get(e.actor),target=positions.get(e.target);
+    if(e.ultimate) {message.textContent=e.label;field.classList.add('ultimate-glow');}
+    if(reduced || e.kind==='status'||e.kind==='buff') return;
+    const from=center(actor),to=center(target);
+    if(e.ranged || e.kind==='heal') {
+      const orb=effect('projectile',from,tones[e.element]);
+      animate(orb,[{transform:'translate(0,0) scale(.55)'},{transform:'translate('+(to.x-from.x)*.55+'px,'+((to.y-from.y)*.55-24)+'px) scale(1.15)',offset:.55},{transform:'translate('+(to.x-from.x)+'px,'+(to.y-from.y)+'px) scale(.6)'}],duration*.48);
+    } else {
+      const dx=(to.x-from.x)*.84,dy=to.y-from.y;
+      actor.style.zIndex=25;
+      animate(actor,[{transform:'translate(-50%,-100%)'},{transform:'translate(calc(-50% + '+dx+'px),calc(-100% + '+dy+'px)) scale(1.13)',offset:.48},{transform:'translate(-50%,-100%)'}],duration*.97);
+    }
+  }
+  function land(e) {
+    const target=positions.get(e.target),p=center(target),healing=e.kind==='heal';
+    state(e.state);
+    const entry=document.createElement('li');
+    entry.textContent=e.label+(e.amount?' '+e.amount:'');
+    root.querySelector('.battle-log ol').prepend(entry);
+    if(!e.ultimate) message.textContent=e.label;
+    if(e.amount) {
+      const color=healing?'#c7ffb9':e.critical?'#ffe392':'#fff4e7';
+      const number=effect('damage',p,color,(healing?'+':'−')+e.amount);
+      animate(number,[{opacity:1,transform:'translate(-50%,0) scale(1.1)'},{opacity:.9,offset:.55},{opacity:0,transform:'translate(-50%,-34px)'}],duration*.52);
+      if(!reduced) {
+        const burst=effect('impact',p,tones[e.element]);
+        animate(burst,[{opacity:1,transform:'translate(-50%,-50%) scale(.2)'},{opacity:0,transform:'translate(-50%,-50%) scale(1.6)'}],duration*.42);
+        if(!healing) {
+          const direction=e.target.startsWith('1')?1:-1;
+          animate(target.querySelector('.fighter-art'),[{transform:'translateX(0)'},{transform:'translateX('+direction*22+'px) rotate('+direction*8+'deg)',filter:'brightness(1.5)',offset:.35},{transform:'translateX(0)'}],duration*.46);
+        }
+      }
+    }
+  }
+  function clean() {
+    for(const a of animations) a.cancel();
+    animations.clear();stepNodes.forEach(n=>n.remove());stepNodes=[];
+    field.classList.remove('ultimate-glow');
+    for(const [key,node] of positions) node.style.zIndex=10+Number(key[2])%3*2+Number(Number(key[2])<3);
+  }
+  function loop(now) {
+    if(closed) return;
+    const delta=Math.min(60,now-last);last=now;
+    if(!paused) {
+      elapsed+=delta*speed;
+      if(index===0) {
+        if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='バトル開始！';if(result.events[0]) windup(result.events[0]);}
+      } else {
+        const event=result.events[index-1];
+        if(event && elapsed>=duration*.48&&!impact) {impact=true;land(event);}
+        if(!event||elapsed>=duration) {
+          clean();index++;elapsed-=duration;impact=false;
+          const next=result.events[index-1];
+          if(!next) {closed=true;finish(result.won);return;}
+          windup(next);
+        }
+      }
+    }
+    frame=requestAnimationFrame(loop);
+  }
+  message.textContent=stage.boss?'強敵出現！ '+units.find(u=>u.boss)?.name:result.combo?'出撃コンボ ×'+result.combo:'仲間たち、出撃！';
+  if(stage.boss) field.classList.add('boss-field');
+  frame=requestAnimationFrame(loop);
+  return {
+    speed(value){speed=value;for(const a of animations) a.updatePlaybackRate(value);},
+    pause(){paused=!paused;field.classList.toggle('paused',paused);for(const a of animations) paused?a.pause():a.play();return paused;},
+    stop(){closed=true;cancelAnimationFrame(frame);clean();}
+  };
+}
