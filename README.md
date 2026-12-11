@@ -12,5 +12,14 @@ GitHub Pages はブランチのルートを配信できる静的構成です。�
 
 - `npm test` でデータ、戦闘、50チーム、装備、進化、修行、セーブの自動テストを実行。
 - `npm run simulate` で修行量別の攻略を測定。結果と条件は [検証レポート](docs/verification.md) に記載。
-- Playwright、Chromium、FFmpeg が利用できる環境で、サーバー起動中に `node tests/browser.cjs` を実行。環境に合わせて `LUMINA_PLAYWRIGHT`、`LUMINA_CHROMIUM`、`LUMINA_OUTPUT`、`LUMINA_URL` を指定できます。
+- Playwright、Chromium、FFmpeg が利用できる環境で、サーバー起動中に `node tests/browser-v2.cjs` を実行。環境に合わせて `LUMINA_PLAYWRIGHT`、`LUMINA_CHROMIUM`、`LUMINA_OUTPUT`、`LUMINA_URL` を指定できます。
 - 提供素材は v0.1。[素材検品表](docs/asset-audit.csv) に188点の現行サイズと公開前の修正対象を記録。
+
+## 第2次開発の冒険
+
+冒険では、通常敵か強敵を倒して守護者への道を開きます。仲間は1ターンに1回出撃でき、HPは戦闘後も残ります。別チームで続けるか、ターンを終えて仲間を回復してください。チーム一覧から選択中の敵へ直接出撃できます。
+
+- [ゲーム進行・GUI・ランク仕様](docs/gameplay-v2.md)
+- [第2次開発の検証結果と動画](docs/verification-v2.md)
+- `npm run simulate:v2` で20シードの比較を実行。
+- `node tests/browser-v2.cjs` でブラウザ検証。本体をポート4174で配信するか、`LUMINA_URL` を指定してください。

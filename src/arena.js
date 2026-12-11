@@ -1,8 +1,12 @@
 // Uses the tower battle's event snapshots and windup → impact → recovery model.
-import {art,regions} from './game.js';
+import {art,regions,power,rank} from './game.js';
 
 const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
-export function mountArena(root,stage,units,result,{reduced=false,finish}) {
+export const playbackTiming=(count,boss)=>({
+  opening:boss?480:230,
+  step:Math.max(88,Math.min(305,(boss?16800:15300)/Math.max(1,count)))
+});
+export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1,finish}) {
   const field=root.querySelector('.battlefield');
   const message=root.querySelector('.battle-message');
   field.style.backgroundImage='url("'+art(regions[stage.region].image)+'")';
@@ -17,7 +21,7 @@ export function mountArena(root,stage,units,result,{reduced=false,finish}) {
     node.className='fighter'+(unit.boss?' boss-unit':'');
     node.style.cssText='left:'+(side?100-x:x)+'%;top:'+y+'%;z-index:'+(10+row*2+Number(!back));
     node.innerHTML='<div class="fighter-label"><b></b><progress></progress></div><div class="fighter-art"><img alt=""></div>';
-    node.querySelector('b').textContent=unit.name+' Lv.'+unit.level;
+    node.querySelector('b').textContent=unit.name+' Lv.'+unit.level+' '+rank(power(unit.stats));
     node.querySelector('img').src=art(unit.image);
     node.querySelector('.fighter-art').style.animationDelay=(-i*.23)+'s';
     field.append(node);
@@ -33,9 +37,8 @@ export function mountArena(root,stage,units,result,{reduced=false,finish}) {
   }
   state(result.initial);
   const animations=new Set();
-  let speed=1,paused=false,closed=false,index=0,elapsed=0,impact=false,stepNodes=[],last=performance.now(),frame;
-  const opening=stage.boss?1800:850;
-  const duration=Math.min(stage.boss?34000:31500,Math.max(15500,result.events.length*610))/Math.max(1,result.events.length);
+  let speed=initialSpeed,paused=false,closed=false,index=0,elapsed=0,impact=false,stepNodes=[],last=performance.now(),frame;
+  const {opening,step:duration}=playbackTiming(result.events.length,stage.boss);
   const center=node=>({
     x:field.clientWidth*parseFloat(node.style.left)/100,
     y:field.clientHeight*parseFloat(node.style.top)/100-node.offsetHeight*.33

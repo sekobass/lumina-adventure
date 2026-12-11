@@ -1,3 +1,4 @@
+import {adventureRules as rules,trainingMilestones} from './data/gameplay.js';
 import manifest from '../lumina_assets/manifest.json' with {type:'json'};
 import data from './data/adventure.json' with {type:'json'};
 import {questionFromId} from './data/questions.js';
@@ -8,7 +9,11 @@ export const starters = ['m001','m002','m003'];
 export const stages = data.stages;
 export const regions = Object.fromEntries(manifest.backgrounds.map(entry => [entry.id,entry]));
 export const byId = Object.fromEntries(data.monsters.map((entry,i) => [entry.id,{...manifest.characters[i],...entry}]));
-export const items = Object.fromEntries(data.items.map((entry,i) => [entry.id,{...manifest.items[i],...entry}]));
+export const items = Object.fromEntries(data.items.map((entry,i) => {
+  const item={...manifest.items[i],...entry};
+  if(rules.gear.includes(item.id)) Object.assign(item,{name:'修行の光・'+item.name,value:34,study:true});
+  return [item.id,item];
+}));
 export const equipment = ['weapon','armor','accessory'];
 export const subjects = {reading:'読解',word:'算数文章題',calculation:'計算',language:'漢字・語彙',science:'理科・社会'};
 export const elementNames = {fire:'火',wood:'森',water:'水',light:'光',dark:'闇'};
@@ -66,18 +71,36 @@ export function stats(monster, member) {
   return {...result,crit:6+(monster.role==='scout'?6:0),heal:monster.role==='support'?1.23:1,proc:.02*member.awaken};
 }
 export const power = s => Math.round(s.hp*.48+s.atk*2+s.def*1.1+s.mag*1.5+s.res+s.spd);
-export const rank = p => ['E','D','C','B','A','S','SS'][[180,240,335,465,650,950].filter(n=>p>=n).length];
+export const rank = (p,team=false) => rules.rankLabels[(team?rules.teamThresholds:rules.individualThresholds).filter(n=>p>=n).length];
+export const arrows={up:'↑',down:'↓',left:'←',right:'→'};
+export function linkDirections(monster){
+  const index=Number(monster.id.slice(1));
+  return index<=3?['down','right','left']:[['up','left'],['down','right'],['up','right'],['down','left'],['up','down'],['left','right']][index%6];
+}
+export function linksFor(slots){
+  const links=[];
+  const connects=(a,b,from,to)=>{
+    if(slots[a]&&slots[b]&&(linkDirections(slots[a]).includes(from)||linkDirections(slots[b]).includes(to)))links.push([a,b]);
+  };
+  for(let i=0;i<3;i++)connects(i,i+3,'down','up');
+  for(const i of [0,1,3,4])connects(i,i+1,'right','left');
+  return links;
+}
 export const teamById = (g,id=g.active) => g.teams.find(t=>t.id===id);
 export function lineup(g,id=g.active) {
   const slots = teamById(g,id)?.slots ?? [];
+  const links=g.version===2?linksFor(slots.map(uid=>byId[g.members[uid]?.species])):null;
+  const bonus=links?.length*rules.linkPower||0;
   return slots.flatMap((uid,slot)=>{
     const member = g.members[uid];
     if (!member) return [];
     const monster = byId[member.species];
     const matching = slots.some((other,i)=>i!==slot && i%3===slot%3 && byId[g.members[other]?.species]?.element===monster.element);
     const s = stats(monster,member);
-    if (matching) {s.atk=Math.round(s.atk*1.12);s.mag=Math.round(s.mag*1.12);}
-    return {...monster,uid,slot,level:member.level,evolved:member.evolved,skillLevel:1+member.awaken,stats:s,link:matching};
+    if (links) {
+      for(const key of ['atk','mag','def','res'])s[key]=Math.round(s[key]*(1+bonus));
+    } else if (matching) {s.atk=Math.round(s.atk*1.12);s.mag=Math.round(s.mag*1.12);}
+    return {...monster,uid,slot,level:member.level,evolved:member.evolved,skillLevel:1+member.awaken,stats:s,link:links?links.some(pair=>pair.includes(slot)):matching};
   });
 }
 export function addTeam(g,source) {
@@ -132,8 +155,11 @@ export function resolve(g,stage,id,won,random=Math.random) {
   return result;
 }
 export function summon(g,rare=false,random=Math.random) {
-  if (rare ? g.materials.rare<1 : g.coins<75) return null;
-  if (rare) g.materials.rare--; else g.coins-=75;
+  if(rare==='ticket'){
+    if(!g.materials.ticket)return null;
+    g.materials.ticket--;rare=false;
+  } else if (rare ? g.materials.rare<1 : g.coins<75) return null;
+  else if (rare) g.materials.rare--; else g.coins-=75;
   const roll=random();
   const rarity=rare ? (roll<.2?5:4) : (roll<.035?5:roll<.11?4:roll<.28?3:roll<.55?2:1);
   const pool=Object.values(byId).filter(m=>m.rarity===rarity);
@@ -170,15 +196,27 @@ export function train(g,uid,q,answer,hinted,ms) {
   if (!m) return null;
   const correct=q.answer===answer;
   const before=power(stats(byId[m.species],m));
+  const repeat=g.version===2&&g.history.some(h=>h.id===q.id&&h.correct);
   g.history.push({id:q.id,subject:q.subject,correct,hinted,ms,time:new Date().toISOString()});
-  const result={correct,levels:0,delta:0,reward:null};
+  const result={correct,levels:0,delta:0,reward:null,xp:0,repeat};
+  if(correct&&repeat){
+    result.xp=5;result.levels=grantXp(m,result.xp);
+    result.delta=power(stats(byId[m.species],m))-before;return result;
+  }
   if (correct) {
-    result.levels=grantXp(m,25);
+    result.xp=g.version===2?(g.studyCount<180?rules.trainingXp:rules.advancedTrainingXp):25;
+    result.levels=grantXp(m,result.xp);
     result.delta=power(stats(byId[m.species],m))-before;
     g.points+=3;
-    const count=g.history.filter(x=>x.correct).length;
-    const entry=milestones[(count-1)%30+1];
-    if (entry) {g.materials[entry[0]]++;result.reward=entry[1];}
+    if(g.version===2){
+      const count=++g.studyCount;
+      const entry=trainingMilestones[(count-1)%30+1];
+      if(entry){const [key,amount,label]=entry;g.materials[key]+=amount;result.reward=label;}
+    } else {
+      const count=g.history.filter(x=>x.correct).length;
+      const entry=milestones[(count-1)%30+1];
+      if(entry){g.materials[entry[0]]++;result.reward=entry[1];}
+    }
   }
   return result;
 }

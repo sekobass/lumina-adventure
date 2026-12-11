@@ -42,12 +42,14 @@ export function enemiesFor(floor) {
     };
   });
 }
-export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = false } = {}) {
+export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = false, sortieBoost = null } = {}) {
   const random = seeded(seed),
     { battle } = config;
   const toUnit = (u, side) => {
     const stats = { ...u.stats };
-    if (side === 0 && combo) {
+    if (side === 0 && sortieBoost !== null) {
+      for (const key of ['atk','mag','def','res']) stats[key]=Math.round(stats[key]*(1+sortieBoost));
+    } else if (side === 0 && combo) {
       const boost = combo * (battle.comboAttack + (boss ? battle.bossSupport : 0));
       for (const key of ['atk', 'mag']) stats[key] = Math.round(stats[key] * (1 + boost));
       for (const key of ['def', 'res'])
@@ -58,7 +60,7 @@ export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = fa
       side,
       stats,
       key: `${side}-${u.slot}`,
-      hp: stats.hp,
+      hp: Math.ceil(stats.hp * (u.hpRatio ?? 1)),
       effects: {},
       damage: 0,
       healing: 0,

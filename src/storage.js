@@ -1,11 +1,13 @@
 import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js';
 
+import {prepareExpedition, encounterIds, turnLimit} from './expedition.js';
+
 const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
 export function parseSave(json) {
   const g=JSON.parse(json);
   const assert=valid=>{if(!valid) throw new Error('セーブデータの形式が正しくありません。');};
-  assert(object(g)&&g.version===1&&object(g.members)&&object(g.seen)&&object(g.inventory)&&object(g.materials));
+  assert(object(g)&&[1,2].includes(g.version)&&object(g.members)&&object(g.seen)&&object(g.inventory)&&object(g.materials));
   assert(typeof g.started==='boolean'&&typeof g.reduced==='boolean'&&integer(g.unlocked,1,100));
   for(const key of ['wins','points','coins','teamScroll']) assert(integer(g[key],0,Number.MAX_SAFE_INTEGER));
   for(const key of ['nextTeam','nextMember']) assert(integer(g[key],1,Number.MAX_SAFE_INTEGER-1));
@@ -37,11 +39,30 @@ export function parseSave(json) {
   if(g.lastSortie!==null) assert(object(g.lastSortie)&&integer(g.lastSortie.chain,1,5)&&Array.isArray(g.lastSortie.ids)&&g.lastSortie.ids.length<=6&&g.lastSortie.ids.every(id=>Object.hasOwn(g.members,id)));
   assert(Array.isArray(g.history));
   for(const h of g.history) assert(object(h)&&typeof h.id==='string'&&Object.hasOwn(subjects,h.subject)&&typeof h.correct==='boolean'&&typeof h.hinted==='boolean'&&Number.isFinite(h.ms)&&h.ms>=0&&Number.isFinite(Date.parse(h.time)));
+  if(g.version===2){
+    assert([1,2,4].includes(g.speed)&&integer(g.frontier,1,100)&&integer(g.cleared,0,g.frontier));
+    assert(g.frontier===Math.min(100,g.cleared+1)&&g.unlocked===g.frontier);
+    assert(integer(g.materials.ticket,0,Number.MAX_SAFE_INTEGER)&&object(g.rewards));
+    assert(integer(g.studyCount,0,new Set(g.history.filter(h=>h.correct).map(h=>h.id)).size));
+    for(const [key,value] of Object.entries(g.rewards))assert(/^([1-9][0-9]?|100)-(scout|elite|boss)$/.test(key)&&value===true);
+    const r=g.expedition;
+    if(r!==null){
+      assert(object(r)&&integer(r.floor,1,g.frontier)&&integer(r.remaining,0,turnLimit(r.floor))&&integer(r.turn,1,turnLimit(r.floor)));
+      assert(['active','clear','timeout','retreated'].includes(r.phase)&&encounterIds.includes(r.selected));
+      assert(integer(r.combo,0,5)&&integer(r.gold,0,Number.MAX_SAFE_INTEGER));
+      assert(Array.isArray(r.used)&&new Set(r.used).size===r.used.length&&r.used.every(id=>Object.hasOwn(g.members,id)));
+      assert(Array.isArray(r.wins)&&new Set(r.wins).size===r.wins.length&&r.wins.every(id=>encounterIds.includes(id)));
+      const ratio=value=>Number.isFinite(value)&&value>=0&&value<=1;
+      assert(object(r.hp)&&Object.entries(r.hp).every(([id,value])=>Object.hasOwn(g.members,id)&&ratio(value)));
+      assert(object(r.foes)&&Object.entries(r.foes).every(([id,slots])=>encounterIds.includes(id)&&object(slots)&&Object.entries(slots).every(([slot,value])=>/^[0-5]$/.test(slot)&&ratio(value))));
+      assert((r.remaining===0)===(r.phase==='timeout')&&(r.phase==='clear')===r.wins.includes('boss'));
+    }
+  }
   return g;
 }
 export function load() {
   const raw=localStorage.getItem(saveKey);
-  return raw===null?newGame():parseSave(raw);
+  return prepareExpedition(raw===null?newGame():parseSave(raw));
 }
 export const persist=g=>localStorage.setItem(saveKey,JSON.stringify(g));
 export const csv=g=> '\ufeff'+[

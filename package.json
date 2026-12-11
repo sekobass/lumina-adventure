@@ -1,1 +1,10 @@
-{"name":"lumina-adventure","private":true,"type":"module","scripts":{"test":"node --test tests/game.test.js","simulate":"node tests/simulate.js"}}
+{
+  "name": "lumina-adventure",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/game.test.js tests/expedition.test.js",
+    "simulate": "node tests/simulate.js",
+    "simulate:v2": "node tests/simulate-v2.js"
+  }
+}
