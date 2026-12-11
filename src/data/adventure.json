@@ -1,0 +1,5080 @@
+{
+  "monsters": [
+    {
+      "id": "m001",
+      "element": "wood",
+      "role": "fighter",
+      "rarity": 1,
+      "skill": "こねこの一撃",
+      "effect": "strike",
+      "evolutionSkill": "こねこの光技",
+      "base": [
+        106,
+        28,
+        16,
+        31,
+        12,
+        19
+      ],
+      "evolution": "m018",
+      "evolutionLevel": 6,
+      "dropStage": null
+    },
+    {
+      "id": "m002",
+      "element": "water",
+      "role": "magic",
+      "rarity": 1,
+      "skill": "きつねびの魔法",
+      "effect": "magic",
+      "evolutionSkill": "きつねびの光技",
+      "base": [
+        113,
+        31,
+        13,
+        27,
+        15,
+        12
+      ],
+      "evolution": "m021",
+      "evolutionLevel": 6,
+      "dropStage": null
+    },
+    {
+      "id": "m003",
+      "element": "light",
+      "role": "guard",
+      "rarity": 1,
+      "skill": "うさもの守り",
+      "effect": "guard",
+      "evolutionSkill": "うさもの光技",
+      "base": [
+        102,
+        26,
+        10,
+        32,
+        18,
+        19
+      ],
+      "evolution": "m047",
+      "evolutionLevel": 6,
+      "dropStage": null
+    },
+    {
+      "id": "m004",
+      "element": "dark",
+      "role": "support",
+      "rarity": 1,
+      "skill": "おおかみるのいやし",
+      "effect": "heal",
+      "evolutionSkill": "おおかみるの光技",
+      "base": [
+        109,
+        29,
+        17,
+        28,
+        10,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 4
+    },
+    {
+      "id": "m005",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 1,
+      "skill": "いのまるの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "いのまるの光技",
+      "base": [
+        116,
+        32,
+        14,
+        33,
+        13,
+        19
+      ],
+      "evolution": "m049",
+      "evolutionLevel": 6,
+      "dropStage": 5
+    },
+    {
+      "id": "m006",
+      "element": "wood",
+      "role": "fighter",
+      "rarity": 2,
+      "skill": "そらとりの炎",
+      "effect": "burn",
+      "evolutionSkill": "そらとりの光技",
+      "base": [
+        110,
+        29,
+        11,
+        31,
+        16,
+        12
+      ],
+      "evolution": "m040",
+      "evolutionLevel": 6,
+      "dropStage": 6
+    },
+    {
+      "id": "m007",
+      "element": "water",
+      "role": "magic",
+      "rarity": 2,
+      "skill": "くまじろの追い風",
+      "effect": "haste",
+      "evolutionSkill": "くまじろの光技",
+      "base": [
+        117,
+        32,
+        18,
+        36,
+        19,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 7
+    },
+    {
+      "id": "m008",
+      "element": "light",
+      "role": "guard",
+      "rarity": 2,
+      "skill": "しかのこの封印",
+      "effect": "weaken",
+      "evolutionSkill": "しかのこの光技",
+      "base": [
+        106,
+        27,
+        15,
+        32,
+        11,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 8
+    },
+    {
+      "id": "m009",
+      "element": "dark",
+      "role": "support",
+      "rarity": 2,
+      "skill": "たぬまるの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "たぬまるの光技",
+      "base": [
+        113,
+        30,
+        12,
+        28,
+        14,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 9
+    },
+    {
+      "id": "m010",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 2,
+      "skill": "はりのすけの一撃",
+      "effect": "strike",
+      "evolutionSkill": "はりのすけの光技",
+      "base": [
+        120,
+        33,
+        9,
+        33,
+        17,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 10
+    },
+    {
+      "id": "m011",
+      "element": "wood",
+      "role": "fighter",
+      "rarity": 3,
+      "skill": "とらまるの魔法",
+      "effect": "magic",
+      "evolutionSkill": "とらまるの光技",
+      "base": [
+        114,
+        30,
+        16,
+        31,
+        9,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 11
+    },
+    {
+      "id": "m012",
+      "element": "water",
+      "role": "magic",
+      "rarity": 3,
+      "skill": "やぎもこの守り",
+      "effect": "guard",
+      "evolutionSkill": "やぎもこの光技",
+      "base": [
+        121,
+        33,
+        13,
+        36,
+        12,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 12
+    },
+    {
+      "id": "m013",
+      "element": "light",
+      "role": "guard",
+      "rarity": 3,
+      "skill": "かわうそのいやし",
+      "effect": "heal",
+      "evolutionSkill": "かわうその光技",
+      "base": [
+        110,
+        36,
+        10,
+        32,
+        15,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 13
+    },
+    {
+      "id": "m014",
+      "element": "dark",
+      "role": "support",
+      "rarity": 3,
+      "skill": "こうもりんの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "こうもりんの光技",
+      "base": [
+        117,
+        31,
+        17,
+        37,
+        18,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 14
+    },
+    {
+      "id": "m015",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 3,
+      "skill": "とかげまるの炎",
+      "effect": "burn",
+      "evolutionSkill": "とかげまるの光技",
+      "base": [
+        124,
+        34,
+        14,
+        33,
+        10,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 15
+    },
+    {
+      "id": "m016",
+      "element": "wood",
+      "role": "fighter",
+      "rarity": 4,
+      "skill": "ふくろうの追い風",
+      "effect": "haste",
+      "evolutionSkill": "ふくろうの光技",
+      "base": [
+        118,
+        31,
+        11,
+        40,
+        13,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 16
+    },
+    {
+      "id": "m017",
+      "element": "water",
+      "role": "magic",
+      "rarity": 4,
+      "skill": "にわとりんの封印",
+      "effect": "weaken",
+      "evolutionSkill": "にわとりんの光技",
+      "base": [
+        125,
+        34,
+        18,
+        36,
+        16,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 17
+    },
+    {
+      "id": "m018",
+      "element": "light",
+      "role": "guard",
+      "rarity": 4,
+      "skill": "ゆきひょうの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "ゆきひょうの光技",
+      "base": [
+        114,
+        37,
+        15,
+        32,
+        19,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 18
+    },
+    {
+      "id": "m019",
+      "element": "dark",
+      "role": "support",
+      "rarity": 4,
+      "skill": "やまねこの一撃",
+      "effect": "strike",
+      "evolutionSkill": "やまねこの光技",
+      "base": [
+        121,
+        32,
+        12,
+        37,
+        11,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 19
+    },
+    {
+      "id": "m020",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 4,
+      "skill": "びーばーの魔法",
+      "effect": "magic",
+      "evolutionSkill": "びーばーの光技",
+      "base": [
+        128,
+        35,
+        9,
+        33,
+        14,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 20
+    },
+    {
+      "id": "m021",
+      "element": "wood",
+      "role": "fighter",
+      "rarity": 5,
+      "skill": "すなぎつねの守り",
+      "effect": "guard",
+      "evolutionSkill": "すなぎつねの光技",
+      "base": [
+        122,
+        40,
+        16,
+        40,
+        17,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 21
+    },
+    {
+      "id": "m022",
+      "element": "water",
+      "role": "magic",
+      "rarity": 5,
+      "skill": "あなぐまのいやし",
+      "effect": "heal",
+      "evolutionSkill": "あなぐまの光技",
+      "base": [
+        129,
+        35,
+        13,
+        36,
+        9,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 22
+    },
+    {
+      "id": "m023",
+      "element": "light",
+      "role": "guard",
+      "rarity": 5,
+      "skill": "いたちまるの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "いたちまるの光技",
+      "base": [
+        136,
+        38,
+        10,
+        41,
+        12,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 23
+    },
+    {
+      "id": "m024",
+      "element": "dark",
+      "role": "support",
+      "rarity": 5,
+      "skill": "かぴのすけの炎",
+      "effect": "burn",
+      "evolutionSkill": "かぴのすけの光技",
+      "base": [
+        125,
+        33,
+        17,
+        37,
+        15,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 24
+    },
+    {
+      "id": "m025",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 5,
+      "skill": "りゅうししの追い風",
+      "effect": "haste",
+      "evolutionSkill": "りゅうししの光技",
+      "base": [
+        132,
+        36,
+        14,
+        42,
+        18,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 25
+    },
+    {
+      "id": "m026",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 1,
+      "skill": "ほのおりゅうの封印",
+      "effect": "weaken",
+      "evolutionSkill": "ほのおりゅうの光技",
+      "base": [
+        101,
+        31,
+        11,
+        30,
+        10,
+        12
+      ],
+      "evolution": "m038",
+      "evolutionLevel": 8,
+      "dropStage": 26
+    },
+    {
+      "id": "m027",
+      "element": "light",
+      "role": "magic",
+      "rarity": 1,
+      "skill": "みずりゅうの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "みずりゅうの光技",
+      "base": [
+        108,
+        26,
+        18,
+        26,
+        13,
+        19
+      ],
+      "evolution": "m034",
+      "evolutionLevel": 8,
+      "dropStage": 27
+    },
+    {
+      "id": "m028",
+      "element": "dark",
+      "role": "guard",
+      "rarity": 1,
+      "skill": "かぜりゅうの一撃",
+      "effect": "strike",
+      "evolutionSkill": "かぜりゅうの光技",
+      "base": [
+        115,
+        29,
+        15,
+        31,
+        16,
+        12
+      ],
+      "evolution": "m041",
+      "evolutionLevel": 8,
+      "dropStage": 28
+    },
+    {
+      "id": "m029",
+      "element": "fire",
+      "role": "support",
+      "rarity": 1,
+      "skill": "つちりゅうの魔法",
+      "effect": "magic",
+      "evolutionSkill": "つちりゅうの光技",
+      "base": [
+        104,
+        32,
+        12,
+        27,
+        19,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 29
+    },
+    {
+      "id": "m030",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 1,
+      "skill": "せいりゅうの守り",
+      "effect": "guard",
+      "evolutionSkill": "せいりゅうの光技",
+      "base": [
+        111,
+        27,
+        9,
+        32,
+        11,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 30
+    },
+    {
+      "id": "m031",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 2,
+      "skill": "やみりゅうのいやし",
+      "effect": "heal",
+      "evolutionSkill": "やみりゅうの光技",
+      "base": [
+        105,
+        32,
+        16,
+        30,
+        14,
+        19
+      ],
+      "evolution": "m035",
+      "evolutionLevel": 8,
+      "dropStage": 31
+    },
+    {
+      "id": "m032",
+      "element": "light",
+      "role": "magic",
+      "rarity": 2,
+      "skill": "こつりゅうの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "こつりゅうの光技",
+      "base": [
+        112,
+        27,
+        13,
+        35,
+        17,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 32
+    },
+    {
+      "id": "m033",
+      "element": "dark",
+      "role": "guard",
+      "rarity": 2,
+      "skill": "ワイバーンの炎",
+      "effect": "burn",
+      "evolutionSkill": "ワイバーンの光技",
+      "base": [
+        119,
+        30,
+        10,
+        31,
+        9,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 33
+    },
+    {
+      "id": "m034",
+      "element": "fire",
+      "role": "support",
+      "rarity": 2,
+      "skill": "うんりゅうの追い風",
+      "effect": "haste",
+      "evolutionSkill": "うんりゅうの光技",
+      "base": [
+        108,
+        33,
+        17,
+        36,
+        12,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 34
+    },
+    {
+      "id": "m035",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 2,
+      "skill": "ヒドラの封印",
+      "effect": "weaken",
+      "evolutionSkill": "ヒドラの光技",
+      "base": [
+        115,
+        28,
+        14,
+        32,
+        15,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 35
+    },
+    {
+      "id": "m036",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 3,
+      "skill": "ししごうの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "ししごうの光技",
+      "base": [
+        109,
+        33,
+        11,
+        30,
+        18,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 36
+    },
+    {
+      "id": "m037",
+      "element": "light",
+      "role": "magic",
+      "rarity": 3,
+      "skill": "ひょうじゅうの一撃",
+      "effect": "strike",
+      "evolutionSkill": "ひょうじゅうの光技",
+      "base": [
+        116,
+        36,
+        18,
+        35,
+        10,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 37
+    },
+    {
+      "id": "m038",
+      "element": "dark",
+      "role": "guard",
+      "rarity": 3,
+      "skill": "らいじゅうの魔法",
+      "effect": "magic",
+      "evolutionSkill": "らいじゅうの光技",
+      "base": [
+        123,
+        31,
+        15,
+        31,
+        13,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 38
+    },
+    {
+      "id": "m039",
+      "element": "fire",
+      "role": "support",
+      "rarity": 3,
+      "skill": "きりんの守り",
+      "effect": "guard",
+      "evolutionSkill": "きりんの光技",
+      "base": [
+        112,
+        34,
+        12,
+        36,
+        16,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 39
+    },
+    {
+      "id": "m040",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 3,
+      "skill": "グリフォンのいやし",
+      "effect": "heal",
+      "evolutionSkill": "グリフォンの光技",
+      "base": [
+        119,
+        29,
+        9,
+        32,
+        19,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 40
+    },
+    {
+      "id": "m041",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 4,
+      "skill": "もりのけものの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "もりのけものの光技",
+      "base": [
+        131,
+        34,
+        16,
+        39,
+        11,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 41
+    },
+    {
+      "id": "m042",
+      "element": "light",
+      "role": "magic",
+      "rarity": 4,
+      "skill": "マグマじゅうの炎",
+      "effect": "burn",
+      "evolutionSkill": "マグマじゅうの光技",
+      "base": [
+        120,
+        37,
+        13,
+        35,
+        14,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 42
+    },
+    {
+      "id": "m043",
+      "element": "dark",
+      "role": "guard",
+      "rarity": 4,
+      "skill": "クリスタルりゅうの追い風",
+      "effect": "haste",
+      "evolutionSkill": "クリスタルりゅうの光技",
+      "base": [
+        127,
+        32,
+        10,
+        40,
+        17,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 43
+    },
+    {
+      "id": "m044",
+      "element": "fire",
+      "role": "support",
+      "rarity": 4,
+      "skill": "かいりゅうの封印",
+      "effect": "weaken",
+      "evolutionSkill": "かいりゅうの光技",
+      "base": [
+        116,
+        35,
+        17,
+        36,
+        9,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 44
+    },
+    {
+      "id": "m045",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 4,
+      "skill": "スフィンクスの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "スフィンクスの光技",
+      "base": [
+        123,
+        38,
+        14,
+        32,
+        12,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 45
+    },
+    {
+      "id": "m046",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 5,
+      "skill": "ドラミーの一撃",
+      "effect": "strike",
+      "evolutionSkill": "ドラミーの光技",
+      "base": [
+        135,
+        35,
+        11,
+        39,
+        15,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 46
+    },
+    {
+      "id": "m047",
+      "element": "light",
+      "role": "magic",
+      "rarity": 5,
+      "skill": "ユニコルの魔法",
+      "effect": "magic",
+      "evolutionSkill": "ユニコルの光技",
+      "base": [
+        124,
+        38,
+        18,
+        35,
+        18,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 47
+    },
+    {
+      "id": "m048",
+      "element": "dark",
+      "role": "guard",
+      "rarity": 5,
+      "skill": "ほのおきつねの守り",
+      "effect": "guard",
+      "evolutionSkill": "ほのおきつねの光技",
+      "base": [
+        131,
+        33,
+        15,
+        40,
+        10,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 48
+    },
+    {
+      "id": "m049",
+      "element": "fire",
+      "role": "support",
+      "rarity": 5,
+      "skill": "ぎゅうじんのいやし",
+      "effect": "heal",
+      "evolutionSkill": "ぎゅうじんの光技",
+      "base": [
+        120,
+        36,
+        12,
+        36,
+        13,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 49
+    },
+    {
+      "id": "m050",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 5,
+      "skill": "つきまどうの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "つきまどうの光技",
+      "base": [
+        127,
+        39,
+        9,
+        41,
+        16,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 50
+    },
+    {
+      "id": "m051",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 1,
+      "skill": "あかりの炎",
+      "effect": "burn",
+      "evolutionSkill": "あかりの光技",
+      "base": [
+        114,
+        26,
+        16,
+        29,
+        19,
+        19
+      ],
+      "evolution": "m065",
+      "evolutionLevel": 10,
+      "dropStage": 51
+    },
+    {
+      "id": "m052",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 1,
+      "skill": "レンの追い風",
+      "effect": "haste",
+      "evolutionSkill": "レンの光技",
+      "base": [
+        103,
+        29,
+        13,
+        34,
+        11,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 52
+    },
+    {
+      "id": "m053",
+      "element": "fire",
+      "role": "guard",
+      "rarity": 1,
+      "skill": "みことの封印",
+      "effect": "weaken",
+      "evolutionSkill": "みことの光技",
+      "base": [
+        110,
+        32,
+        10,
+        30,
+        14,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 53
+    },
+    {
+      "id": "m054",
+      "element": "wood",
+      "role": "support",
+      "rarity": 1,
+      "skill": "シエルの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "シエルの光技",
+      "base": [
+        99,
+        27,
+        17,
+        26,
+        17,
+        12
+      ],
+      "evolution": "m072",
+      "evolutionLevel": 10,
+      "dropStage": 54
+    },
+    {
+      "id": "m055",
+      "element": "water",
+      "role": "scout",
+      "rarity": 1,
+      "skill": "ルカの一撃",
+      "effect": "strike",
+      "evolutionSkill": "ルカの光技",
+      "base": [
+        106,
+        30,
+        14,
+        31,
+        9,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 55
+    },
+    {
+      "id": "m056",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 2,
+      "skill": "セリナの魔法",
+      "effect": "magic",
+      "evolutionSkill": "セリナの光技",
+      "base": [
+        118,
+        27,
+        11,
+        29,
+        12,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 56
+    },
+    {
+      "id": "m057",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 2,
+      "skill": "カインの守り",
+      "effect": "guard",
+      "evolutionSkill": "カインの光技",
+      "base": [
+        107,
+        30,
+        18,
+        34,
+        15,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 57
+    },
+    {
+      "id": "m058",
+      "element": "fire",
+      "role": "guard",
+      "rarity": 2,
+      "skill": "フィーナのいやし",
+      "effect": "heal",
+      "evolutionSkill": "フィーナの光技",
+      "base": [
+        114,
+        33,
+        15,
+        30,
+        18,
+        12
+      ],
+      "evolution": "m064",
+      "evolutionLevel": 10,
+      "dropStage": 58
+    },
+    {
+      "id": "m059",
+      "element": "wood",
+      "role": "support",
+      "rarity": 2,
+      "skill": "リルの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "リルの光技",
+      "base": [
+        121,
+        28,
+        12,
+        35,
+        10,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 59
+    },
+    {
+      "id": "m060",
+      "element": "water",
+      "role": "scout",
+      "rarity": 2,
+      "skill": "トーヤの炎",
+      "effect": "burn",
+      "evolutionSkill": "トーヤの光技",
+      "base": [
+        110,
+        31,
+        9,
+        31,
+        13,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 60
+    },
+    {
+      "id": "m061",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 3,
+      "skill": "ユイの追い風",
+      "effect": "haste",
+      "evolutionSkill": "ユイの光技",
+      "base": [
+        122,
+        36,
+        16,
+        38,
+        16,
+        19
+      ],
+      "evolution": "m069",
+      "evolutionLevel": 10,
+      "dropStage": 61
+    },
+    {
+      "id": "m062",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 3,
+      "skill": "フレアの封印",
+      "effect": "weaken",
+      "evolutionSkill": "フレアの光技",
+      "base": [
+        111,
+        31,
+        13,
+        34,
+        19,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 62
+    },
+    {
+      "id": "m063",
+      "element": "fire",
+      "role": "guard",
+      "rarity": 3,
+      "skill": "シルフの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "シルフの光技",
+      "base": [
+        118,
+        34,
+        10,
+        30,
+        11,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 63
+    },
+    {
+      "id": "m064",
+      "element": "wood",
+      "role": "support",
+      "rarity": 3,
+      "skill": "ルミの一撃",
+      "effect": "strike",
+      "evolutionSkill": "ルミの光技",
+      "base": [
+        125,
+        29,
+        17,
+        35,
+        14,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 64
+    },
+    {
+      "id": "m065",
+      "element": "water",
+      "role": "scout",
+      "rarity": 3,
+      "skill": "ノクスの魔法",
+      "effect": "magic",
+      "evolutionSkill": "ノクスの光技",
+      "base": [
+        114,
+        32,
+        14,
+        31,
+        17,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 65
+    },
+    {
+      "id": "m066",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 4,
+      "skill": "モリトの守り",
+      "effect": "guard",
+      "evolutionSkill": "モリトの光技",
+      "base": [
+        126,
+        37,
+        11,
+        38,
+        9,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 66
+    },
+    {
+      "id": "m067",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 4,
+      "skill": "ハナのいやし",
+      "effect": "heal",
+      "evolutionSkill": "ハナの光技",
+      "base": [
+        115,
+        32,
+        18,
+        34,
+        12,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 67
+    },
+    {
+      "id": "m068",
+      "element": "fire",
+      "role": "guard",
+      "rarity": 4,
+      "skill": "ツキヨの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "ツキヨの光技",
+      "base": [
+        122,
+        35,
+        15,
+        39,
+        15,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 68
+    },
+    {
+      "id": "m069",
+      "element": "wood",
+      "role": "support",
+      "rarity": 4,
+      "skill": "ユキノの炎",
+      "effect": "burn",
+      "evolutionSkill": "ユキノの光技",
+      "base": [
+        129,
+        38,
+        12,
+        35,
+        18,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 69
+    },
+    {
+      "id": "m070",
+      "element": "water",
+      "role": "scout",
+      "rarity": 4,
+      "skill": "コハクの追い風",
+      "effect": "haste",
+      "evolutionSkill": "コハクの光技",
+      "base": [
+        118,
+        33,
+        9,
+        40,
+        10,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 70
+    },
+    {
+      "id": "m071",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 5,
+      "skill": "マオの封印",
+      "effect": "weaken",
+      "evolutionSkill": "マオの光技",
+      "base": [
+        130,
+        38,
+        16,
+        38,
+        13,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 71
+    },
+    {
+      "id": "m072",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 5,
+      "skill": "クロエの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "クロエの光技",
+      "base": [
+        119,
+        33,
+        13,
+        34,
+        16,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 72
+    },
+    {
+      "id": "m073",
+      "element": "fire",
+      "role": "guard",
+      "rarity": 5,
+      "skill": "パルの一撃",
+      "effect": "strike",
+      "evolutionSkill": "パルの光技",
+      "base": [
+        126,
+        36,
+        10,
+        39,
+        19,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 73
+    },
+    {
+      "id": "m074",
+      "element": "wood",
+      "role": "support",
+      "rarity": 5,
+      "skill": "メルの魔法",
+      "effect": "magic",
+      "evolutionSkill": "メルの光技",
+      "base": [
+        133,
+        39,
+        17,
+        35,
+        11,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 74
+    },
+    {
+      "id": "m075",
+      "element": "water",
+      "role": "scout",
+      "rarity": 5,
+      "skill": "イオの守り",
+      "effect": "guard",
+      "evolutionSkill": "イオの光技",
+      "base": [
+        122,
+        34,
+        14,
+        40,
+        14,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 75
+    },
+    {
+      "id": "m076",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 1,
+      "skill": "みずもちのいやし",
+      "effect": "heal",
+      "evolutionSkill": "みずもちの光技",
+      "base": [
+        109,
+        29,
+        11,
+        28,
+        17,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 76
+    },
+    {
+      "id": "m077",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 1,
+      "skill": "はなぷるの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "はなぷるの光技",
+      "base": [
+        116,
+        32,
+        18,
+        33,
+        9,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 77
+    },
+    {
+      "id": "m078",
+      "element": "wood",
+      "role": "guard",
+      "rarity": 1,
+      "skill": "こけぷるの炎",
+      "effect": "burn",
+      "evolutionSkill": "こけぷるの光技",
+      "base": [
+        105,
+        27,
+        15,
+        29,
+        12,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 78
+    },
+    {
+      "id": "m079",
+      "element": "water",
+      "role": "support",
+      "rarity": 1,
+      "skill": "はちみつるの追い風",
+      "effect": "haste",
+      "evolutionSkill": "はちみつるの光技",
+      "base": [
+        112,
+        30,
+        12,
+        34,
+        15,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 79
+    },
+    {
+      "id": "m080",
+      "element": "light",
+      "role": "scout",
+      "rarity": 1,
+      "skill": "ほしぷるの封印",
+      "effect": "weaken",
+      "evolutionSkill": "ほしぷるの光技",
+      "base": [
+        101,
+        25,
+        9,
+        30,
+        18,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 80
+    },
+    {
+      "id": "m081",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 2,
+      "skill": "マンドラの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "マンドラの光技",
+      "base": [
+        113,
+        30,
+        16,
+        28,
+        10,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 81
+    },
+    {
+      "id": "m082",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 2,
+      "skill": "きのぽんの一撃",
+      "effect": "strike",
+      "evolutionSkill": "きのぽんの光技",
+      "base": [
+        120,
+        33,
+        13,
+        33,
+        13,
+        12
+      ],
+      "evolution": "m093",
+      "evolutionLevel": 12,
+      "dropStage": 82
+    },
+    {
+      "id": "m083",
+      "element": "wood",
+      "role": "guard",
+      "rarity": 2,
+      "skill": "ひまはなの魔法",
+      "effect": "magic",
+      "evolutionSkill": "ひまはなの光技",
+      "base": [
+        109,
+        28,
+        10,
+        29,
+        16,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 83
+    },
+    {
+      "id": "m084",
+      "element": "water",
+      "role": "support",
+      "rarity": 2,
+      "skill": "さぼてんこの守り",
+      "effect": "guard",
+      "evolutionSkill": "さぼてんこの光技",
+      "base": [
+        116,
+        31,
+        17,
+        34,
+        19,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 84
+    },
+    {
+      "id": "m085",
+      "element": "light",
+      "role": "scout",
+      "rarity": 2,
+      "skill": "すずらんのいやし",
+      "effect": "heal",
+      "evolutionSkill": "すずらんの光技",
+      "base": [
+        105,
+        34,
+        14,
+        30,
+        11,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 85
+    },
+    {
+      "id": "m086",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 3,
+      "skill": "ランタンゴーストの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "ランタンゴーストの光技",
+      "base": [
+        117,
+        31,
+        11,
+        37,
+        14,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 86
+    },
+    {
+      "id": "m087",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 3,
+      "skill": "ひとだまるの炎",
+      "effect": "burn",
+      "evolutionSkill": "ひとだまるの光技",
+      "base": [
+        124,
+        34,
+        18,
+        33,
+        17,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 87
+    },
+    {
+      "id": "m088",
+      "element": "wood",
+      "role": "guard",
+      "rarity": 3,
+      "skill": "ぬいれいの追い風",
+      "effect": "haste",
+      "evolutionSkill": "ぬいれいの光技",
+      "base": [
+        113,
+        29,
+        15,
+        38,
+        9,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 88
+    },
+    {
+      "id": "m089",
+      "element": "water",
+      "role": "support",
+      "rarity": 3,
+      "skill": "たまゆらの封印",
+      "effect": "weaken",
+      "evolutionSkill": "たまゆらの光技",
+      "base": [
+        120,
+        32,
+        12,
+        34,
+        12,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 89
+    },
+    {
+      "id": "m090",
+      "element": "light",
+      "role": "scout",
+      "rarity": 3,
+      "skill": "しょもんれいの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "しょもんれいの光技",
+      "base": [
+        109,
+        35,
+        9,
+        30,
+        15,
+        12
+      ],
+      "evolution": "m098",
+      "evolutionLevel": 12,
+      "dropStage": 90
+    },
+    {
+      "id": "m091",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 4,
+      "skill": "いわごろうの一撃",
+      "effect": "strike",
+      "evolutionSkill": "いわごろうの光技",
+      "base": [
+        121,
+        32,
+        16,
+        37,
+        18,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 91
+    },
+    {
+      "id": "m092",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 4,
+      "skill": "クリスタルムの魔法",
+      "effect": "magic",
+      "evolutionSkill": "クリスタルムの光技",
+      "base": [
+        128,
+        35,
+        13,
+        33,
+        10,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 92
+    },
+    {
+      "id": "m093",
+      "element": "wood",
+      "role": "guard",
+      "rarity": 4,
+      "skill": "いせきもりの守り",
+      "effect": "guard",
+      "evolutionSkill": "いせきもりの光技",
+      "base": [
+        117,
+        38,
+        10,
+        38,
+        13,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 93
+    },
+    {
+      "id": "m094",
+      "element": "water",
+      "role": "support",
+      "rarity": 4,
+      "skill": "ぜんまるのいやし",
+      "effect": "heal",
+      "evolutionSkill": "ぜんまるの光技",
+      "base": [
+        124,
+        33,
+        17,
+        34,
+        16,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 94
+    },
+    {
+      "id": "m095",
+      "element": "light",
+      "role": "scout",
+      "rarity": 4,
+      "skill": "とけいドールの狙撃",
+      "effect": "pierce",
+      "evolutionSkill": "とけいドールの光技",
+      "base": [
+        131,
+        36,
+        14,
+        39,
+        19,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 95
+    },
+    {
+      "id": "m096",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 5,
+      "skill": "たからばこの炎",
+      "effect": "burn",
+      "evolutionSkill": "たからばこの光技",
+      "base": [
+        125,
+        33,
+        11,
+        37,
+        11,
+        12
+      ],
+      "evolution": "m097",
+      "evolutionLevel": 12,
+      "dropStage": 96
+    },
+    {
+      "id": "m097",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 5,
+      "skill": "たるモックの追い風",
+      "effect": "haste",
+      "evolutionSkill": "たるモックの光技",
+      "base": [
+        132,
+        36,
+        18,
+        42,
+        14,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 97
+    },
+    {
+      "id": "m098",
+      "element": "wood",
+      "role": "guard",
+      "rarity": 5,
+      "skill": "ひとみのこの封印",
+      "effect": "weaken",
+      "evolutionSkill": "ひとみのこの光技",
+      "base": [
+        121,
+        39,
+        15,
+        38,
+        17,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 98
+    },
+    {
+      "id": "m099",
+      "element": "water",
+      "role": "support",
+      "rarity": 5,
+      "skill": "ティーポンの子守歌",
+      "effect": "sleep",
+      "evolutionSkill": "ティーポンの光技",
+      "base": [
+        128,
+        34,
+        12,
+        34,
+        9,
+        19
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 99
+    },
+    {
+      "id": "m100",
+      "element": "light",
+      "role": "scout",
+      "rarity": 5,
+      "skill": "メルトロンの一撃",
+      "effect": "strike",
+      "evolutionSkill": "メルトロンの光技",
+      "base": [
+        135,
+        37,
+        9,
+        39,
+        12,
+        12
+      ],
+      "evolution": null,
+      "evolutionLevel": null,
+      "dropStage": 100
+    }
+  ],
+  "stages": [
+    {
+      "number": 1,
+      "region": "meadow",
+      "boss": false,
+      "level": 1,
+      "scale": 0.584,
+      "enemies": [
+        "m010",
+        "m027"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 15,
+      "xp": 19,
+      "drop": "m004",
+      "gear": "i001",
+      "dropRate": 0.24
+    },
+    {
+      "number": 2,
+      "region": "meadow",
+      "boss": false,
+      "level": 1,
+      "scale": 0.588,
+      "enemies": [
+        "m021",
+        "m038"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 17,
+      "xp": 19,
+      "drop": "m004",
+      "gear": "i002",
+      "dropRate": 0.24
+    },
+    {
+      "number": 3,
+      "region": "meadow",
+      "boss": false,
+      "level": 1,
+      "scale": 0.592,
+      "enemies": [
+        "m032",
+        "m049"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 19,
+      "xp": 20,
+      "drop": "m004",
+      "gear": "i003",
+      "dropRate": 0.24
+    },
+    {
+      "number": 4,
+      "region": "meadow",
+      "boss": false,
+      "level": 1,
+      "scale": 0.596,
+      "enemies": [
+        "m043",
+        "m060"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 21,
+      "xp": 20,
+      "drop": "m004",
+      "gear": "i004",
+      "dropRate": 0.24
+    },
+    {
+      "number": 5,
+      "region": "meadow",
+      "boss": true,
+      "level": 2,
+      "scale": 0.675,
+      "enemies": [
+        "m076",
+        "m093"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 23,
+      "xp": 20,
+      "drop": "m005",
+      "gear": "i005",
+      "dropRate": 0.42
+    },
+    {
+      "number": 6,
+      "region": "meadow",
+      "boss": false,
+      "level": 2,
+      "scale": 0.604,
+      "enemies": [
+        "m065",
+        "m082"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 25,
+      "xp": 21,
+      "drop": "m006",
+      "gear": "i006",
+      "dropRate": 0.24
+    },
+    {
+      "number": 7,
+      "region": "meadow",
+      "boss": false,
+      "level": 2,
+      "scale": 0.608,
+      "enemies": [
+        "m076",
+        "m093"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 27,
+      "xp": 21,
+      "drop": "m007",
+      "gear": "i007",
+      "dropRate": 0.24
+    },
+    {
+      "number": 8,
+      "region": "meadow",
+      "boss": false,
+      "level": 3,
+      "scale": 0.612,
+      "enemies": [
+        "m087",
+        "m004"
+      ],
+      "slots": [
+        0,
+        3
+      ],
+      "gold": 29,
+      "xp": 21,
+      "drop": "m008",
+      "gear": "i008",
+      "dropRate": 0.24
+    },
+    {
+      "number": 9,
+      "region": "meadow",
+      "boss": false,
+      "level": 3,
+      "scale": 0.616,
+      "enemies": [
+        "m098",
+        "m015",
+        "m032"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 31,
+      "xp": 22,
+      "drop": "m009",
+      "gear": "i009",
+      "dropRate": 0.24
+    },
+    {
+      "number": 10,
+      "region": "meadow",
+      "boss": true,
+      "level": 3,
+      "scale": 0.755,
+      "enemies": [
+        "m031",
+        "m048",
+        "m065"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 33,
+      "xp": 22,
+      "drop": "m010",
+      "gear": "i010",
+      "dropRate": 0.42
+    },
+    {
+      "number": 11,
+      "region": "forest",
+      "boss": false,
+      "level": 4,
+      "scale": 0.624,
+      "enemies": [
+        "m020",
+        "m037",
+        "m054"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 35,
+      "xp": 22,
+      "drop": "m011",
+      "gear": "i011",
+      "dropRate": 0.24
+    },
+    {
+      "number": 12,
+      "region": "forest",
+      "boss": false,
+      "level": 4,
+      "scale": 0.628,
+      "enemies": [
+        "m031",
+        "m048",
+        "m065"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 37,
+      "xp": 23,
+      "drop": "m012",
+      "gear": "i012",
+      "dropRate": 0.24
+    },
+    {
+      "number": 13,
+      "region": "forest",
+      "boss": false,
+      "level": 4,
+      "scale": 0.632,
+      "enemies": [
+        "m042",
+        "m059",
+        "m076"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 39,
+      "xp": 23,
+      "drop": "m013",
+      "gear": "i013",
+      "dropRate": 0.24
+    },
+    {
+      "number": 14,
+      "region": "forest",
+      "boss": false,
+      "level": 5,
+      "scale": 0.636,
+      "enemies": [
+        "m053",
+        "m070",
+        "m087"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 41,
+      "xp": 23,
+      "drop": "m014",
+      "gear": "i014",
+      "dropRate": 0.24
+    },
+    {
+      "number": 15,
+      "region": "forest",
+      "boss": true,
+      "level": 5,
+      "scale": 0.775,
+      "enemies": [
+        "m086",
+        "m003",
+        "m020"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 43,
+      "xp": 24,
+      "drop": "m015",
+      "gear": "i015",
+      "dropRate": 0.42
+    },
+    {
+      "number": 16,
+      "region": "forest",
+      "boss": false,
+      "level": 5,
+      "scale": 0.644,
+      "enemies": [
+        "m075",
+        "m092",
+        "m009"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 45,
+      "xp": 24,
+      "drop": "m016",
+      "gear": "i016",
+      "dropRate": 0.24
+    },
+    {
+      "number": 17,
+      "region": "forest",
+      "boss": false,
+      "level": 6,
+      "scale": 0.648,
+      "enemies": [
+        "m086",
+        "m003",
+        "m020"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 47,
+      "xp": 24,
+      "drop": "m017",
+      "gear": "i017",
+      "dropRate": 0.24
+    },
+    {
+      "number": 18,
+      "region": "forest",
+      "boss": false,
+      "level": 6,
+      "scale": 0.652,
+      "enemies": [
+        "m097",
+        "m014",
+        "m031"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 49,
+      "xp": 25,
+      "drop": "m018",
+      "gear": "i018",
+      "dropRate": 0.24
+    },
+    {
+      "number": 19,
+      "region": "forest",
+      "boss": false,
+      "level": 6,
+      "scale": 0.656,
+      "enemies": [
+        "m008",
+        "m025",
+        "m042"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 51,
+      "xp": 25,
+      "drop": "m019",
+      "gear": "i019",
+      "dropRate": 0.24
+    },
+    {
+      "number": 20,
+      "region": "forest",
+      "boss": true,
+      "level": 7,
+      "scale": 0.8025,
+      "enemies": [
+        "m041",
+        "m058",
+        "m075"
+      ],
+      "slots": [
+        0,
+        3,
+        1
+      ],
+      "gold": 53,
+      "xp": 25,
+      "drop": "m020",
+      "gear": "i020",
+      "dropRate": 0.42
+    },
+    {
+      "number": 21,
+      "region": "stream",
+      "boss": false,
+      "level": 7,
+      "scale": 0.679,
+      "enemies": [
+        "m030",
+        "m047",
+        "m064",
+        "m081"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 55,
+      "xp": 26,
+      "drop": "m021",
+      "gear": "i021",
+      "dropRate": 0.24
+    },
+    {
+      "number": 22,
+      "region": "stream",
+      "boss": false,
+      "level": 7,
+      "scale": 0.6905,
+      "enemies": [
+        "m041",
+        "m058",
+        "m075",
+        "m092"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 57,
+      "xp": 26,
+      "drop": "m022",
+      "gear": "i022",
+      "dropRate": 0.24
+    },
+    {
+      "number": 23,
+      "region": "stream",
+      "boss": false,
+      "level": 8,
+      "scale": 0.702,
+      "enemies": [
+        "m052",
+        "m069",
+        "m086",
+        "m003"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 59,
+      "xp": 26,
+      "drop": "m023",
+      "gear": "i023",
+      "dropRate": 0.24
+    },
+    {
+      "number": 24,
+      "region": "stream",
+      "boss": false,
+      "level": 8,
+      "scale": 0.7135,
+      "enemies": [
+        "m063",
+        "m080",
+        "m097",
+        "m014"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 61,
+      "xp": 27,
+      "drop": "m024",
+      "gear": "i024",
+      "dropRate": 0.24
+    },
+    {
+      "number": 25,
+      "region": "stream",
+      "boss": true,
+      "level": 8,
+      "scale": 0.86,
+      "enemies": [
+        "m096",
+        "m013",
+        "m030",
+        "m047"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 63,
+      "xp": 27,
+      "drop": "m025",
+      "gear": "i025",
+      "dropRate": 0.42
+    },
+    {
+      "number": 26,
+      "region": "stream",
+      "boss": false,
+      "level": 9,
+      "scale": 0.7365,
+      "enemies": [
+        "m085",
+        "m002",
+        "m019",
+        "m036"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 65,
+      "xp": 27,
+      "drop": "m026",
+      "gear": "i026",
+      "dropRate": 0.24
+    },
+    {
+      "number": 27,
+      "region": "stream",
+      "boss": false,
+      "level": 9,
+      "scale": 0.748,
+      "enemies": [
+        "m096",
+        "m013",
+        "m030",
+        "m047"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 67,
+      "xp": 28,
+      "drop": "m027",
+      "gear": "i027",
+      "dropRate": 0.24
+    },
+    {
+      "number": 28,
+      "region": "stream",
+      "boss": false,
+      "level": 9,
+      "scale": 0.7595,
+      "enemies": [
+        "m007",
+        "m024",
+        "m041",
+        "m058"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 69,
+      "xp": 28,
+      "drop": "m028",
+      "gear": "i028",
+      "dropRate": 0.24
+    },
+    {
+      "number": 29,
+      "region": "stream",
+      "boss": false,
+      "level": 10,
+      "scale": 0.771,
+      "enemies": [
+        "m018",
+        "m035",
+        "m052",
+        "m069"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 71,
+      "xp": 28,
+      "drop": "m029",
+      "gear": "i029",
+      "dropRate": 0.24
+    },
+    {
+      "number": 30,
+      "region": "stream",
+      "boss": true,
+      "level": 10,
+      "scale": 0.9175,
+      "enemies": [
+        "m051",
+        "m068",
+        "m085",
+        "m002"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 73,
+      "xp": 29,
+      "drop": "m030",
+      "gear": "i030",
+      "dropRate": 0.42
+    },
+    {
+      "number": 31,
+      "region": "cave",
+      "boss": false,
+      "level": 10,
+      "scale": 0.794,
+      "enemies": [
+        "m040",
+        "m057",
+        "m074",
+        "m091"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 75,
+      "xp": 29,
+      "drop": "m031",
+      "gear": "i031",
+      "dropRate": 0.24
+    },
+    {
+      "number": 32,
+      "region": "cave",
+      "boss": false,
+      "level": 11,
+      "scale": 0.8055,
+      "enemies": [
+        "m051",
+        "m068",
+        "m085",
+        "m002"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4
+      ],
+      "gold": 77,
+      "xp": 29,
+      "drop": "m032",
+      "gear": "i032",
+      "dropRate": 0.24
+    },
+    {
+      "number": 33,
+      "region": "cave",
+      "boss": false,
+      "level": 11,
+      "scale": 0.817,
+      "enemies": [
+        "m062",
+        "m079",
+        "m096",
+        "m013",
+        "m030"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 79,
+      "xp": 30,
+      "drop": "m033",
+      "gear": "i033",
+      "dropRate": 0.24
+    },
+    {
+      "number": 34,
+      "region": "cave",
+      "boss": false,
+      "level": 11,
+      "scale": 0.8285,
+      "enemies": [
+        "m073",
+        "m090",
+        "m007",
+        "m024",
+        "m041"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 81,
+      "xp": 30,
+      "drop": "m034",
+      "gear": "i034",
+      "dropRate": 0.24
+    },
+    {
+      "number": 35,
+      "region": "cave",
+      "boss": true,
+      "level": 12,
+      "scale": 0.975,
+      "enemies": [
+        "m006",
+        "m023",
+        "m040",
+        "m057",
+        "m074"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 83,
+      "xp": 30,
+      "drop": "m035",
+      "gear": "i035",
+      "dropRate": 0.42
+    },
+    {
+      "number": 36,
+      "region": "cave",
+      "boss": false,
+      "level": 12,
+      "scale": 0.8515,
+      "enemies": [
+        "m095",
+        "m012",
+        "m029",
+        "m046",
+        "m063"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 85,
+      "xp": 31,
+      "drop": "m036",
+      "gear": "i036",
+      "dropRate": 0.24
+    },
+    {
+      "number": 37,
+      "region": "cave",
+      "boss": false,
+      "level": 12,
+      "scale": 0.863,
+      "enemies": [
+        "m006",
+        "m023",
+        "m040",
+        "m057",
+        "m074"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 87,
+      "xp": 31,
+      "drop": "m037",
+      "gear": "i037",
+      "dropRate": 0.24
+    },
+    {
+      "number": 38,
+      "region": "cave",
+      "boss": false,
+      "level": 13,
+      "scale": 0.8745,
+      "enemies": [
+        "m017",
+        "m034",
+        "m051",
+        "m068",
+        "m085"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 89,
+      "xp": 31,
+      "drop": "m038",
+      "gear": "i038",
+      "dropRate": 0.24
+    },
+    {
+      "number": 39,
+      "region": "cave",
+      "boss": false,
+      "level": 13,
+      "scale": 0.886,
+      "enemies": [
+        "m028",
+        "m045",
+        "m062",
+        "m079",
+        "m096"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 91,
+      "xp": 32,
+      "drop": "m039",
+      "gear": "i039",
+      "dropRate": 0.24
+    },
+    {
+      "number": 40,
+      "region": "cave",
+      "boss": true,
+      "level": 13,
+      "scale": 1.0325,
+      "enemies": [
+        "m061",
+        "m078",
+        "m095",
+        "m012",
+        "m029"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 93,
+      "xp": 32,
+      "drop": "m040",
+      "gear": "i040",
+      "dropRate": 0.42
+    },
+    {
+      "number": 41,
+      "region": "ruins",
+      "boss": false,
+      "level": 14,
+      "scale": 0.909,
+      "enemies": [
+        "m050",
+        "m067",
+        "m084",
+        "m001",
+        "m018"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 95,
+      "xp": 32,
+      "drop": "m041",
+      "gear": "i041",
+      "dropRate": 0.24
+    },
+    {
+      "number": 42,
+      "region": "ruins",
+      "boss": false,
+      "level": 14,
+      "scale": 0.9205,
+      "enemies": [
+        "m061",
+        "m078",
+        "m095",
+        "m012",
+        "m029"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 97,
+      "xp": 33,
+      "drop": "m042",
+      "gear": "i042",
+      "dropRate": 0.24
+    },
+    {
+      "number": 43,
+      "region": "ruins",
+      "boss": false,
+      "level": 14,
+      "scale": 0.932,
+      "enemies": [
+        "m072",
+        "m089",
+        "m006",
+        "m023",
+        "m040"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 99,
+      "xp": 33,
+      "drop": "m043",
+      "gear": "i043",
+      "dropRate": 0.24
+    },
+    {
+      "number": 44,
+      "region": "ruins",
+      "boss": false,
+      "level": 15,
+      "scale": 0.9435,
+      "enemies": [
+        "m083",
+        "m100",
+        "m017",
+        "m034",
+        "m051"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "gold": 101,
+      "xp": 33,
+      "drop": "m044",
+      "gear": "i044",
+      "dropRate": 0.24
+    },
+    {
+      "number": 45,
+      "region": "ruins",
+      "boss": true,
+      "level": 15,
+      "scale": 1.09,
+      "enemies": [
+        "m016",
+        "m033",
+        "m050",
+        "m067",
+        "m084",
+        "m001"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 103,
+      "xp": 34,
+      "drop": "m045",
+      "gear": "i045",
+      "dropRate": 0.42
+    },
+    {
+      "number": 46,
+      "region": "ruins",
+      "boss": false,
+      "level": 15,
+      "scale": 0.9665,
+      "enemies": [
+        "m005",
+        "m022",
+        "m039",
+        "m056",
+        "m073",
+        "m090"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 105,
+      "xp": 34,
+      "drop": "m046",
+      "gear": "i046",
+      "dropRate": 0.24
+    },
+    {
+      "number": 47,
+      "region": "ruins",
+      "boss": false,
+      "level": 16,
+      "scale": 0.978,
+      "enemies": [
+        "m016",
+        "m033",
+        "m050",
+        "m067",
+        "m084",
+        "m001"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 107,
+      "xp": 34,
+      "drop": "m047",
+      "gear": "i047",
+      "dropRate": 0.24
+    },
+    {
+      "number": 48,
+      "region": "ruins",
+      "boss": false,
+      "level": 16,
+      "scale": 0.9895,
+      "enemies": [
+        "m027",
+        "m044",
+        "m061",
+        "m078",
+        "m095",
+        "m012"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 109,
+      "xp": 35,
+      "drop": "m048",
+      "gear": "i048",
+      "dropRate": 0.24
+    },
+    {
+      "number": 49,
+      "region": "ruins",
+      "boss": false,
+      "level": 16,
+      "scale": 1.001,
+      "enemies": [
+        "m038",
+        "m055",
+        "m072",
+        "m089",
+        "m006",
+        "m023"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 111,
+      "xp": 35,
+      "drop": "m049",
+      "gear": "i049",
+      "dropRate": 0.24
+    },
+    {
+      "number": 50,
+      "region": "ruins",
+      "boss": true,
+      "level": 16,
+      "scale": 1.1475,
+      "enemies": [
+        "m071",
+        "m088",
+        "m005",
+        "m022",
+        "m039",
+        "m056"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 113,
+      "xp": 35,
+      "drop": "m050",
+      "gear": "i050",
+      "dropRate": 0.42
+    },
+    {
+      "number": 51,
+      "region": "snow",
+      "boss": false,
+      "level": 17,
+      "scale": 1.024,
+      "enemies": [
+        "m060",
+        "m077",
+        "m094",
+        "m011",
+        "m028",
+        "m045"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 115,
+      "xp": 36,
+      "drop": "m051",
+      "gear": "i051",
+      "dropRate": 0.24
+    },
+    {
+      "number": 52,
+      "region": "snow",
+      "boss": false,
+      "level": 17,
+      "scale": 1.0355,
+      "enemies": [
+        "m071",
+        "m088",
+        "m005",
+        "m022",
+        "m039",
+        "m056"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 117,
+      "xp": 36,
+      "drop": "m052",
+      "gear": "i052",
+      "dropRate": 0.24
+    },
+    {
+      "number": 53,
+      "region": "snow",
+      "boss": false,
+      "level": 17,
+      "scale": 1.047,
+      "enemies": [
+        "m082",
+        "m099",
+        "m016",
+        "m033",
+        "m050",
+        "m067"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 119,
+      "xp": 36,
+      "drop": "m053",
+      "gear": "i053",
+      "dropRate": 0.24
+    },
+    {
+      "number": 54,
+      "region": "snow",
+      "boss": false,
+      "level": 18,
+      "scale": 1.0585,
+      "enemies": [
+        "m093",
+        "m010",
+        "m027",
+        "m044",
+        "m061",
+        "m078"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 121,
+      "xp": 37,
+      "drop": "m054",
+      "gear": "i054",
+      "dropRate": 0.24
+    },
+    {
+      "number": 55,
+      "region": "snow",
+      "boss": true,
+      "level": 18,
+      "scale": 1.205,
+      "enemies": [
+        "m026",
+        "m043",
+        "m060",
+        "m077",
+        "m094",
+        "m011"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 123,
+      "xp": 37,
+      "drop": "m055",
+      "gear": "i055",
+      "dropRate": 0.42
+    },
+    {
+      "number": 56,
+      "region": "snow",
+      "boss": false,
+      "level": 18,
+      "scale": 1.0815,
+      "enemies": [
+        "m015",
+        "m032",
+        "m049",
+        "m066",
+        "m083",
+        "m100"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 125,
+      "xp": 37,
+      "drop": "m056",
+      "gear": "i056",
+      "dropRate": 0.24
+    },
+    {
+      "number": 57,
+      "region": "snow",
+      "boss": false,
+      "level": 19,
+      "scale": 1.093,
+      "enemies": [
+        "m026",
+        "m043",
+        "m060",
+        "m077",
+        "m094",
+        "m011"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 127,
+      "xp": 38,
+      "drop": "m057",
+      "gear": "i057",
+      "dropRate": 0.24
+    },
+    {
+      "number": 58,
+      "region": "snow",
+      "boss": false,
+      "level": 19,
+      "scale": 1.1045,
+      "enemies": [
+        "m037",
+        "m054",
+        "m071",
+        "m088",
+        "m005",
+        "m022"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 129,
+      "xp": 38,
+      "drop": "m058",
+      "gear": "i058",
+      "dropRate": 0.24
+    },
+    {
+      "number": 59,
+      "region": "snow",
+      "boss": false,
+      "level": 19,
+      "scale": 1.116,
+      "enemies": [
+        "m048",
+        "m065",
+        "m082",
+        "m099",
+        "m016",
+        "m033"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 131,
+      "xp": 38,
+      "drop": "m059",
+      "gear": "i059",
+      "dropRate": 0.24
+    },
+    {
+      "number": 60,
+      "region": "snow",
+      "boss": true,
+      "level": 20,
+      "scale": 1.2625,
+      "enemies": [
+        "m081",
+        "m098",
+        "m015",
+        "m032",
+        "m049",
+        "m066"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 133,
+      "xp": 39,
+      "drop": "m060",
+      "gear": "i060",
+      "dropRate": 0.42
+    },
+    {
+      "number": 61,
+      "region": "volcano",
+      "boss": false,
+      "level": 20,
+      "scale": 1.139,
+      "enemies": [
+        "m070",
+        "m087",
+        "m004",
+        "m021",
+        "m038",
+        "m055"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 135,
+      "xp": 39,
+      "drop": "m061",
+      "gear": "i001",
+      "dropRate": 0.24
+    },
+    {
+      "number": 62,
+      "region": "volcano",
+      "boss": false,
+      "level": 20,
+      "scale": 1.1505,
+      "enemies": [
+        "m081",
+        "m098",
+        "m015",
+        "m032",
+        "m049",
+        "m066"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 137,
+      "xp": 39,
+      "drop": "m062",
+      "gear": "i002",
+      "dropRate": 0.24
+    },
+    {
+      "number": 63,
+      "region": "volcano",
+      "boss": false,
+      "level": 21,
+      "scale": 1.162,
+      "enemies": [
+        "m092",
+        "m009",
+        "m026",
+        "m043",
+        "m060",
+        "m077"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 139,
+      "xp": 40,
+      "drop": "m063",
+      "gear": "i003",
+      "dropRate": 0.24
+    },
+    {
+      "number": 64,
+      "region": "volcano",
+      "boss": false,
+      "level": 21,
+      "scale": 1.1735,
+      "enemies": [
+        "m003",
+        "m020",
+        "m037",
+        "m054",
+        "m071",
+        "m088"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 141,
+      "xp": 40,
+      "drop": "m064",
+      "gear": "i004",
+      "dropRate": 0.24
+    },
+    {
+      "number": 65,
+      "region": "volcano",
+      "boss": true,
+      "level": 21,
+      "scale": 1.32,
+      "enemies": [
+        "m036",
+        "m053",
+        "m070",
+        "m087",
+        "m004",
+        "m021"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 143,
+      "xp": 40,
+      "drop": "m065",
+      "gear": "i005",
+      "dropRate": 0.42
+    },
+    {
+      "number": 66,
+      "region": "volcano",
+      "boss": false,
+      "level": 22,
+      "scale": 1.1965,
+      "enemies": [
+        "m025",
+        "m042",
+        "m059",
+        "m076",
+        "m093",
+        "m010"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 145,
+      "xp": 41,
+      "drop": "m066",
+      "gear": "i006",
+      "dropRate": 0.24
+    },
+    {
+      "number": 67,
+      "region": "volcano",
+      "boss": false,
+      "level": 22,
+      "scale": 1.208,
+      "enemies": [
+        "m036",
+        "m053",
+        "m070",
+        "m087",
+        "m004",
+        "m021"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 147,
+      "xp": 41,
+      "drop": "m067",
+      "gear": "i007",
+      "dropRate": 0.24
+    },
+    {
+      "number": 68,
+      "region": "volcano",
+      "boss": false,
+      "level": 22,
+      "scale": 1.2195,
+      "enemies": [
+        "m047",
+        "m064",
+        "m081",
+        "m098",
+        "m015",
+        "m032"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 149,
+      "xp": 41,
+      "drop": "m068",
+      "gear": "i008",
+      "dropRate": 0.24
+    },
+    {
+      "number": 69,
+      "region": "volcano",
+      "boss": false,
+      "level": 23,
+      "scale": 1.231,
+      "enemies": [
+        "m058",
+        "m075",
+        "m092",
+        "m009",
+        "m026",
+        "m043"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 151,
+      "xp": 42,
+      "drop": "m069",
+      "gear": "i009",
+      "dropRate": 0.24
+    },
+    {
+      "number": 70,
+      "region": "volcano",
+      "boss": true,
+      "level": 23,
+      "scale": 1.3775,
+      "enemies": [
+        "m091",
+        "m008",
+        "m025",
+        "m042",
+        "m059",
+        "m076"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 153,
+      "xp": 42,
+      "drop": "m070",
+      "gear": "i010",
+      "dropRate": 0.42
+    },
+    {
+      "number": 71,
+      "region": "volcano",
+      "boss": false,
+      "level": 23,
+      "scale": 1.254,
+      "enemies": [
+        "m080",
+        "m097",
+        "m014",
+        "m031",
+        "m048",
+        "m065"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 155,
+      "xp": 42,
+      "drop": "m071",
+      "gear": "i011",
+      "dropRate": 0.24
+    },
+    {
+      "number": 72,
+      "region": "volcano",
+      "boss": false,
+      "level": 24,
+      "scale": 1.2655,
+      "enemies": [
+        "m091",
+        "m008",
+        "m025",
+        "m042",
+        "m059",
+        "m076"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 157,
+      "xp": 43,
+      "drop": "m072",
+      "gear": "i012",
+      "dropRate": 0.24
+    },
+    {
+      "number": 73,
+      "region": "volcano",
+      "boss": false,
+      "level": 24,
+      "scale": 1.277,
+      "enemies": [
+        "m002",
+        "m019",
+        "m036",
+        "m053",
+        "m070",
+        "m087"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 159,
+      "xp": 43,
+      "drop": "m073",
+      "gear": "i013",
+      "dropRate": 0.24
+    },
+    {
+      "number": 74,
+      "region": "volcano",
+      "boss": false,
+      "level": 24,
+      "scale": 1.2885,
+      "enemies": [
+        "m013",
+        "m030",
+        "m047",
+        "m064",
+        "m081",
+        "m098"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 161,
+      "xp": 43,
+      "drop": "m074",
+      "gear": "i014",
+      "dropRate": 0.24
+    },
+    {
+      "number": 75,
+      "region": "volcano",
+      "boss": true,
+      "level": 25,
+      "scale": 1.435,
+      "enemies": [
+        "m046",
+        "m063",
+        "m080",
+        "m097",
+        "m014",
+        "m031"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 163,
+      "xp": 44,
+      "drop": "m075",
+      "gear": "i015",
+      "dropRate": 0.42
+    },
+    {
+      "number": 76,
+      "region": "tower",
+      "boss": false,
+      "level": 25,
+      "scale": 1.3115,
+      "enemies": [
+        "m035",
+        "m052",
+        "m069",
+        "m086",
+        "m003",
+        "m020"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 165,
+      "xp": 44,
+      "drop": "m076",
+      "gear": "i016",
+      "dropRate": 0.24
+    },
+    {
+      "number": 77,
+      "region": "tower",
+      "boss": false,
+      "level": 25,
+      "scale": 1.323,
+      "enemies": [
+        "m046",
+        "m063",
+        "m080",
+        "m097",
+        "m014",
+        "m031"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 167,
+      "xp": 44,
+      "drop": "m077",
+      "gear": "i017",
+      "dropRate": 0.24
+    },
+    {
+      "number": 78,
+      "region": "tower",
+      "boss": false,
+      "level": 26,
+      "scale": 1.3345,
+      "enemies": [
+        "m057",
+        "m074",
+        "m091",
+        "m008",
+        "m025",
+        "m042"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 169,
+      "xp": 45,
+      "drop": "m078",
+      "gear": "i018",
+      "dropRate": 0.24
+    },
+    {
+      "number": 79,
+      "region": "tower",
+      "boss": false,
+      "level": 26,
+      "scale": 1.346,
+      "enemies": [
+        "m068",
+        "m085",
+        "m002",
+        "m019",
+        "m036",
+        "m053"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 171,
+      "xp": 45,
+      "drop": "m079",
+      "gear": "i019",
+      "dropRate": 0.24
+    },
+    {
+      "number": 80,
+      "region": "tower",
+      "boss": true,
+      "level": 26,
+      "scale": 1.4925,
+      "enemies": [
+        "m001",
+        "m018",
+        "m035",
+        "m052",
+        "m069",
+        "m086"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 173,
+      "xp": 45,
+      "drop": "m080",
+      "gear": "i020",
+      "dropRate": 0.42
+    },
+    {
+      "number": 81,
+      "region": "tower",
+      "boss": false,
+      "level": 27,
+      "scale": 1.369,
+      "enemies": [
+        "m090",
+        "m007",
+        "m024",
+        "m041",
+        "m058",
+        "m075"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 175,
+      "xp": 46,
+      "drop": "m081",
+      "gear": "i021",
+      "dropRate": 0.24
+    },
+    {
+      "number": 82,
+      "region": "tower",
+      "boss": false,
+      "level": 27,
+      "scale": 1.3805,
+      "enemies": [
+        "m001",
+        "m018",
+        "m035",
+        "m052",
+        "m069",
+        "m086"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 177,
+      "xp": 46,
+      "drop": "m082",
+      "gear": "i022",
+      "dropRate": 0.24
+    },
+    {
+      "number": 83,
+      "region": "tower",
+      "boss": false,
+      "level": 27,
+      "scale": 1.392,
+      "enemies": [
+        "m012",
+        "m029",
+        "m046",
+        "m063",
+        "m080",
+        "m097"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 179,
+      "xp": 46,
+      "drop": "m083",
+      "gear": "i023",
+      "dropRate": 0.24
+    },
+    {
+      "number": 84,
+      "region": "tower",
+      "boss": false,
+      "level": 28,
+      "scale": 1.4035,
+      "enemies": [
+        "m023",
+        "m040",
+        "m057",
+        "m074",
+        "m091",
+        "m008"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 181,
+      "xp": 47,
+      "drop": "m084",
+      "gear": "i024",
+      "dropRate": 0.24
+    },
+    {
+      "number": 85,
+      "region": "tower",
+      "boss": true,
+      "level": 28,
+      "scale": 1.55,
+      "enemies": [
+        "m056",
+        "m073",
+        "m090",
+        "m007",
+        "m024",
+        "m041"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 183,
+      "xp": 47,
+      "drop": "m085",
+      "gear": "i025",
+      "dropRate": 0.42
+    },
+    {
+      "number": 86,
+      "region": "tower",
+      "boss": false,
+      "level": 28,
+      "scale": 1.4265,
+      "enemies": [
+        "m045",
+        "m062",
+        "m079",
+        "m096",
+        "m013",
+        "m030"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 185,
+      "xp": 47,
+      "drop": "m086",
+      "gear": "i026",
+      "dropRate": 0.24
+    },
+    {
+      "number": 87,
+      "region": "tower",
+      "boss": false,
+      "level": 29,
+      "scale": 1.438,
+      "enemies": [
+        "m056",
+        "m073",
+        "m090",
+        "m007",
+        "m024",
+        "m041"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 187,
+      "xp": 48,
+      "drop": "m087",
+      "gear": "i027",
+      "dropRate": 0.24
+    },
+    {
+      "number": 88,
+      "region": "tower",
+      "boss": false,
+      "level": 29,
+      "scale": 1.4495,
+      "enemies": [
+        "m067",
+        "m084",
+        "m001",
+        "m018",
+        "m035",
+        "m052"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 189,
+      "xp": 48,
+      "drop": "m088",
+      "gear": "i028",
+      "dropRate": 0.24
+    },
+    {
+      "number": 89,
+      "region": "tower",
+      "boss": false,
+      "level": 29,
+      "scale": 1.461,
+      "enemies": [
+        "m078",
+        "m095",
+        "m012",
+        "m029",
+        "m046",
+        "m063"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 191,
+      "xp": 48,
+      "drop": "m089",
+      "gear": "i029",
+      "dropRate": 0.24
+    },
+    {
+      "number": 90,
+      "region": "tower",
+      "boss": true,
+      "level": 30,
+      "scale": 1.6075,
+      "enemies": [
+        "m011",
+        "m028",
+        "m045",
+        "m062",
+        "m079",
+        "m096"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 193,
+      "xp": 49,
+      "drop": "m090",
+      "gear": "i030",
+      "dropRate": 0.42
+    },
+    {
+      "number": 91,
+      "region": "tower",
+      "boss": false,
+      "level": 30,
+      "scale": 1.484,
+      "enemies": [
+        "m100",
+        "m017",
+        "m034",
+        "m051",
+        "m068",
+        "m085"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 195,
+      "xp": 49,
+      "drop": "m091",
+      "gear": "i031",
+      "dropRate": 0.24
+    },
+    {
+      "number": 92,
+      "region": "tower",
+      "boss": false,
+      "level": 30,
+      "scale": 1.4955,
+      "enemies": [
+        "m011",
+        "m028",
+        "m045",
+        "m062",
+        "m079",
+        "m096"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 197,
+      "xp": 49,
+      "drop": "m092",
+      "gear": "i032",
+      "dropRate": 0.24
+    },
+    {
+      "number": 93,
+      "region": "tower",
+      "boss": false,
+      "level": 31,
+      "scale": 1.507,
+      "enemies": [
+        "m022",
+        "m039",
+        "m056",
+        "m073",
+        "m090",
+        "m007"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 199,
+      "xp": 50,
+      "drop": "m093",
+      "gear": "i033",
+      "dropRate": 0.24
+    },
+    {
+      "number": 94,
+      "region": "tower",
+      "boss": false,
+      "level": 31,
+      "scale": 1.5185,
+      "enemies": [
+        "m033",
+        "m050",
+        "m067",
+        "m084",
+        "m001",
+        "m018"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 201,
+      "xp": 50,
+      "drop": "m094",
+      "gear": "i034",
+      "dropRate": 0.24
+    },
+    {
+      "number": 95,
+      "region": "tower",
+      "boss": true,
+      "level": 31,
+      "scale": 1.665,
+      "enemies": [
+        "m066",
+        "m083",
+        "m100",
+        "m017",
+        "m034",
+        "m051"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 203,
+      "xp": 50,
+      "drop": "m095",
+      "gear": "i035",
+      "dropRate": 0.42
+    },
+    {
+      "number": 96,
+      "region": "tower",
+      "boss": false,
+      "level": 32,
+      "scale": 1.5415,
+      "enemies": [
+        "m055",
+        "m072",
+        "m089",
+        "m006",
+        "m023",
+        "m040"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 205,
+      "xp": 51,
+      "drop": "m096",
+      "gear": "i036",
+      "dropRate": 0.24
+    },
+    {
+      "number": 97,
+      "region": "tower",
+      "boss": false,
+      "level": 32,
+      "scale": 1.553,
+      "enemies": [
+        "m066",
+        "m083",
+        "m100",
+        "m017",
+        "m034",
+        "m051"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 207,
+      "xp": 51,
+      "drop": "m097",
+      "gear": "i037",
+      "dropRate": 0.24
+    },
+    {
+      "number": 98,
+      "region": "tower",
+      "boss": false,
+      "level": 32,
+      "scale": 1.5645,
+      "enemies": [
+        "m077",
+        "m094",
+        "m011",
+        "m028",
+        "m045",
+        "m062"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 209,
+      "xp": 51,
+      "drop": "m098",
+      "gear": "i038",
+      "dropRate": 0.24
+    },
+    {
+      "number": 99,
+      "region": "tower",
+      "boss": false,
+      "level": 33,
+      "scale": 1.576,
+      "enemies": [
+        "m088",
+        "m005",
+        "m022",
+        "m039",
+        "m056",
+        "m073"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 211,
+      "xp": 52,
+      "drop": "m099",
+      "gear": "i039",
+      "dropRate": 0.24
+    },
+    {
+      "number": 100,
+      "region": "tower",
+      "boss": true,
+      "level": 33,
+      "scale": 1.7225,
+      "enemies": [
+        "m021",
+        "m038",
+        "m055",
+        "m072",
+        "m089",
+        "m006"
+      ],
+      "slots": [
+        0,
+        3,
+        1,
+        4,
+        2,
+        5
+      ],
+      "gold": 213,
+      "xp": 52,
+      "drop": "m100",
+      "gear": "i040",
+      "dropRate": 0.42
+    }
+  ],
+  "items": [
+    {
+      "id": "i001",
+      "slot": "weapon",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "id": "i002",
+      "slot": "weapon",
+      "rank": 1,
+      "value": 3
+    },
+    {
+      "id": "i003",
+      "slot": "weapon",
+      "rank": 1,
+      "value": 4
+    },
+    {
+      "id": "i004",
+      "slot": "weapon",
+      "rank": 1,
+      "value": 5
+    },
+    {
+      "id": "i005",
+      "slot": "weapon",
+      "rank": 2,
+      "value": 6
+    },
+    {
+      "id": "i006",
+      "slot": "weapon",
+      "rank": 2,
+      "value": 7
+    },
+    {
+      "id": "i007",
+      "slot": "weapon",
+      "rank": 2,
+      "value": 8
+    },
+    {
+      "id": "i008",
+      "slot": "weapon",
+      "rank": 2,
+      "value": 9
+    },
+    {
+      "id": "i009",
+      "slot": "weapon",
+      "rank": 3,
+      "value": 10
+    },
+    {
+      "id": "i010",
+      "slot": "weapon",
+      "rank": 3,
+      "value": 11
+    },
+    {
+      "id": "i011",
+      "slot": "weapon",
+      "rank": 3,
+      "value": 12
+    },
+    {
+      "id": "i012",
+      "slot": "weapon",
+      "rank": 3,
+      "value": 13
+    },
+    {
+      "id": "i013",
+      "slot": "weapon",
+      "rank": 4,
+      "value": 14
+    },
+    {
+      "id": "i014",
+      "slot": "weapon",
+      "rank": 4,
+      "value": 15
+    },
+    {
+      "id": "i015",
+      "slot": "weapon",
+      "rank": 4,
+      "value": 16
+    },
+    {
+      "id": "i016",
+      "slot": "weapon",
+      "rank": 4,
+      "value": 17
+    },
+    {
+      "id": "i017",
+      "slot": "weapon",
+      "rank": 5,
+      "value": 18
+    },
+    {
+      "id": "i018",
+      "slot": "weapon",
+      "rank": 5,
+      "value": 19
+    },
+    {
+      "id": "i019",
+      "slot": "weapon",
+      "rank": 5,
+      "value": 20
+    },
+    {
+      "id": "i020",
+      "slot": "weapon",
+      "rank": 5,
+      "value": 21
+    },
+    {
+      "id": "i021",
+      "slot": "armor",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "id": "i022",
+      "slot": "armor",
+      "rank": 1,
+      "value": 3
+    },
+    {
+      "id": "i023",
+      "slot": "armor",
+      "rank": 1,
+      "value": 4
+    },
+    {
+      "id": "i024",
+      "slot": "armor",
+      "rank": 1,
+      "value": 5
+    },
+    {
+      "id": "i025",
+      "slot": "armor",
+      "rank": 2,
+      "value": 6
+    },
+    {
+      "id": "i026",
+      "slot": "armor",
+      "rank": 2,
+      "value": 7
+    },
+    {
+      "id": "i027",
+      "slot": "armor",
+      "rank": 2,
+      "value": 8
+    },
+    {
+      "id": "i028",
+      "slot": "armor",
+      "rank": 2,
+      "value": 9
+    },
+    {
+      "id": "i029",
+      "slot": "armor",
+      "rank": 3,
+      "value": 10
+    },
+    {
+      "id": "i030",
+      "slot": "armor",
+      "rank": 3,
+      "value": 11
+    },
+    {
+      "id": "i031",
+      "slot": "armor",
+      "rank": 3,
+      "value": 12
+    },
+    {
+      "id": "i032",
+      "slot": "armor",
+      "rank": 3,
+      "value": 13
+    },
+    {
+      "id": "i033",
+      "slot": "armor",
+      "rank": 4,
+      "value": 14
+    },
+    {
+      "id": "i034",
+      "slot": "armor",
+      "rank": 4,
+      "value": 15
+    },
+    {
+      "id": "i035",
+      "slot": "armor",
+      "rank": 4,
+      "value": 16
+    },
+    {
+      "id": "i036",
+      "slot": "armor",
+      "rank": 4,
+      "value": 17
+    },
+    {
+      "id": "i037",
+      "slot": "armor",
+      "rank": 5,
+      "value": 18
+    },
+    {
+      "id": "i038",
+      "slot": "armor",
+      "rank": 5,
+      "value": 19
+    },
+    {
+      "id": "i039",
+      "slot": "armor",
+      "rank": 5,
+      "value": 20
+    },
+    {
+      "id": "i040",
+      "slot": "armor",
+      "rank": 5,
+      "value": 21
+    },
+    {
+      "id": "i041",
+      "slot": "accessory",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "id": "i042",
+      "slot": "accessory",
+      "rank": 1,
+      "value": 3
+    },
+    {
+      "id": "i043",
+      "slot": "accessory",
+      "rank": 1,
+      "value": 4
+    },
+    {
+      "id": "i044",
+      "slot": "accessory",
+      "rank": 1,
+      "value": 5
+    },
+    {
+      "id": "i045",
+      "slot": "accessory",
+      "rank": 2,
+      "value": 6
+    },
+    {
+      "id": "i046",
+      "slot": "accessory",
+      "rank": 2,
+      "value": 7
+    },
+    {
+      "id": "i047",
+      "slot": "accessory",
+      "rank": 2,
+      "value": 8
+    },
+    {
+      "id": "i048",
+      "slot": "accessory",
+      "rank": 2,
+      "value": 9
+    },
+    {
+      "id": "i049",
+      "slot": "accessory",
+      "rank": 3,
+      "value": 10
+    },
+    {
+      "id": "i050",
+      "slot": "accessory",
+      "rank": 3,
+      "value": 11
+    },
+    {
+      "id": "i051",
+      "slot": "accessory",
+      "rank": 3,
+      "value": 12
+    },
+    {
+      "id": "i052",
+      "slot": "accessory",
+      "rank": 3,
+      "value": 13
+    },
+    {
+      "id": "i053",
+      "slot": "accessory",
+      "rank": 4,
+      "value": 14
+    },
+    {
+      "id": "i054",
+      "slot": "accessory",
+      "rank": 4,
+      "value": 15
+    },
+    {
+      "id": "i055",
+      "slot": "accessory",
+      "rank": 4,
+      "value": 16
+    },
+    {
+      "id": "i056",
+      "slot": "accessory",
+      "rank": 4,
+      "value": 17
+    },
+    {
+      "id": "i057",
+      "slot": "accessory",
+      "rank": 5,
+      "value": 18
+    },
+    {
+      "id": "i058",
+      "slot": "accessory",
+      "rank": 5,
+      "value": 19
+    },
+    {
+      "id": "i059",
+      "slot": "accessory",
+      "rank": 5,
+      "value": 20
+    },
+    {
+      "id": "i060",
+      "slot": "accessory",
+      "rank": 5,
+      "value": 21
+    },
+    {
+      "id": "i061",
+      "slot": "material",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "id": "i062",
+      "slot": "material",
+      "rank": 1,
+      "value": 3
+    },
+    {
+      "id": "i063",
+      "slot": "material",
+      "rank": 1,
+      "value": 4
+    },
+    {
+      "id": "i064",
+      "slot": "material",
+      "rank": 1,
+      "value": 5
+    },
+    {
+      "id": "i065",
+      "slot": "material",
+      "rank": 2,
+      "value": 6
+    },
+    {
+      "id": "i066",
+      "slot": "material",
+      "rank": 2,
+      "value": 7
+    },
+    {
+      "id": "i067",
+      "slot": "material",
+      "rank": 2,
+      "value": 8
+    },
+    {
+      "id": "i068",
+      "slot": "material",
+      "rank": 2,
+      "value": 9
+    },
+    {
+      "id": "i069",
+      "slot": "material",
+      "rank": 3,
+      "value": 10
+    },
+    {
+      "id": "i070",
+      "slot": "material",
+      "rank": 3,
+      "value": 11
+    },
+    {
+      "id": "i071",
+      "slot": "material",
+      "rank": 3,
+      "value": 12
+    },
+    {
+      "id": "i072",
+      "slot": "material",
+      "rank": 3,
+      "value": 13
+    },
+    {
+      "id": "i073",
+      "slot": "material",
+      "rank": 4,
+      "value": 14
+    },
+    {
+      "id": "i074",
+      "slot": "material",
+      "rank": 4,
+      "value": 15
+    },
+    {
+      "id": "i075",
+      "slot": "material",
+      "rank": 4,
+      "value": 16
+    },
+    {
+      "id": "i076",
+      "slot": "material",
+      "rank": 4,
+      "value": 17
+    },
+    {
+      "id": "i077",
+      "slot": "material",
+      "rank": 5,
+      "value": 18
+    },
+    {
+      "id": "i078",
+      "slot": "material",
+      "rank": 5,
+      "value": 19
+    },
+    {
+      "id": "i079",
+      "slot": "material",
+      "rank": 5,
+      "value": 20
+    },
+    {
+      "id": "i080",
+      "slot": "material",
+      "rank": 5,
+      "value": 21
+    }
+  ]
+}

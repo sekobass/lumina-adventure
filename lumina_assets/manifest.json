@@ -1,0 +1,2778 @@
+{
+  "schemaVersion": 1,
+  "title": "ルミナの冒険譚（仮称）",
+  "characters": [
+    {
+      "id": "m001",
+      "name": "こねこ",
+      "source_name": "こねこ",
+      "category": "beast",
+      "image": "characters/m001.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        24,
+        136,
+        302,
+        296
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m002",
+      "name": "きつねび",
+      "source_name": "きつねび",
+      "category": "beast",
+      "image": "characters/m002.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        302,
+        136,
+        580,
+        296
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m003",
+      "name": "うさも",
+      "source_name": "うさも",
+      "category": "beast",
+      "image": "characters/m003.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        580,
+        136,
+        862,
+        296
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m004",
+      "name": "おおかみる",
+      "source_name": "おおかみる",
+      "category": "beast",
+      "image": "characters/m004.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        862,
+        136,
+        1148,
+        296
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m005",
+      "name": "いのまる",
+      "source_name": "いのまる",
+      "category": "beast",
+      "image": "characters/m005.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        1148,
+        136,
+        1426,
+        296
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m006",
+      "name": "そらとり",
+      "source_name": "そらとり",
+      "category": "beast",
+      "image": "characters/m006.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        24,
+        342,
+        302,
+        498
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m007",
+      "name": "くまじろ",
+      "source_name": "くまじろ",
+      "category": "beast",
+      "image": "characters/m007.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        302,
+        342,
+        580,
+        498
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m008",
+      "name": "しかのこ",
+      "source_name": "しかのこ",
+      "category": "beast",
+      "image": "characters/m008.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        580,
+        342,
+        862,
+        498
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m009",
+      "name": "たぬまる",
+      "source_name": "たぬまる",
+      "category": "beast",
+      "image": "characters/m009.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        862,
+        342,
+        1148,
+        498
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m010",
+      "name": "はりのすけ",
+      "source_name": "はりのすけ",
+      "category": "beast",
+      "image": "characters/m010.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        1148,
+        342,
+        1426,
+        498
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m011",
+      "name": "とらまる",
+      "source_name": "とらまる",
+      "category": "beast",
+      "image": "characters/m011.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        24,
+        540,
+        302,
+        678
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m012",
+      "name": "やぎもこ",
+      "source_name": "やぎもこ",
+      "category": "beast",
+      "image": "characters/m012.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        302,
+        540,
+        580,
+        678
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m013",
+      "name": "かわうそ",
+      "source_name": "かわうそ",
+      "category": "beast",
+      "image": "characters/m013.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        580,
+        540,
+        862,
+        678
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m014",
+      "name": "こうもりん",
+      "source_name": "こうもりん",
+      "category": "beast",
+      "image": "characters/m014.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        862,
+        540,
+        1148,
+        678
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m015",
+      "name": "とかげまる",
+      "source_name": "とかげまる",
+      "category": "beast",
+      "image": "characters/m015.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        1148,
+        540,
+        1426,
+        678
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m016",
+      "name": "ふくろう",
+      "source_name": "ふくろう",
+      "category": "beast",
+      "image": "characters/m016.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        24,
+        720,
+        302,
+        846
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m017",
+      "name": "にわとりん",
+      "source_name": "にわとりん",
+      "category": "beast",
+      "image": "characters/m017.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        302,
+        720,
+        580,
+        846
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m018",
+      "name": "ゆきひょう",
+      "source_name": "ゆきひょう",
+      "category": "beast",
+      "image": "characters/m018.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        580,
+        720,
+        862,
+        846
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m019",
+      "name": "やまねこ",
+      "source_name": "やまねこ",
+      "category": "beast",
+      "image": "characters/m019.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        862,
+        720,
+        1148,
+        846
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m020",
+      "name": "びーばー",
+      "source_name": "びーばー",
+      "category": "beast",
+      "image": "characters/m020.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        1148,
+        720,
+        1426,
+        846
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m021",
+      "name": "すなぎつね",
+      "source_name": "すなぎつね",
+      "category": "beast",
+      "image": "characters/m021.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        24,
+        890,
+        302,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m022",
+      "name": "あなぐま",
+      "source_name": "あなぐま",
+      "category": "beast",
+      "image": "characters/m022.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        302,
+        890,
+        580,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m023",
+      "name": "いたちまる",
+      "source_name": "いたちまる",
+      "category": "beast",
+      "image": "characters/m023.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        580,
+        890,
+        862,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m024",
+      "name": "かぴのすけ",
+      "source_name": "かぴのすけ",
+      "category": "beast",
+      "image": "characters/m024.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        862,
+        890,
+        1148,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m025",
+      "name": "りゅうしし",
+      "source_name": "りゅうしし",
+      "category": "beast",
+      "image": "characters/m025.png",
+      "source": "reference/beast_sheet.png",
+      "crop": [
+        1148,
+        890,
+        1426,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m026",
+      "name": "ほのおりゅう",
+      "source_name": "ほのおりゅう",
+      "category": "dragon",
+      "image": "characters/m026.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        20,
+        144,
+        300,
+        302
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m027",
+      "name": "みずりゅう",
+      "source_name": "みずりゅう",
+      "category": "dragon",
+      "image": "characters/m027.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        300,
+        144,
+        582,
+        302
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m028",
+      "name": "かぜりゅう",
+      "source_name": "かぜりゅう",
+      "category": "dragon",
+      "image": "characters/m028.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        582,
+        144,
+        864,
+        302
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m029",
+      "name": "つちりゅう",
+      "source_name": "つちりゅう",
+      "category": "dragon",
+      "image": "characters/m029.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        864,
+        144,
+        1146,
+        302
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m030",
+      "name": "せいりゅう",
+      "source_name": "せいりゅう",
+      "category": "dragon",
+      "image": "characters/m030.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        1146,
+        144,
+        1432,
+        302
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m031",
+      "name": "やみりゅう",
+      "source_name": "やみりゅう",
+      "category": "dragon",
+      "image": "characters/m031.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        20,
+        346,
+        300,
+        490
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m032",
+      "name": "こつりゅう",
+      "source_name": "こつりゅう",
+      "category": "dragon",
+      "image": "characters/m032.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        300,
+        346,
+        582,
+        490
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m033",
+      "name": "ワイバーン",
+      "source_name": "ワイバーン",
+      "category": "dragon",
+      "image": "characters/m033.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        582,
+        346,
+        864,
+        490
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m034",
+      "name": "うんりゅう",
+      "source_name": "うんりゅう",
+      "category": "dragon",
+      "image": "characters/m034.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        864,
+        346,
+        1146,
+        490
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m035",
+      "name": "ヒドラ",
+      "source_name": "ヒドラ",
+      "category": "dragon",
+      "image": "characters/m035.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        1146,
+        346,
+        1432,
+        490
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m036",
+      "name": "ししごう",
+      "source_name": "ししごう",
+      "category": "dragon",
+      "image": "characters/m036.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        20,
+        528,
+        300,
+        670
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m037",
+      "name": "ひょうじゅう",
+      "source_name": "ひょうじゅう",
+      "category": "dragon",
+      "image": "characters/m037.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        300,
+        528,
+        582,
+        670
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m038",
+      "name": "らいじゅう",
+      "source_name": "らいじゅう",
+      "category": "dragon",
+      "image": "characters/m038.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        582,
+        528,
+        864,
+        670
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m039",
+      "name": "きりん",
+      "source_name": "きりん",
+      "category": "dragon",
+      "image": "characters/m039.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        864,
+        528,
+        1146,
+        670
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m040",
+      "name": "グリフォン",
+      "source_name": "グリフォン",
+      "category": "dragon",
+      "image": "characters/m040.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        1146,
+        528,
+        1432,
+        670
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m041",
+      "name": "もりのけもの",
+      "source_name": "もりのけもの",
+      "category": "dragon",
+      "image": "characters/m041.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        20,
+        708,
+        300,
+        842
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m042",
+      "name": "マグマじゅう",
+      "source_name": "マグマじゅう",
+      "category": "dragon",
+      "image": "characters/m042.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        300,
+        708,
+        582,
+        842
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m043",
+      "name": "クリスタルりゅう",
+      "source_name": "クリスタルりゅう",
+      "category": "dragon",
+      "image": "characters/m043.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        582,
+        708,
+        864,
+        842
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m044",
+      "name": "かいりゅう",
+      "source_name": "かいりゅう",
+      "category": "dragon",
+      "image": "characters/m044.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        864,
+        708,
+        1146,
+        842
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m045",
+      "name": "スフィンクス",
+      "source_name": "スフィンクス",
+      "category": "dragon",
+      "image": "characters/m045.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        1146,
+        708,
+        1432,
+        842
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m046",
+      "name": "ドラミー",
+      "source_name": "ドラミー",
+      "category": "dragon",
+      "image": "characters/m046.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        20,
+        886,
+        300,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m047",
+      "name": "ユニコル",
+      "source_name": "ユニコル",
+      "category": "dragon",
+      "image": "characters/m047.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        300,
+        886,
+        582,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m048",
+      "name": "ほのおきつね",
+      "source_name": "きつねび",
+      "category": "dragon",
+      "image": "characters/m048.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        582,
+        886,
+        864,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m049",
+      "name": "ぎゅうじん",
+      "source_name": "ぎゅうじん",
+      "category": "dragon",
+      "image": "characters/m049.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        864,
+        886,
+        1146,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m050",
+      "name": "つきまどう",
+      "source_name": "つきまどう",
+      "category": "dragon",
+      "image": "characters/m050.png",
+      "source": "reference/dragon_sheet.png",
+      "crop": [
+        1146,
+        886,
+        1432,
+        1030
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m051",
+      "name": "あかり",
+      "source_name": "あかり",
+      "category": "spirit",
+      "image": "characters/m051.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        20,
+        134,
+        298,
+        298
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m052",
+      "name": "レン",
+      "source_name": "レン",
+      "category": "spirit",
+      "image": "characters/m052.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        298,
+        134,
+        582,
+        298
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m053",
+      "name": "みこと",
+      "source_name": "みこと",
+      "category": "spirit",
+      "image": "characters/m053.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        582,
+        134,
+        866,
+        298
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m054",
+      "name": "シエル",
+      "source_name": "シエル",
+      "category": "spirit",
+      "image": "characters/m054.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        866,
+        134,
+        1148,
+        298
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m055",
+      "name": "ルカ",
+      "source_name": "ルカ",
+      "category": "spirit",
+      "image": "characters/m055.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        1148,
+        134,
+        1430,
+        298
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m056",
+      "name": "セリナ",
+      "source_name": "セリナ",
+      "category": "spirit",
+      "image": "characters/m056.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        20,
+        338,
+        298,
+        486
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m057",
+      "name": "カイン",
+      "source_name": "カイン",
+      "category": "spirit",
+      "image": "characters/m057.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        298,
+        338,
+        582,
+        486
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m058",
+      "name": "フィーナ",
+      "source_name": "フィーナ",
+      "category": "spirit",
+      "image": "characters/m058.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        582,
+        338,
+        866,
+        486
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m059",
+      "name": "リル",
+      "source_name": "リル",
+      "category": "spirit",
+      "image": "characters/m059.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        866,
+        338,
+        1148,
+        486
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m060",
+      "name": "トーヤ",
+      "source_name": "トーヤ",
+      "category": "spirit",
+      "image": "characters/m060.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        1148,
+        338,
+        1430,
+        486
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m061",
+      "name": "ユイ",
+      "source_name": "ユイ",
+      "category": "spirit",
+      "image": "characters/m061.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        20,
+        528,
+        298,
+        658
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m062",
+      "name": "フレア",
+      "source_name": "フレア",
+      "category": "spirit",
+      "image": "characters/m062.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        298,
+        528,
+        582,
+        658
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m063",
+      "name": "シルフ",
+      "source_name": "シルフ",
+      "category": "spirit",
+      "image": "characters/m063.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        582,
+        528,
+        866,
+        658
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m064",
+      "name": "ルミ",
+      "source_name": "ルミ",
+      "category": "spirit",
+      "image": "characters/m064.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        866,
+        528,
+        1148,
+        658
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m065",
+      "name": "ノクス",
+      "source_name": "ノクス",
+      "category": "spirit",
+      "image": "characters/m065.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        1148,
+        528,
+        1430,
+        658
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m066",
+      "name": "モリト",
+      "source_name": "モリト",
+      "category": "spirit",
+      "image": "characters/m066.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        20,
+        696,
+        298,
+        832
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m067",
+      "name": "ハナ",
+      "source_name": "ハナ",
+      "category": "spirit",
+      "image": "characters/m067.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        298,
+        696,
+        582,
+        832
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m068",
+      "name": "ツキヨ",
+      "source_name": "ツキヨ",
+      "category": "spirit",
+      "image": "characters/m068.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        582,
+        696,
+        866,
+        832
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m069",
+      "name": "ユキノ",
+      "source_name": "ユキノ",
+      "category": "spirit",
+      "image": "characters/m069.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        866,
+        696,
+        1148,
+        832
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m070",
+      "name": "コハク",
+      "source_name": "コハク",
+      "category": "spirit",
+      "image": "characters/m070.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        1148,
+        696,
+        1430,
+        832
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m071",
+      "name": "マオ",
+      "source_name": "マオ",
+      "category": "spirit",
+      "image": "characters/m071.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        20,
+        876,
+        298,
+        1020
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m072",
+      "name": "クロエ",
+      "source_name": "クロエ",
+      "category": "spirit",
+      "image": "characters/m072.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        298,
+        876,
+        582,
+        1020
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m073",
+      "name": "パル",
+      "source_name": "パル",
+      "category": "spirit",
+      "image": "characters/m073.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        582,
+        876,
+        866,
+        1020
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m074",
+      "name": "メル",
+      "source_name": "メル",
+      "category": "spirit",
+      "image": "characters/m074.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        866,
+        876,
+        1148,
+        1020
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m075",
+      "name": "イオ",
+      "source_name": "イオ",
+      "category": "spirit",
+      "image": "characters/m075.png",
+      "source": "reference/spirit_sheet.png",
+      "crop": [
+        1148,
+        876,
+        1430,
+        1020
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": true
+    },
+    {
+      "id": "m076",
+      "name": "みずもち",
+      "source_name": "みずもち",
+      "category": "oddity",
+      "image": "characters/m076.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        20,
+        136,
+        302,
+        268
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m077",
+      "name": "はなぷる",
+      "source_name": "はなぷる",
+      "category": "oddity",
+      "image": "characters/m077.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        302,
+        136,
+        582,
+        268
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m078",
+      "name": "こけぷる",
+      "source_name": "こけぷる",
+      "category": "oddity",
+      "image": "characters/m078.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        582,
+        136,
+        866,
+        268
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m079",
+      "name": "はちみつる",
+      "source_name": "はちみつる",
+      "category": "oddity",
+      "image": "characters/m079.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        866,
+        136,
+        1150,
+        268
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m080",
+      "name": "ほしぷる",
+      "source_name": "ほしぷる",
+      "category": "oddity",
+      "image": "characters/m080.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        1150,
+        136,
+        1430,
+        268
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m081",
+      "name": "マンドラ",
+      "source_name": "マンドラ",
+      "category": "oddity",
+      "image": "characters/m081.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        20,
+        322,
+        302,
+        462
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m082",
+      "name": "きのぽん",
+      "source_name": "きのぽん",
+      "category": "oddity",
+      "image": "characters/m082.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        302,
+        322,
+        582,
+        462
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m083",
+      "name": "ひまはな",
+      "source_name": "ひまはな",
+      "category": "oddity",
+      "image": "characters/m083.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        582,
+        322,
+        866,
+        462
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m084",
+      "name": "さぼてんこ",
+      "source_name": "さぼてんこ",
+      "category": "oddity",
+      "image": "characters/m084.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        866,
+        322,
+        1150,
+        462
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m085",
+      "name": "すずらん",
+      "source_name": "すずらん",
+      "category": "oddity",
+      "image": "characters/m085.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        1150,
+        322,
+        1430,
+        462
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m086",
+      "name": "ランタンゴースト",
+      "source_name": "ランタンゴースト",
+      "category": "oddity",
+      "image": "characters/m086.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        20,
+        510,
+        302,
+        640
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m087",
+      "name": "ひとだまる",
+      "source_name": "ひとだまる",
+      "category": "oddity",
+      "image": "characters/m087.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        302,
+        510,
+        582,
+        640
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m088",
+      "name": "ぬいれい",
+      "source_name": "ぬいれい",
+      "category": "oddity",
+      "image": "characters/m088.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        582,
+        510,
+        866,
+        640
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m089",
+      "name": "たまゆら",
+      "source_name": "たまゆら",
+      "category": "oddity",
+      "image": "characters/m089.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        866,
+        510,
+        1150,
+        640
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m090",
+      "name": "しょもんれい",
+      "source_name": "しょもんれい",
+      "category": "oddity",
+      "image": "characters/m090.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        1150,
+        510,
+        1430,
+        640
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m091",
+      "name": "いわごろう",
+      "source_name": "いわごろう",
+      "category": "oddity",
+      "image": "characters/m091.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        20,
+        690,
+        302,
+        822
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m092",
+      "name": "クリスタルム",
+      "source_name": "クリスタルム",
+      "category": "oddity",
+      "image": "characters/m092.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        302,
+        690,
+        582,
+        822
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m093",
+      "name": "いせきもり",
+      "source_name": "いせきもり",
+      "category": "oddity",
+      "image": "characters/m093.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        582,
+        690,
+        866,
+        822
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m094",
+      "name": "ぜんまる",
+      "source_name": "ぜんまる",
+      "category": "oddity",
+      "image": "characters/m094.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        866,
+        690,
+        1150,
+        822
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m095",
+      "name": "とけいドール",
+      "source_name": "とけいドール",
+      "category": "oddity",
+      "image": "characters/m095.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        1150,
+        690,
+        1430,
+        822
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m096",
+      "name": "たからばこ",
+      "source_name": "たからばこ",
+      "category": "oddity",
+      "image": "characters/m096.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        20,
+        874,
+        302,
+        1012
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m097",
+      "name": "たるモック",
+      "source_name": "たるモック",
+      "category": "oddity",
+      "image": "characters/m097.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        302,
+        874,
+        582,
+        1012
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m098",
+      "name": "ひとみのこ",
+      "source_name": "ひとみのこ",
+      "category": "oddity",
+      "image": "characters/m098.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        582,
+        874,
+        866,
+        1012
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m099",
+      "name": "ティーポン",
+      "source_name": "ティーポン",
+      "category": "oddity",
+      "image": "characters/m099.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        866,
+        874,
+        1150,
+        1012
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    },
+    {
+      "id": "m100",
+      "name": "メルトロン",
+      "source_name": "メルトロン",
+      "category": "oddity",
+      "image": "characters/m100.png",
+      "source": "reference/oddity_sheet.png",
+      "crop": [
+        1150,
+        874,
+        1430,
+        1012
+      ],
+      "status": "draft_cutout",
+      "needs_full_body": false
+    }
+  ],
+  "items": [
+    {
+      "id": "i001",
+      "name": "木の剣",
+      "category": "weapon",
+      "image": "items/i001.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        22,
+        287,
+        96,
+        377
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i002",
+      "name": "鉄の剣",
+      "category": "weapon",
+      "image": "items/i002.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        98,
+        287,
+        165,
+        376
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i003",
+      "name": "騎士の剣",
+      "category": "weapon",
+      "image": "items/i003.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        170,
+        285,
+        236,
+        376
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i004",
+      "name": "炎の剣",
+      "category": "weapon",
+      "image": "items/i004.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        242,
+        282,
+        311,
+        376
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i005",
+      "name": "氷の剣",
+      "category": "weapon",
+      "image": "items/i005.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        313,
+        282,
+        382,
+        376
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i006",
+      "name": "雷の剣",
+      "category": "weapon",
+      "image": "items/i006.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        385,
+        282,
+        455,
+        375
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i007",
+      "name": "大剣",
+      "category": "weapon",
+      "image": "items/i007.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        459,
+        281,
+        531,
+        377
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i008",
+      "name": "槍",
+      "category": "weapon",
+      "image": "items/i008.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        533,
+        281,
+        596,
+        376
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i009",
+      "name": "斧",
+      "category": "weapon",
+      "image": "items/i009.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        603,
+        285,
+        674,
+        374
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i010",
+      "name": "ハンマー",
+      "category": "weapon",
+      "image": "items/i010.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        684,
+        286,
+        753,
+        375
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i011",
+      "name": "弓",
+      "category": "weapon",
+      "image": "items/i011.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        758,
+        286,
+        822,
+        377
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i012",
+      "name": "長弓",
+      "category": "weapon",
+      "image": "items/i012.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        840,
+        288,
+        911,
+        377
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i013",
+      "name": "クロスボウ",
+      "category": "weapon",
+      "image": "items/i013.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        914,
+        304,
+        983,
+        361
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i014",
+      "name": "杖",
+      "category": "weapon",
+      "image": "items/i014.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        995,
+        288,
+        1052,
+        376
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i015",
+      "name": "魔導書",
+      "category": "weapon",
+      "image": "items/i015.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1062,
+        300,
+        1135,
+        367
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i016",
+      "name": "ロッド",
+      "category": "weapon",
+      "image": "items/i016.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1144,
+        288,
+        1193,
+        375
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i017",
+      "name": "扇",
+      "category": "weapon",
+      "image": "items/i017.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1208,
+        302,
+        1282,
+        364
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i018",
+      "name": "ナックル",
+      "category": "weapon",
+      "image": "items/i018.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1292,
+        305,
+        1354,
+        358
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i019",
+      "name": "鎌",
+      "category": "weapon",
+      "image": "items/i019.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1364,
+        287,
+        1446,
+        374
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i020",
+      "name": "短剣",
+      "category": "weapon",
+      "image": "items/i020.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1457,
+        286,
+        1515,
+        375
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i021",
+      "name": "布の服",
+      "category": "armor",
+      "image": "items/i021.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        16,
+        499,
+        88,
+        576
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i022",
+      "name": "旅人の服",
+      "category": "armor",
+      "image": "items/i022.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        92,
+        497,
+        163,
+        577
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i023",
+      "name": "革の鎧",
+      "category": "armor",
+      "image": "items/i023.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        166,
+        497,
+        238,
+        577
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i024",
+      "name": "革鎧＋",
+      "category": "armor",
+      "image": "items/i024.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        241,
+        496,
+        313,
+        578
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i025",
+      "name": "鎖かたびら",
+      "category": "armor",
+      "image": "items/i025.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        317,
+        495,
+        392,
+        578
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i026",
+      "name": "鉄の鎧",
+      "category": "armor",
+      "image": "items/i026.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        395,
+        495,
+        466,
+        577
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i027",
+      "name": "騎士の鎧",
+      "category": "armor",
+      "image": "items/i027.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        468,
+        494,
+        539,
+        577
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i028",
+      "name": "白銀の鎧",
+      "category": "armor",
+      "image": "items/i028.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        541,
+        493,
+        612,
+        578
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i029",
+      "name": "竜騎士の鎧",
+      "category": "armor",
+      "image": "items/i029.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        616,
+        486,
+        687,
+        578
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i030",
+      "name": "魔導のローブ",
+      "category": "armor",
+      "image": "items/i030.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        692,
+        484,
+        763,
+        579
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i031",
+      "name": "司祭のローブ",
+      "category": "armor",
+      "image": "items/i031.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        769,
+        489,
+        840,
+        576
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i032",
+      "name": "黒のローブ",
+      "category": "armor",
+      "image": "items/i032.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        845,
+        488,
+        917,
+        577
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i033",
+      "name": "軽装ベスト",
+      "category": "armor",
+      "image": "items/i033.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        924,
+        498,
+        991,
+        574
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i034",
+      "name": "忍び装束",
+      "category": "armor",
+      "image": "items/i034.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        998,
+        492,
+        1063,
+        576
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i035",
+      "name": "海賊の服",
+      "category": "armor",
+      "image": "items/i035.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1072,
+        490,
+        1139,
+        577
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i036",
+      "name": "巫女の装束",
+      "category": "armor",
+      "image": "items/i036.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1143,
+        492,
+        1212,
+        579
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i037",
+      "name": "獣の毛皮",
+      "category": "armor",
+      "image": "items/i037.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1218,
+        490,
+        1286,
+        578
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i038",
+      "name": "樹の衣",
+      "category": "armor",
+      "image": "items/i038.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1291,
+        492,
+        1358,
+        576
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i039",
+      "name": "精霊の衣",
+      "category": "armor",
+      "image": "items/i039.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1365,
+        492,
+        1434,
+        576
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i040",
+      "name": "王のマント",
+      "category": "armor",
+      "image": "items/i040.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1437,
+        484,
+        1523,
+        578
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i041",
+      "name": "力の指輪",
+      "category": "accessory",
+      "image": "items/i041.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        23,
+        706,
+        78,
+        762
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i042",
+      "name": "守りの指輪",
+      "category": "accessory",
+      "image": "items/i042.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        96,
+        706,
+        150,
+        761
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i043",
+      "name": "速さの指輪",
+      "category": "accessory",
+      "image": "items/i043.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        171,
+        706,
+        224,
+        761
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i044",
+      "name": "知恵の指輪",
+      "category": "accessory",
+      "image": "items/i044.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        243,
+        706,
+        296,
+        761
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i045",
+      "name": "魔力の指輪",
+      "category": "accessory",
+      "image": "items/i045.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        317,
+        706,
+        370,
+        761
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i046",
+      "name": "命の指輪",
+      "category": "accessory",
+      "image": "items/i046.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        389,
+        706,
+        444,
+        762
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i047",
+      "name": "雷の護符",
+      "category": "accessory",
+      "image": "items/i047.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        464,
+        689,
+        518,
+        768
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i048",
+      "name": "炎の護符",
+      "category": "accessory",
+      "image": "items/i048.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        538,
+        689,
+        591,
+        767
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i049",
+      "name": "氷の護符",
+      "category": "accessory",
+      "image": "items/i049.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        611,
+        689,
+        664,
+        768
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i050",
+      "name": "風の護符",
+      "category": "accessory",
+      "image": "items/i050.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        684,
+        689,
+        738,
+        766
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i051",
+      "name": "光の護符",
+      "category": "accessory",
+      "image": "items/i051.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        757,
+        689,
+        811,
+        766
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i052",
+      "name": "闇の護符",
+      "category": "accessory",
+      "image": "items/i052.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        831,
+        689,
+        884,
+        766
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i053",
+      "name": "体力の首飾り",
+      "category": "accessory",
+      "image": "items/i053.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        916,
+        688,
+        959,
+        766
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i054",
+      "name": "魔力の首飾り",
+      "category": "accessory",
+      "image": "items/i054.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        997,
+        689,
+        1039,
+        766
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i055",
+      "name": "幸運の首飾り",
+      "category": "accessory",
+      "image": "items/i055.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1070,
+        688,
+        1127,
+        763
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i056",
+      "name": "経験の証",
+      "category": "accessory",
+      "image": "items/i056.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1148,
+        687,
+        1203,
+        764
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i057",
+      "name": "まもりのお守り",
+      "category": "accessory",
+      "image": "items/i057.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1226,
+        689,
+        1282,
+        771
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i058",
+      "name": "回避のお守り",
+      "category": "accessory",
+      "image": "items/i058.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1303,
+        696,
+        1354,
+        769
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i059",
+      "name": "石のブローチ",
+      "category": "accessory",
+      "image": "items/i059.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1374,
+        702,
+        1433,
+        762
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i060",
+      "name": "羽のブローチ",
+      "category": "accessory",
+      "image": "items/i060.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1446,
+        688,
+        1518,
+        770
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i061",
+      "name": "やくそう",
+      "category": "material",
+      "image": "items/i061.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        21,
+        894,
+        88,
+        964
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i062",
+      "name": "上やくそう",
+      "category": "material",
+      "image": "items/i062.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        98,
+        892,
+        162,
+        964
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i063",
+      "name": "まほうの水",
+      "category": "material",
+      "image": "items/i063.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        179,
+        891,
+        229,
+        964
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i064",
+      "name": "げんきの実",
+      "category": "material",
+      "image": "items/i064.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        253,
+        891,
+        307,
+        961
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i065",
+      "name": "ちからの薬",
+      "category": "material",
+      "image": "items/i065.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        325,
+        891,
+        377,
+        964
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i066",
+      "name": "まもりの薬",
+      "category": "material",
+      "image": "items/i066.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        398,
+        891,
+        448,
+        964
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i067",
+      "name": "すばやさの薬",
+      "category": "material",
+      "image": "items/i067.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        471,
+        891,
+        521,
+        964
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i068",
+      "name": "まほうの粉",
+      "category": "material",
+      "image": "items/i068.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        536,
+        893,
+        602,
+        962
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i069",
+      "name": "せいれいの雫",
+      "category": "material",
+      "image": "items/i069.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        618,
+        891,
+        665,
+        962
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i070",
+      "name": "回復の巻物",
+      "category": "material",
+      "image": "items/i070.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        680,
+        891,
+        755,
+        961
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i071",
+      "name": "蘇生の巻物",
+      "category": "material",
+      "image": "items/i071.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        757,
+        893,
+        835,
+        959
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i072",
+      "name": "強化の石",
+      "category": "material",
+      "image": "items/i072.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        846,
+        890,
+        900,
+        962
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i073",
+      "name": "進化の石",
+      "category": "material",
+      "image": "items/i073.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        921,
+        889,
+        974,
+        962
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i074",
+      "name": "鉄鉱石",
+      "category": "material",
+      "image": "items/i074.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        992,
+        898,
+        1053,
+        956
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i075",
+      "name": "銀鉱石",
+      "category": "material",
+      "image": "items/i075.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1068,
+        897,
+        1128,
+        953
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i076",
+      "name": "金鉱石",
+      "category": "material",
+      "image": "items/i076.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1143,
+        897,
+        1204,
+        955
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i077",
+      "name": "魔石",
+      "category": "material",
+      "image": "items/i077.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1223,
+        888,
+        1277,
+        963
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i078",
+      "name": "竜のうろこ",
+      "category": "material",
+      "image": "items/i078.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1298,
+        893,
+        1361,
+        956
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i079",
+      "name": "獣の牙",
+      "category": "material",
+      "image": "items/i079.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1379,
+        892,
+        1441,
+        964
+      ],
+      "status": "draft_cutout"
+    },
+    {
+      "id": "i080",
+      "name": "妖精の羽",
+      "category": "material",
+      "image": "items/i080.png",
+      "source": "reference/equipment_sheet.png",
+      "crop": [
+        1449,
+        881,
+        1520,
+        964
+      ],
+      "status": "draft_cutout"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "meadow",
+      "name": "草原",
+      "image": "backgrounds/meadow.webp",
+      "status": "full_resolution"
+    },
+    {
+      "id": "forest",
+      "name": "森林",
+      "image": "backgrounds/forest.webp",
+      "status": "full_resolution"
+    },
+    {
+      "id": "stream",
+      "name": "渓流",
+      "image": "backgrounds/stream.webp",
+      "status": "thumbnail_needs_replacement"
+    },
+    {
+      "id": "cave",
+      "name": "洞窟",
+      "image": "backgrounds/cave.webp",
+      "status": "full_resolution"
+    },
+    {
+      "id": "volcano",
+      "name": "火山",
+      "image": "backgrounds/volcano.webp",
+      "status": "thumbnail_needs_replacement"
+    },
+    {
+      "id": "snow",
+      "name": "雪原",
+      "image": "backgrounds/snow.webp",
+      "status": "thumbnail_needs_replacement"
+    },
+    {
+      "id": "ruins",
+      "name": "遺跡",
+      "image": "backgrounds/ruins.webp",
+      "status": "thumbnail_needs_replacement"
+    },
+    {
+      "id": "tower",
+      "name": "魔塔",
+      "image": "backgrounds/tower.webp",
+      "status": "thumbnail_needs_replacement"
+    }
+  ]
+}
