@@ -1,6 +1,6 @@
 const config = {battle: {rounds: 18, step: 570, comboAttack: 0.04, comboDefense: 0.035, bossSupport: 0.015}};
-import {activation,skillChance,isUltimate,skillName,skillStrength,healAmount,isMagical,rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers,burnAmount} from './skill-rules.js?v=0.5';
-import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.5';
+import {activation,skillChance,isUltimate,skillName,skillStrength,healAmount,isMagical,rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers,burnAmount} from './skill-rules.js?v=0.6';
+import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.6';
 
 
 const advantages = { fire: 'wood', wood: 'water', water: 'fire', light: 'dark', dark: 'light' };
