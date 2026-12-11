@@ -49,5 +49,5 @@ test('labels follow key and turn state without falsely claiming recovery on the 
   assert(!simpleMessage(expeditionGoal(g)).includes('またたたかえる'));
   endTurn(g);
   assert.match(simpleMessage(expeditionGoal(g)),/終わった/);
-  assert.equal(battleLabel('必殺技・ゆきひょうの子守歌'),'ひっさつわざ · ゆきひょうのこもりうた');
+  assert.equal(battleLabel('必殺技・ゆきひょうの子守歌'),'ひっさつわざ · ゆきひょうの子守歌');
 });

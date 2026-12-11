@@ -25,7 +25,7 @@ const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(select
 const version='v0.7';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
-const rarity=m=>'<span class="stars" aria-label="レア度 '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
+const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
 const nav={adventure:'ぼうけん',teams:'チーム',book:'なかま',inventory:'アイテム',summoning:'なかまをよぶ',study:'学習',parents:'設定'};
 const stageLabel=s=>s.number+'．'+regionNames[s.region]+(s.boss?'のボス':'');
 const scene=(region='meadow')=>'--scene:url("'+art(regions[region].image)+'")';
@@ -51,7 +51,7 @@ function render() {
   app.innerHTML='<div class="shell"><header class="top"><button class="brand" data-action="nav" data-value="adventure">✦ <span>ルミナのぼうけん</span></button><div class="wallet"><span>コイン <b>'+g.coins+'</b></span><span>学習ポイント <b>'+g.points+'</b></span></div>'+'</header><main id="main">'+(views[page]?.()??'')+'</main><nav class="nav" aria-label="ゲームメニュー">'+Object.entries(nav).map(([id,label])=>button(label,'nav',id,page===id?'current':'')).join('')+'</nav></div>';
 }
 function title() {
-  return '<main class="title-scene" style="'+escape(scene())+'"><div class="title-copy"><span class="ornament">✧</span><h1>ルミナの<span>ぼうけん譚</span></h1><p>光のかけらと小さななかまたち</p><div class="actions title-actions">'+button('はじめから','new-game','','primary large')+(g.started?button('つづきから','start'):'<button disabled>つづきから</button>')+button('設定','nav','parents')+'</div>'+(loadIssue?'<p>セーブが読めないよ。「設定」でたしかめてね。</p>':'')+'<small class="version">'+version+'</small></div><div class="title-friends">'+[byId.m002,byId.m001,byId.m003].map(m=>img(m)).join('')+'</div></main>';
+  return '<main class="title-scene" style="'+escape(scene())+'"><div class="title-copy"><span class="ornament">✧</span><h1>ルミナの<span>ぼうけん</span></h1><p>光のかけらと小さななかまたち</p><div class="actions title-actions">'+button('はじめから','new-game','','primary large')+(g.started?button('つづきから','start'):'<button disabled>つづきから</button>')+button('設定','nav','parents')+'</div>'+(loadIssue?'<p>セーブが読めないよ。「設定」でたしかめてね。</p>':'')+'<small class="version">'+version+'</small></div><div class="title-friends">'+[byId.m002,byId.m001,byId.m003].map(m=>img(m)).join('')+'</div></main>';
 }
 function ensureRun(){
   if(!g.expedition){beginExpedition(g);save();}
@@ -111,7 +111,7 @@ function adventure(){
     '<div class="adventure-team"><label>たたかうチーム<select id="active">'+g.teams.map(t=>option(t.name,t.id,t.id===g.active)).join('')+'</select></label>'+rankTag(rank(teamScore(team).score,true))+readinessTag(team.id)+
     '<div class="roster-mini">'+party.map(m=>{const state=memberState(m.uid);return '<div class="'+(state?'spent':'')+'" title="'+escape(state)+'">'+img(m)+'<small>'+escape(state?(state.includes('たおれた')?'たおれた':'おやすみ中'):'Lv.'+m.level)+'</small>'+gauge('体力',Math.ceil(m.stats.hp*hpRatio(g,m.uid)),m.stats.hp)+levelGauge(g.members[m.uid])+'</div>';}).join('')+'</div></div>'+
     '<div class="actions adventure-actions">'+controls+button('チームを作る','nav','teams')+(active?'<b class="ready-count">たたかえる '+available+'チーム</b>':'')+'</div>'+
-    (active?'<small class="turn-help">'+(run.remaining===1?'最後のターン。次はぼうけんが終わるよ。':'またたたかえる · ターン −1 · 体力 '+Math.round(rules.recovery*100)+'% 元気に')+'</small>':'')+
+    (active?'<small class="turn-help">'+(run.remaining===1?'最後のターン。次はぼうけんが終わるよ。':'またたたかえる · ターン −1 · 体力 '+Math.round(rules.recovery*100)+'% もどる')+'</small>':'')+
     '</footer></section>';
 }
 function showEnemyInfo(id){
@@ -120,10 +120,10 @@ function showEnemyInfo(id){
   const stage=encounter(run.floor,id||run.selected);
   const enemies=enemiesFor(stage);
   const {claimed,xp,gold}=encounterReward(g,stage);
-  const rewards=claimed?'もうゲット下よ':xp+' レベルアップに · コイン '+gold+(stage.boss?' · そうびやなかま':stage.id==='elite'?' · なかまになることがあるよ':'');
+  const rewards=claimed?'もう手に入れたよ':xp+' レベルアップに · コイン '+gold+(stage.boss?' · そうびやなかま':stage.id==='elite'?' · なかまになることがあるよ':'');
   modal('<section class="monster-info"><div class="screen-heading"><h2>てきの強さ</h2>'+button('とじる','close')+'</div>'+
     '<p>'+encounterLabels[stage.id]+' '+rankTag(rank(enemies.reduce((sum,m)=>sum+power(m.stats),0),true))+'</p>'+
-    '<p>もらえるもの '+rewards+'</p><p>'+(hasKey(run)?'カギを持っているよ':'てきをたおすとカギを手に入れた！')+'</p>'+(run.phase==='active'&&!run.wins.includes(stage.id)&&(stage.id!=='boss'||hasKey(run))?button('チームのてきに選ぶ','set-target',stage.id):'')+
+    '<p>もらえるもの '+rewards+'</p><p>'+(hasKey(run)?'カギを持っているよ':'てきをたおしてカギを手に入れよう！')+'</p>'+(run.phase==='active'&&!run.wins.includes(stage.id)&&(stage.id!=='boss'||hasKey(run))?button('このてきとたたかう','set-target',stage.id):'')+
     enemies.map(m=>'<article>'+img(m)+'<div><b>'+escape(m.name)+'</b> '+rankTag(rank(power(m.stats)))+' · Lv.'+m.level+' · '+elementLabels[m.element]+''+
       gauge('体力',Math.ceil(m.stats.hp*(run.foes[stage.id]?.[m.slot]??1)),m.stats.hp)+
       '<p>たたく力 '+m.stats.atk+' · 守り '+m.stats.def+' · まほう '+m.stats.mag+' · まほうへの守り '+m.stats.res+' · すばやさ '+m.stats.spd+'</p><p>わざ：'+escape(simpleSkillName(m.boss?m.evolutionSkill:m.skill))+'</p></div></article>').join('')+'</section>');
@@ -138,7 +138,7 @@ function itemCard(item,count,action,label){
 function inventory(){
   const resources=materialsForUse.map(([id,name,label])=>'<article class="inventory-token panel"><b>'+name+' ×'+g.materials[id]+'</b>'+(g.materials[id]?button(label,'use-item',id):'')+'</article>');
   for(const [id,name,action] of [['gear','光のそうびチケット','gear-ticket'],['ticket','なかまチケット','summon'],['rare','レアなかまチケット','summon']]){
-    resources.push('<article class="inventory-token panel"><b>'+name+' ×'+g.materials[id]+'</b>'+(g.materials[id]?button(id==='gear'?'こうかんする':'なかまをよぶ',action,id):'')+'</article>');
+    resources.push('<article class="inventory-token panel"><b>'+name+' ×'+g.materials[id]+'</b>'+(g.materials[id]?button(id==='gear'?'取りかえる':'なかまをよぶ',action,id):'')+'</article>');
   }
   const owned=Object.entries(g.inventory).map(([id,n])=>[items[id],n]);
   const group=(title,gear)=>'<h2>'+title+'</h2><div class="book-grid">'+owned.filter(([item])=>isGear(item)===gear).map(([item,n])=>itemCard(item,n,gear?'item-pick':'use-item',gear?'そうびする':'使う')).join('')+'</div>';
@@ -162,7 +162,7 @@ function pickEquipment(id,restore){
   itemFlow={id,restore};
   const candidates=equipmentCandidates(g,id);
   const rows=candidates.map((c,index)=>'<article class="equip-candidate panel">'+img(c.species)+'<div><b>'+escape(c.species.name)+'</b> Lv.'+c.member.level+' '+(index===0&&c.gain>0?'<small class="recommend">おすすめ</small>':'')+'<p>いまのそうび '+escape(c.current?itemName(c.current):'なし')+'</p><p>'+rankTag(c.from)+' → '+rankTag(c.to)+'　強さ '+(c.gain>0?'+':'')+c.gain+'</p>'+equipmentDeltas(c)+'</div>'+button('比べる','item-compare',c.uid)+'</article>').join('');
-  itemModal('<div class="screen-heading"><h2>だれがそうびする？</h2>'+button('もどる','close')+'</div><p>'+escape(itemName(item))+' · '+gearNames[item.slot]+' · '+itemEffect(item)+'</p>'+(rows||'<p>そうびできるなかまがいないよ。なかまのページでそうびを外せるよ。</p>'),restore);
+  itemModal('<div class="screen-heading"><h2>だれにつける？</h2>'+button('もどる','close')+'</div><p>'+escape(itemName(item))+' · '+gearNames[item.slot]+' · '+itemEffect(item)+'</p>'+(rows||'<p>そうびできるなかまがいないよ。なかまのページでそうびを外せるよ。</p>'),restore);
 }
 function compareEquipment(uid){
   if(!itemFlow)return;
@@ -170,14 +170,14 @@ function compareEquipment(uid){
   const c=equipmentPreview(g,uid,id);
   if(!c){say('ほかのなかまが使っているよ。');return;}
   const item=items[id];
-  itemModal('<h2>そうびを比べる</h2><div class="equip-head">'+img(c.species)+'<p>'+escape(c.species.name)+' · Lv.'+c.member.level+'<br>'+rankTag(c.from)+' → '+rankTag(c.to)+'</p></div><p>'+escape(c.current?itemName(c.current):'なし')+' → <b>'+escape(itemName(item))+'</b></p>'+equipmentDeltas(c)+'<div class="actions">'+button(c.current?'そうびを変える':'これをそうびする','item-equip',uid,'primary')+button('なかまを選び直す','item-pick',id)+button('あとで','close')+'</div>',restore);
+  itemModal('<h2>つける前と後</h2><div class="equip-head">'+img(c.species)+'<p>'+escape(c.species.name)+' · Lv.'+c.member.level+'<br>'+rankTag(c.from)+' → '+rankTag(c.to)+'</p></div><p>'+escape(c.current?itemName(c.current):'なし')+' → <b>'+escape(itemName(item))+'</b></p>'+equipmentDeltas(c)+'<div class="actions">'+button(c.current?'そうびを変える':'これをそうびする','item-equip',uid,'primary')+button('なかまをえらび直す','item-pick',id)+button('あとで','close')+'</div>',restore);
 }
 function lootCards(ids){
   const cards=ids.map(id=>{
     const item=items[id];
     return '<article class="loot-card panel">'+img(item)+'<div><b>'+escape(itemName(item))+'</b><small>レア '+item.rank+' · '+(gearNames[item.slot]??'使うもの')+'</small><p>'+itemEffect(item)+'</p>'+(isGear(item)?button('そうびする','item-pick',id):'')+'</div></article>';
   });
-  return '<section class="loot-list"><h2>アイテムゲット！</h2>'+(ids.some(id=>isGear(items[id]))?'<p>そうびする？</p>':'')+cards.join('')+'</section>';
+  return '<section class="loot-list"><h2>アイテムゲット！</h2>'+(ids.some(id=>isGear(items[id]))?'<p>アイテムをつける？</p>':'')+cards.join('')+'</section>';
 }
 function chooseItemUser(id){
   const material=materialsForUse.find(([key])=>key===id);
@@ -203,13 +203,13 @@ function teamRows(){
   return rows.map(({t,party,score})=>{
     const open=openTeam===t.id;
     const active=g.active===t.id;
-    return '<article class="team panel '+(active?'active-team':'')+'"><div class="team-line" data-action="team-open" data-value="'+t.id+'"><button class="team-heading" aria-expanded="'+open+'" aria-controls="details-'+t.id+'" data-action="team-open" data-value="'+t.id+'"><span aria-hidden="true">'+(open?'▾':'▸')+'</span><b>'+escape(t.name)+'</b>'+(active?'<small class="team-selected">選んだ</small>':'')+'</button><span class="team-thumb">'+party.map(m=>{const state=memberState(m.uid);return '<span class="'+(state?'spent':'')+'" title="'+escape(m.name+' · '+(state||'Lv.'+m.level))+'">'+img(m)+(state?'<i aria-label="'+state+'">'+(state.includes('たおれた')?'×':'✓')+'</i>':'')+'</span>';}).join('')+'</span>'+rankTag(rank(score,true))+readinessTag(t.id)+dispatchButton(t.id,'たたかう')+'</div>'+(open?teamDetails(t):'')+'</article>';
+    return '<article class="team panel '+(active?'active-team':'')+'"><div class="team-line" data-action="team-open" data-value="'+t.id+'"><button class="team-heading" aria-expanded="'+open+'" aria-controls="details-'+t.id+'" data-action="team-open" data-value="'+t.id+'"><span aria-hidden="true">'+(open?'▾':'▸')+'</span><b>'+escape(t.name)+'</b>'+(active?'<small class="team-selected">使用中</small>':'')+'</button><span class="team-thumb">'+party.map(m=>{const state=memberState(m.uid);return '<span class="'+(state?'spent':'')+'" title="'+escape(m.name+' · '+(state||'Lv.'+m.level))+'">'+img(m)+(state?'<i aria-label="'+state+'">'+(state.includes('たおれた')?'×':'✓')+'</i>':'')+'</span>';}).join('')+'</span>'+rankTag(rank(score,true))+readinessTag(t.id)+dispatchButton(t.id,'たたかう')+'</div>'+(open?teamDetails(t):'')+'</article>';
   }).join('')||'<p>見つからなかったよ。</p>';
 }
 function teamDetails(t){
   const summary=teamScore(t);
   const issue=sortieIssue(g,t.id);
-  return '<div class="team-details" id="details-'+t.id+'"><p>'+rankTag(rank(summary.score,true))+'　強さ '+summary.score+'　リンク '+summary.links.length+'（強さ ＋'+Math.round(summary.links.length*rules.linkPower*100)+'%）　'+escape(simpleMessage(issue||'たたかえる'))+'</p><div class="actions"><input id="rename" maxlength="24" value="'+escape(t.name)+'" aria-label="チームの名前">'+button('チームを保存','rename',t.id)+button('なかまを選び直す','auto-team',t.id)+button('なかまをはずす','clear-team',t.id)+button('チームをコピー','duplicate',t.id)+button('チームを消す','delete',t.id)+button('このチームにする','team-active',t.id)+'</div><div class="slots v2-slots">'+t.slots.map((id,i)=>{
+  return '<div class="team-details" id="details-'+t.id+'"><p>'+rankTag(rank(summary.score,true))+'　強さ '+summary.score+'　リンク '+summary.links.length+'（強さ ＋'+Math.round(summary.links.length*rules.linkPower*100)+'%）　'+escape(simpleMessage(issue||'たたかえる'))+'</p><div class="actions"><input id="rename" maxlength="24" value="'+escape(t.name)+'" aria-label="チーム名">'+button('チームを決める','rename',t.id)+button('なかまをえらび直す','auto-team',t.id)+button('なかまを外す','clear-team',t.id)+button('チームをコピー','duplicate',t.id)+button('チームを消す','delete',t.id)+button('このチームにする','team-active',t.id)+'</div><div class="slots v2-slots">'+t.slots.map((id,i)=>{
     const m=g.members[id];
     const u=summary.party.find(x=>x.uid===id);
     const choices=memberEntries().filter(([other])=>other===id||!t.slots.includes(other));
@@ -217,7 +217,7 @@ function teamDetails(t){
   }).join('')+'</div></div>';
 }
 function teams(){
-  return '<section class="screen paper teams-v3"><div class="team-toolbar"><h1>チーム <small>'+g.teams.length+' / 50</small></h1><div class="actions">'+button('おまかせでチームを作る','auto-add','','primary')+button('チームを作る','add-team')+'</div><div class="filters"><input id="team-search" aria-label="チームをさがす" placeholder="名前・なかまをさがす" value="'+escape(teamQuery)+'"><select id="team-sort" aria-label="ならべかえ">'+[['name','名前順'],['power','強さのじゅん'],['level','レベル順']].map(([v,l])=>option(l,v,g.sort===v)).join('')+'</select></div></div><div class="team-scroll">'+teamRows()+'</div></section>';
+  return '<section class="screen paper teams-v3"><div class="team-toolbar"><h1>チーム <small>'+g.teams.length+' / 50</small></h1><div class="actions">'+button('おまかせでチームを作る','auto-add','','primary')+button('チームを作る','add-team')+'</div><div class="filters"><input id="team-search" aria-label="チームをさがす" placeholder="名前・なかまをさがす" value="'+escape(teamQuery)+'"><select id="team-sort" aria-label="ならべかえ">'+[['name','名前順'],['power','強さ順'],['level','レベル順']].map(([v,l])=>option(l,v,g.sort===v)).join('')+'</select></div></div><div class="team-scroll">'+teamRows()+'</div></section>';
 }
 function visibleMonsters(){
   return Object.values(byId).filter(m=>{
@@ -236,7 +236,7 @@ function bookRows(){
   }).join('');
 }
 function book(){
-  return '<section class="screen paper"><div class="screen-heading"><div><span class="chapter">'+Object.keys(g.seen).length+' / 100</span><h1>ずかん</h1></div><div class="actions">'+button('なかまをよぶ · コイン75','summon','','primary')+(g.materials.rare?button('レアなかまチケット ×'+g.materials.rare,'summon','rare'):'')+'</div></div><div class="filters"><input id="book-search" aria-label="ずかんでさがす" placeholder="名前・番号でさがす" value="'+escape(bookQuery)+'"><select id="book-filter" aria-label="ずかんで選ぶ">'+[['all','全部'],['owned','見つけた'],['favorite','お気に入り']].map(([v,l])=>option(l,v,bookFilter===v)).join('')+'</select></div><div class="book-grid">'+bookRows()+'</div></section>';
+  return '<section class="screen paper"><div class="screen-heading"><div><span class="chapter">'+Object.keys(g.seen).length+' / 100</span><h1>ずかん</h1></div><div class="actions">'+button('なかまをよぶ · コイン75','summon','','primary')+(g.materials.rare?button('レアなかまチケット ×'+g.materials.rare,'summon','rare'):'')+'</div></div><div class="filters"><input id="book-search" aria-label="ずかんでさがす" placeholder="名前・番号でさがす" value="'+escape(bookQuery)+'"><select id="book-filter" aria-label="ずかんでえらぶ">'+[['all','全部'],['owned','見つけた'],['favorite','お気に入り']].map(([v,l])=>option(l,v,bookFilter===v)).join('')+'</select></div><div class="book-grid">'+bookRows()+'</div></section>';
 }
 function radar(s){
   const values=[s.hp/2,s.atk*1.8,s.def*2.6,s.mag*1.8,s.spd*2.4];
@@ -255,7 +255,7 @@ function skillPanel(species,skill){
     '<details class="skill-details"><summary>くわしく見る</summary>'+childSkillDetails(species,skill).map(line=>'<p>'+escape(line)+'</p>').join('')+'</details></section>';
 }
 function levelGauge(m){
-  const label=m.level>=999?'最高レベル':'次のレベルまであと'+xpRemaining(m);
+  const label=m.level>=999?'一番上のレベル':'次のレベルまで あと'+xpRemaining(m);
   return '<span class="gauge level-gauge"><small>'+label+'</small><progress aria-label="'+label+'" value="'+(m.level>=999?1:m.xp)+'" max="'+(m.level>=999?1:nextXp(m.level))+'"></progress></span>';
 }
 function linkPanel(species){
@@ -295,17 +295,17 @@ function drawQuestion(){
 function study(){
   if(!member()) uid=memberEntries()[0][0];
   const m=byId[member().species];
-  return '<section class="screen paper study"><div class="screen-heading"><div><h1>学習</h1></div>'+button('ぼうけんへ','nav','adventure')+'</div><div class="study-layout"><aside class="panel study-partner">'+img(m)+'<label>学習するなかま<select id="partner">'+memberEntries().map(([id,x])=>option(byId[x.species].name+' Lv.'+x.level,id,id===uid)).join('')+'</select></label><p>とけるとなかまが強くなるよ！</p><small>1問からできるよ。</small></aside><div class="panel question"><label>問題のしゅるい<select id="subject">'+[...Object.entries(studyLabels),['dynamic','計算（ランダム）'],['retry','まちがえた問題']].map(([id,l])=>option(l,id,category===id)).join('')+'</select></label>'+(question?'<div class="question-body">'+(question.passage?'<h2>'+escape(question.title)+'</h2><p class="passage">'+escape(question.passage)+'</p>':'')+'<h2>'+escape(question.text)+'</h2>'+(feedback?'<div class="feedback"><b>'+(feedback.correct?'正解！　+'+feedback.xp+' すすんだ！'+(feedback.repeat?'':'　+3 ポイント'):'答え '+escape(question.answer))+'</b><p>'+escape(question.explanation)+'</p>'+(feedback.levels?'<p>レベルアップ！ もっと強くなった！ ＋'+feedback.delta+'</p>':'')+(feedback.promotion?'<p class="promotion">ランクアップ '+feedback.promotion+'</p>':'')+(feedback.reward?'<p>ゲット！ '+escape(simpleReward(feedback.reward))+'</p>':'')+(byId[member().species].evolution&&member().level>=byId[member().species].evolutionLevel?'<p>進化できるレベルになったよ！</p>':'')+button('次の問題','question','','primary')+'</div>':'<div class="answers">'+(question.options?question.options.map((x,i)=>button(escape(x),'answer',i)).join(''):'<form id="dynamic-form"><input name="answer" aria-label="答え" inputmode="decimal" required>'+button('答える','submit-answer','','primary')+'</form>')+'</div><div class="actions">'+button('ヒント','hint')+'</div>'+(hinted?'<p class="hint">'+escape(question.hint)+(question.evidence?'　'+escape(question.evidence):'')+'</p>':''))+'</div>':'<p>'+(category==='retry'?'やりなおす問題はないよ。':'1問からできるよ。')+'</p>'+(category==='retry'?'':button('問題をとく','question','','primary')))+'</div></div></section>';
+  return '<section class="screen paper study"><div class="screen-heading"><div><h1>学習</h1></div>'+button('ぼうけんへ','nav','adventure')+'</div><div class="study-layout"><aside class="panel study-partner">'+img(m)+'<label>学習するなかま<select id="partner">'+memberEntries().map(([id,x])=>option(byId[x.species].name+' Lv.'+x.level,id,id===uid)).join('')+'</select></label><p>とけるとなかまが強くなるよ！</p><small>1問からできるよ。</small></aside><div class="panel question"><label>問題をえらぶ<select id="subject">'+[...Object.entries(studyLabels),['dynamic','計算（ランダム）'],['retry','まちがえた問題']].map(([id,l])=>option(l,id,category===id)).join('')+'</select></label>'+(question?'<div class="question-body">'+(question.passage?'<h2>'+escape(question.title)+'</h2><p class="passage">'+escape(question.passage)+'</p>':'')+'<h2>'+escape(question.text)+'</h2>'+(feedback?'<div class="feedback"><b>'+(feedback.correct?'正解！　+'+feedback.xp+' すすんだ！'+(feedback.repeat?'':'　+3 ポイント'):'答え '+escape(question.answer))+'</b><p>'+escape(question.explanation)+'</p>'+(feedback.levels?'<p>レベルアップ！ もっと強くなった！ ＋'+feedback.delta+'</p>':'')+(feedback.promotion?'<p class="promotion">ランクアップ '+feedback.promotion+'</p>':'')+(feedback.reward?'<p>ゲット！ '+escape(simpleReward(feedback.reward))+'</p>':'')+(byId[member().species].evolution&&member().level>=byId[member().species].evolutionLevel?'<p>進化できるレベルになったよ！</p>':'')+button('次の問題','question','','primary')+'</div>':'<div class="answers">'+(question.options?question.options.map((x,i)=>button(escape(x),'answer',i)).join(''):'<form id="dynamic-form"><input name="answer" aria-label="答え" inputmode="decimal" required>'+button('答える','submit-answer','','primary')+'</form>')+'</div><div class="actions">'+button('ヒント','hint')+'</div>'+(hinted?'<p class="hint">'+escape(question.hint)+(question.evidence?'　'+escape(question.evidence):'')+'</p>':''))+'</div>':'<p>'+(category==='retry'?'やりなおす問題はないよ。':'1問からできるよ。')+'</p>'+(category==='retry'?'':button('問題をとく','question','','primary')))+'</div></div></section>';
 }
 function parents(){
   const rows=Object.entries(subjects).map(([id,name])=>{const h=g.history.filter(x=>x.subject===id);const n=h.filter(x=>x.correct).length;return '<tr><th>'+name+'</th><td>'+h.length+'</td><td>'+(h.length?Math.round(n/h.length*100)+'%':'—')+'</td><td>'+(h.length?(h.reduce((a,x)=>a+x.ms,0)/h.length/1000).toFixed(1)+'秒':'—')+'</td><td>'+h.filter(x=>x.hinted).length+'</td></tr>';});
   const correct=g.history.filter(h=>h.correct).length;
-  return '<section class="screen paper parents"><div class="screen-heading"><h1>設定・大人向けメニュー <small>'+version+'</small></h1>'+button('タイトルへ','nav','title')+'</div><div class="panel stat-panel"><h2>修行履歴</h2><p>'+g.history.length+' 回回答・'+correct+' 問正解'+(g.history.length?'（'+Math.round(correct/g.history.length*100)+'%）':'')+'</p><table><thead><tr><th>分野</th><th>回答</th><th>正解率</th><th>平均時間</th><th>ヒント</th></tr></thead><tbody>'+rows.join('')+'</tbody></table><div class="actions">'+button('CSVを書き出す','csv')+'</div></div><div class="panel stat-panel"><h2>セーブと表示</h2><p>学習履歴はこのブラウザに保存されます。</p><div class="actions">'+button('JSONを書き出す','export')+'<label class="file-button">JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label>'+button('データをリセット','reset')+button(g.reduced?'動き軽減：オン':'動き軽減：オフ','reduced')+'</div></div></section>';
+  return '<section class="screen paper parents"><div class="screen-heading"><h1>設定・大人向けメニュー <small>'+version+'</small></h1>'+button('タイトルへ','nav','title')+'</div><div class="panel stat-panel"><h2>学習履歴</h2><p>'+g.history.length+' 回回答・'+correct+' 問正解'+(g.history.length?'（'+Math.round(correct/g.history.length*100)+'%）':'')+'</p><table><thead><tr><th>分野</th><th>回答</th><th>正解率</th><th>平均時間</th><th>ヒント</th></tr></thead><tbody>'+rows.join('')+'</tbody></table><div class="actions">'+button('CSVを書き出す','csv')+'</div></div><div class="panel stat-panel"><h2>セーブと表示</h2><p>学習履歴はこのブラウザに保存されます。</p><div class="actions">'+button('JSONを書き出す','export')+'<label class="file-button">JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label>'+button('データをリセット','reset')+button(g.reduced?'動き軽減：オン':'動き軽減：オフ','reduced')+'</div></div></section>';
 }
 function acquisition(id,source='なかまをよぶ') {
   const m=byId[g.members[id].species];
   uid=id;
-  modal('<div class="reveal summon-reveal '+(m.rarity>=4?'rare':'')+'"><span class="chapter">'+(m.rarity>=4?'きらきらの光！':source)+'</span>'+img(m)+'<h2>'+escape(m.name)+'</h2>'+rarity(m)+'<p>なかまになった！</p><div class="actions">'+button('なかまをみる','status',id,'primary')+button('ずかんへ','close')+'</div></div>');
+  modal('<div class="reveal summon-reveal '+(m.rarity>=4?'rare':'')+'"><span class="chapter">'+(m.rarity>=4?'きらきらの光！':source)+'</span>'+img(m)+'<h2>'+escape(m.name)+'</h2>'+rarity(m)+'<p>なかまになった！</p><div class="actions">'+button('なかまを見る','status',id,'primary')+button('ずかんへ','close')+'</div></div>');
 }
 function modal(html) {
   const previous=app.querySelector('dialog');
@@ -331,11 +331,11 @@ function openStatus(id,ordered){
 }
 function startGame(fresh){
   g.started=true;ensureRun();save();go('adventure');
-  if(fresh)modal('<div class="reveal starter"><h2>なかまが 3たいふえた！</h2><div class="starter-art">'+starters.map(id=>img(byId[id])).join('')+'</div><div class="actions">'+button('たたかいにいこう！','quick','','primary')+button('ぼうけんへ','close')+'</div></div>');
+  if(fresh)modal('<div class="reveal starter"><h2>なかまが3体ふえた！</h2><div class="starter-art">'+starters.map(id=>img(byId[id])).join('')+'</div><div class="actions">'+button('たたかいにいこう！','quick','','primary')+button('ぼうけんへ','close')+'</div></div>');
 }
 function resetGame(start){
   const next=prepareExpedition(newGame());
-  try {persist(next);} catch {say('データをかえられないよ。');return;}
+  try {persist(next);} catch {say('データを変えられないよ。');return;}
   g=next;uid=null;statusOrder=[];question=null;feedback=null;loadIssue=false;
   if(start)startGame(true);else go('title');
 }
@@ -360,7 +360,7 @@ function fight(teamId=g.active,target=null){
   try {persist(next);} catch {say('セーブできないよ。たたかうのをやめたよ。');return;}
   g=next;
   go('battle');
-  app.querySelector('#main').innerHTML='<section class="battle-screen"><div class="battle-top"><div><span class="chapter">'+(s.boss?'ボス':'自動でたたかう')+'</span><h1>'+escape(stageLabel(s))+'</h1></div><details class="battle-log"><summary>たたかいの記ろく</summary><ol></ol></details></div><div class="battlefield"><div class="battle-message"></div><div class="field-vignette"></div></div><footer class="battle-controls"><strong class="battle-playback" role="status">オートバトル中…</strong><div class="actions speed" aria-label="たたかう速さ">'+[1,2,4].map(v=>button('×'+v,'speed',v,g.speed===v?'current':'')).join('')+'<button data-action="pause" aria-label="止める">Ⅱ</button>'+button('結果へ','skip')+'</div></footer></section>';
+  app.querySelector('#main').innerHTML='<section class="battle-screen"><div class="battle-top"><div><span class="chapter">'+(s.boss?'ボス':'オートバトル')+'</span><h1>'+escape(stageLabel(s))+'</h1></div><details class="battle-log"><summary>たたかいのきろく</summary><ol></ol></details></div><div class="battlefield"><div class="battle-message"></div><div class="field-vignette"></div></div><footer class="battle-controls"><strong class="battle-playback" role="status">オートバトル中…</strong><div class="actions speed" aria-label="たたかう速さ">'+[1,2,4].map(v=>button('×'+v,'speed',v,g.speed===v?'current':'')).join('')+'<button data-action="pause" aria-label="止める">Ⅱ</button>'+button('結果へ','skip')+'</div></footer></section>';
   const finish=()=>{
     arena?.stop();arena=null;
     app.querySelector('.battle-playback').textContent='たたかい終わり';
@@ -370,8 +370,8 @@ function fight(teamId=g.active,target=null){
   function showResults(){
     const m=r.recruit?byId[g.members[r.recruit].species]:null;
     const rareGear=r.gear&&items[r.gear].rank>=5;
-    const heading=r.cleared?'ボスをたお下！':r.won?'かった！':'次はがんばろう！';
-    const resultDialog=modal('<div class="reveal '+(m?.rarity>=4||r.cleared||rareGear?'rare':'')+'"><span class="chapter">'+heading+'</span><h2>'+(m?escape(m.name)+'がなかまになった！':r.cleared?s.number+'階クリア！':r.won?'てきをたお下！':'体力はそのままだよ')+'</h2>'+(m?img(m)+rarity(m):'')+'<p>レベルアップに ＋'+r.xp+'　コイン ＋'+r.gold+(r.levels?'　Lv.アップ！':'')+'</p>'+(r.key?'<p class="key-badge">◆ カギを手に入れた！ ボスをたおそう！</p>':'')+(r.loot.length?lootCards(r.loot):'')+(r.gear&&s.number%5===0?'<p>進化アイテム ＋1'+(s.number%10===0?' · パワーアップアイテム ＋1':'')+'</p>':'')+'<div class="actions">'+(r.loot.some(id=>isGear(items[id]))?button('あとで','nav','adventure'):'')+(r.cleared?button('次の階へ','next-stage','','primary'):button('ぼうけんをつづける','nav','adventure','primary')+button('次のターンへ','result-turn'))+button('チームを変える','nav','teams')+button('学習へ','nav','study')+'</div></div>');
+    const heading=r.cleared?'ボスをたおした！':r.won?'かった！':'次はがんばろう！';
+    const resultDialog=modal('<div class="reveal '+(m?.rarity>=4||r.cleared||rareGear?'rare':'')+'"><span class="chapter">'+heading+'</span><h2>'+(m?escape(m.name)+'がなかまになった！':r.cleared?s.number+'階クリア！':r.won?'てきをたおした！':'体力はそのままだよ')+'</h2>'+(m?img(m)+rarity(m):'')+'<p>レベルアップに ＋'+r.xp+'　コイン ＋'+r.gold+(r.levels?'　Lv.アップ！':'')+'</p>'+(r.key?'<p class="key-badge">◆ カギを手に入れた！ ボスをたおそう！</p>':'')+(r.loot.length?lootCards(r.loot):'')+(r.gear&&s.number%5===0?'<p>進化アイテム ＋1'+(s.number%10===0?' · パワーアップアイテム ＋1':'')+'</p>':'')+'<div class="actions">'+(r.loot.some(id=>isGear(items[id]))?button('あとで','nav','adventure'):'')+(r.cleared?button('次の階へ','next-stage','','primary'):button('ぼうけんをつづける','nav','adventure','primary')+button('次のターンへ','result-turn'))+button('チームを変える','nav','teams')+button('学習へ','nav','study')+'</div></div>');
     resultDialog.classList.add('battle-results');
     resultDialog.returnFromEquipment=showResults;
     resultDialog.addEventListener('close',()=>{if(page==='battle'&&!arena)go('adventure');},{once:true});
@@ -408,7 +408,7 @@ app.addEventListener('click',event=>{
   if(action==='start'){
     startGame(false);
   } else if(action==='new-game'){
-    if(localStorage.getItem(saveKey)!==null)modal('<div class="reveal"><h2>はじめから始める？</h2><p>ぼうけん、なかま、学習の記ろくが消えるよ。</p><div class="actions">'+button('データをとっておく','export')+button('キャンセル','close')+button('消して始める','overwrite','','primary')+'</div></div>');
+    if(localStorage.getItem(saveKey)!==null)modal('<div class="reveal"><h2>はじめから遊ぶ？</h2><p>ぼうけん、なかま、学習のきろくが消えるよ。</p><div class="actions">'+button('データをとっておく','export')+button('キャンセル','close')+button('消して始める','overwrite','','primary')+'</div></div>');
     else startGame(true);
   } else if(action==='overwrite'){
     resetGame(true);
@@ -420,7 +420,7 @@ app.addEventListener('click',event=>{
   else if(action==='enemy-info')showEnemyInfo(value);
   else if(action==='enemy')fight(g.active,value);
   else if(action==='set-target'){
-    g.expedition.selected=value;save();go('adventure');say('てきを選んだよ！');
+    g.expedition.selected=value;save();go('adventure');say('てきをえらんだよ！');
   } else if(action==='next-stage'){
     beginExpedition(g,Number(app.querySelector('#stage')?.value)||g.frontier);save();go('adventure');
   } else if(action==='end-turn'||action==='result-turn'){
@@ -428,7 +428,7 @@ app.addEventListener('click',event=>{
     save();go('adventure');
     say(g.expedition.phase==='active'?'みんながもどってきた！ 体力ももどったよ！':'最後のターンが終わったよ。');
   } else if(action==='retreat'){
-    if(confirm('にげる？ ゲット下ものは残るよ。')){retreat(g);save();go('adventure');}
+    if(confirm('にげる？ ゲットしたものは残るよ。')){retreat(g);save();go('adventure');}
   } else if(action==='speed'){
     g.speed=Number(value);save();arena?.speed(g.speed);
     for(const b of app.querySelectorAll('[data-action="speed"]')) b.classList.toggle('current',b===node);
@@ -473,10 +473,10 @@ app.addEventListener('click',event=>{
     app.querySelector('.team-heading[data-value="t'+(g.nextTeam-1)+'"]')?.scrollIntoView({block:'nearest'});
   } else if(action==='rename'){
     const name=app.querySelector('#rename').value.trim();
-    if(!name){say('チームの名前を入れてね。');return;}
+    if(!name){say('チーム名を入れてね。');return;}
     team.name=name;save();go('teams');
   } else if(action==='team-active'){g.active=value;save();go('teams');say('このチームでたたかうよ！');}
-  else if(action==='delete'){if(confirm(team.name+'のチームを消す？')){deleteTeam(g,value);if(openTeam===value)openTeam=null;save();go('teams');}}
+  else if(action==='delete'){if(confirm(team.name+'を消す？')){deleteTeam(g,value);if(openTeam===value)openTeam=null;save();go('teams');}}
   else if(action==='book-entry'){
     const b=byId[value];
     const owned=visibleOwner(value);
@@ -497,7 +497,7 @@ app.addEventListener('click',event=>{
     if(!flow||!equipmentPreview(g,value,flow.id)||!equip(g,value,items[flow.id].slot,flow.id)){say('ほかのなかまが使っているよ。');return;}
     itemFlow=null;save();
     if(flow.restore)flow.restore();else render();
-    say(itemName(items[flow.id])+'をそうびしま下。');
+    say(itemName(items[flow.id])+'をつけたよ！');
   } else if(action==='use-item'){
     chooseItemUser(value);
   } else if(action==='apply-item'){
@@ -516,7 +516,7 @@ app.addEventListener('click',event=>{
     const returnToStatus=Boolean(node.closest('.status-dialog'));
     if(!upgrade(g,uid,value)){say('アイテムとレベルをたしかめてね。');return;}
     save();render();
-    if(value==='evolve') modal('<div class="reveal evolution rare"><span class="chapter">進化</span><div class="evolution-art">'+img(old,'before')+img(byId[m.species],'after')+'</div><h2>'+escape(byId[m.species].name)+'へ進化下！</h2>'+button('とじる','close','','primary')+'</div>');
+    if(value==='evolve') modal('<div class="reveal evolution rare"><span class="chapter">進化</span><div class="evolution-art">'+img(old,'before')+img(byId[m.species],'after')+'</div><h2>'+escape(byId[m.species].name)+'へ進化した！</h2>'+button('とじる','close','','primary')+'</div>');
     else if(value==='awaken')modal('<div class="reveal rare"><h2>パワーアップ！</h2>'+img(byId[m.species])+button('とじる','close')+'</div>');
     else {showStatus();say('レベルアップに ＋50');}
     if(returnToStatus&&(value==='evolve'||value==='awaken'))app.querySelector('dialog')?.addEventListener('close',()=>showStatus(),{once:true});
@@ -537,7 +537,7 @@ app.addEventListener('click',event=>{
     const raw=loadIssue?localStorage.getItem(saveKey):JSON.stringify(g,null,2);
     download('lumina-save.json',raw,'application/json');
   } else if(action==='csv') download('lumina-training.csv',csv(g),'text/csv;charset=utf-8');
-  else if(action==='reset'&&confirm('なかまと学習の記ろくを全部消す？')){
+  else if(action==='reset'&&confirm('なかまと学習のきろくを全部消す？')){
     resetGame(false);
   } else if(action==='reduced'){g.reduced=!g.reduced;save();render();}
 });
