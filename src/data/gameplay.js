@@ -1,0 +1,28 @@
+export const adventureRules = Object.freeze({
+  earlyTurns: 6,
+  turns: 5,
+  earlyLast: 10,
+  recovery: .40,
+  comboCap: 5,
+  comboPower: .06,
+  comboXp: .03,
+  linkPower: .03,
+  trainingXp: 62,
+  advancedTrainingXp: 18,
+  bossFocusStart: 240,
+  bossFocusMax: .50,
+  gear: ['i020','i040','i060'],
+  rankLabels: ['E−','E','E＋','D−','D','D＋','C−','C','C＋','B−','B','B＋','A−','A','A＋','S−','S','S＋'],
+  individualThresholds: [148,165,185,207,231,259,290,325,365,410,460,515,580,650,735,835,970],
+  teamThresholds: [240,340,460,595,750,925,1120,1340,1590,1870,2190,2550,2960,3420,3940,4530,5250],
+});
+export const trainingMilestones = {
+  3: ['stone', 2, '強化素材 ×2'],
+  5: ['gear', 1, '光装備交換券'],
+  8: ['ticket', 1, '召喚チケット'],
+  10: ['evolve', 2, '進化素材 ×2'],
+  15: ['awaken', 2, '覚醒素材 ×2'],
+  20: ['gear', 1, '光装備交換券'],
+  24: ['ticket', 1, '召喚チケット'],
+  30: ['rare', 1, 'レア召喚チケット'],
+};
