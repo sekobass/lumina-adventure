@@ -17,7 +17,7 @@ function arrange(g,ids){
   }
   return best;
 }
-export function run(seed,{answers=0,multi=false,links=false,limit=280,combos=true,undoLinks=false}={}){
+export function run(seed,{answers=0,multi=false,links=false,limit=280,combos=true,undoLinks=false,rate=1}={}){
   const g=prepareExpedition(newGame());
   const random=seeded(seed);
   const main=g.teams[0], spare=addTeam(g);
@@ -70,7 +70,7 @@ export function run(seed,{answers=0,multi=false,links=false,limit=280,combos=tru
     if(!combos)r.combo=0;
     const p=planSortie(g,team.id,firstTarget,Math.floor(random()*2**32),{links:!undoLinks});
     if(!p) throw new Error('Simulation planned an invalid sortie');
-    const timing=playbackTiming(p.outcome.events.length,p.stage.boss);
+    const timing=playbackTiming(p.outcome.events.length,p.stage.boss,{rate});
     battleSeconds+=(timing.opening+timing.step*p.outcome.events.length)/1000;
     menuSeconds+=25+(answers?answers*2:0);
     comboPower+=r.combo*rules.comboPower;

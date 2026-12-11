@@ -1,6 +1,6 @@
-import {adventureRules as rules} from './data/gameplay.js';
-import {stages,lineup,grantXp,recruit,power,teamById,byId,stats,equipment,items,equip} from './game.js';
-import {enemiesFor,simulateBattle} from './battle.js';
+import {adventureRules as rules} from './data/gameplay.js?v=0.3';
+import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.3';
+import {enemiesFor,simulateBattle} from './battle.js?v=0.3';
 
 export const encounterIds = ['scout','elite','boss'];
 export const encounterNames = {scout:'通常敵',elite:'強敵',boss:'守護者'};
@@ -53,17 +53,34 @@ export function encounter(floor,id) {
 }
 export const bossFocus=g=>Math.min(rules.bossFocusMax,Math.max(0,g.studyCount-rules.bossFocusStart)*.002);
 export const hpRatio=(g,id)=>g.expedition?.phase==='active'?(g.expedition.hp[id]??1):1;
+export const hasKey = run => Boolean(run?.wins.some(id=>id==='scout'||id==='elite'));
+
+export function teamReadiness(g,teamId) {
+  const members=teamById(g,teamId)?.slots.filter(Boolean)??[];
+  const used=members.filter(uid=>g.expedition?.phase==='active'&&g.expedition.used.includes(uid));
+  const down=members.filter(uid=>!hpRatio(g,uid));
+  if(!members.length) return {label:'未編成',issue:'仲間を編成しよう',used,down};
+  if(used.length===members.length)return {label:'出撃済み',issue:'出撃済みの仲間がいる。ターン終了で再出撃できます',used,down};
+  if(used.length)return {label:'出撃済みの仲間を含む',issue:'出撃済みの仲間がいる',used,down};
+  if(down.length===members.length)return {label:'全員戦闘不能',issue:'ターン終了で回復しよう',used,down};
+  return {label:down.length?'戦闘不能の仲間を含む':'出撃可能',issue:'',used,down};
+}
 export function sortieIssue(g,teamId,id=g.expedition?.selected) {
   const run=g.expedition;
   if(run?.phase!=='active') return '冒険を開始しよう';
   if(!encounterIds.includes(id)) return '敵を選ぼう';
   if(run.wins.includes(id)) return '撃破済み';
-  if(id==='boss'&&!run.wins.length) return '通常敵か強敵を先に倒そう';
-  const members=teamById(g,teamId)?.slots.filter(Boolean)??[];
-  if(!members.length) return '仲間を編成しよう';
-  if(members.some(uid=>run.used.includes(uid)))return '出撃済みの仲間がいる';
-  if(members.every(uid=>!hpRatio(g,uid)))return 'ターン終了で回復しよう';
-  return '';
+  if(id==='boss'&&!hasKey(run)) return '通常敵か強敵を先に倒そう';
+  return teamReadiness(g,teamId).issue;
+}
+export function expeditionGoal(g) {
+  const run=g.expedition;
+  if(run?.phase==='clear')return run.floor===100?'100階のボスを倒した！ 冒険達成！':'ボスを倒した！ 次の階へ進もう！';
+  if(run?.phase==='timeout')return 'ターンを使い切った。仲間を整えて再挑戦しよう！';
+  if(run?.phase==='retreated')return '撤退した。仲間を整えて再挑戦しよう！';
+  const canSortie=g.teams.some(team=>!teamReadiness(g,team.id).issue);
+  if(!canSortie) return run?.used.length?'出撃できるチームがいない。ターンを終了しよう！':'仲間を編成して出撃しよう！';
+  return hasKey(run)?'カギを手に入れた！ ボスを倒そう！':'敵を倒してカギを探そう！';
 }
 export function planSortie(g,teamId,id,seed,{links=true}={}) {
   if(sortieIssue(g,teamId,id))return null;
@@ -73,6 +90,15 @@ export function planSortie(g,teamId,id,seed,{links=true}={}) {
   const enemies=enemiesFor(stage).map(u=>({...u,hpRatio:run.foes[id]?.[u.slot]??1}));
   const outcome=simulateBattle(allies,enemies,{seed,boss:stage.boss,combo:run.combo,sortieBoost:run.combo*rules.comboPower+(stage.boss?bossFocus(g):0)});
   return {run,turn:run.turn,id,stage,teamId,allies,enemies,outcome};
+}
+export function encounterReward(g,stage) {
+  const claimed=g.rewards[stage.number+'-'+stage.id]===true;
+  const factor=stage.id==='boss'?1:stage.id==='elite'?.62:.42;
+  return {
+    claimed,
+    xp:claimed?0:Math.round(stage.xp*factor*(1+g.expedition.combo*rules.comboXp)),
+    gold:claimed?0:Math.round(stage.gold*factor)
+  };
 }
 export function commitSortie(g,plan,random=Math.random) {
   if(g.expedition!==plan.run || plan.turn!==plan.run.turn || sortieIssue(g,plan.teamId,plan.id)) return null;
@@ -90,15 +116,15 @@ export function commitSortie(g,plan,random=Math.random) {
       run.foes[id][slot]=unit.hp/unit.max;
     }
   }
-  const reward={won:outcome.won,xp:0,gold:0,recruit:null,gear:null,cleared:false,levels:0};
+  const reward={key:outcome.won&&id!=='boss'&&!hasKey(run),won:outcome.won,xp:0,gold:0,recruit:null,gear:null,cleared:false,levels:0};
   if(!outcome.won) return reward;
   run.wins.push(id);
   const key=stage.number+'-'+id;
-  if(!g.rewards[key]){
+  const available=encounterReward(g,stage);
+  if(!available.claimed){
     g.rewards[key]=true;
-    const factor=id==='boss'?1:id==='elite'?.62:.42;
-    reward.xp=Math.round(stage.xp*factor*(1+run.combo*rules.comboXp));
-    reward.gold=Math.round(stage.gold*factor);
+    reward.xp=available.xp;
+    reward.gold=available.gold;
     for(const [uid,level] of before) {
       grantXp(g.members[uid],reward.xp);
       reward.levels+=g.members[uid].level-level;
@@ -142,4 +168,51 @@ export function autoTeam(g,id) {
   const owned=Object.entries(g.members).filter(([uid])=>hpRatio(g,uid)>0&&!g.expedition?.used.includes(uid));
   owned.sort((a,b)=>power(stats(byId[b[1].species],b[1]))-power(stats(byId[a[1].species],a[1])));
   team.slots=Array.from({length:6},(_,i)=>owned[i]?.[0]??null);
+}
+
+// Fill exactly one new team. Rank candidates first, then optimize the six fixed
+// positions for front-line durability, rear skills and existing link mechanics.
+export function addUnassignedTeam(g) {
+  if(g.teams.length>=50)return {issue:'チームは50まで作れます。'};
+  const assigned=new Set(g.teams.flatMap(team=>team.slots));
+  const candidates=Object.entries(g.members).filter(([id])=>!assigned.has(id)).map(([id,member])=>{
+    const species=byId[member.species],values=stats(species,member);
+    return {id,species,values,score:power(values)};
+  });
+  if(!candidates.length)return {issue:'未編成の仲間がいません'};
+  const selected=[],elements=new Set();
+  while(selected.length<6&&candidates.length){
+    const weight=unit=>unit.score*(elements.has(unit.species.element)?1:1.08);
+    candidates.sort((a,b)=>weight(b)-weight(a));
+    const unit=candidates.shift();
+    selected.push(unit);elements.add(unit.species.element);
+  }
+  while(selected.length<6)selected.push(null);
+  let best=-Infinity,slots;
+  function place(remaining,formation){
+    if(remaining.length) {
+      for(const [i,unit] of remaining.entries()){
+        if(unit===null&&remaining.indexOf(null)!==i)continue;
+        place(remaining.filter((_,j)=>j!==i),[...formation,unit]);
+      }
+      return;
+    }
+    const linked=linksFor(formation.map(unit=>unit?.species)).length;
+    const placement=formation.reduce((sum,unit,index)=>{
+      if(!unit)return sum;
+      const {hp,atk,def,mag}=unit.values;
+      const ranged=['magic','support','scout'].includes(unit.species.role);
+      return sum+(index<3?hp*.12+def*.75+atk*.25+(ranged?0:12):mag*.55+(ranged?13:0));
+    },0);
+    const score=placement+linked*12;
+    if(score>best){best=score;slots=formation.map(unit=>unit?.id??null);}
+  }
+  place(selected,[]);
+  const names=new Set(g.teams.map(team=>team.name));
+  const team=addTeam(g);
+  let number=Number(team.id.slice(1));
+  while(names.has('チーム '+number))number++;
+  team.name='チーム '+number;
+  team.slots=slots;
+  return {team};
 }
