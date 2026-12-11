@@ -354,3 +354,65 @@ button:disabled{cursor:default;color:#705562;box-shadow:none}
   .teams-v3 .slot select{padding:.23rem}
   .teams-v3 .slot .empty-slot{height:55px}
 }
+
+/* v0.4: keep ranks and the next action readable without growing team rows. */
+.field-goal{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.16;font-weight:900;margin:0 0 .38rem;color:#77234a}
+.field-goal .key-badge{display:inline-block;vertical-align:.2em;font-size:.63em}
+.sortie-message{max-width:74ch;background:#ffe7d5;border-left:4px solid #a9503b;padding:.3rem .5rem;margin:.24rem 0;font-weight:750;color:#713621}
+.field-foe{display:grid;justify-items:center;min-width:0;gap:.16rem}
+.field-foe .field-enemy{width:100%;transform:none}
+.field-foe:nth-child(2){transform:translateY(-5%)}
+.field-foe:nth-child(3){transform:translateY(-10%)}
+.foe-info{font-size:.74rem;padding:.13rem .4rem;background:#fff9ebec}
+.field-enemy .rank-tag,.monster-info .rank-tag{font-size:1.16rem}
+.roster-mini .spent>small{color:#794157;font-weight:800}
+.readiness span{display:block;font-size:.8em;font-weight:650}
+.ready-count{color:#285d48;padding:.14rem .4rem;background:#ebf1dc;border-radius:8px}
+.teams-v3 .team.active-team{background:#f9deea;border-color:#a04a74;box-shadow:inset 4px 0 #a04a74}
+.team-selected{color:#78224f;font-size:.72rem;white-space:nowrap;font-weight:850}
+.team-line .rank-tag{font-size:1.45rem;line-height:1.14}
+.team-details>p>.rank-tag,.portrait .rank-tag{font-size:1.55rem}
+.teams-v3 .slot-body .rank-tag{font-size:1.7rem;line-height:1.02;padding:.11rem .36rem}
+.book-card .rank-tag{font-size:1.1rem}
+.inventory-resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.4rem;margin-bottom:1rem}
+.inventory-token{display:grid;gap:.32rem;align-content:start;padding:.45rem}
+.inventory-v4 h2{margin-top:.72rem}
+.loot-list{text-align:left;background:#fff0dd;border:1px solid #e4c598;border-radius:15px;padding:.5rem;margin:.5rem 0}
+.loot-list h2{color:#864d22;letter-spacing:.045em}
+.loot-card{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:.5rem;padding:.38rem;margin-top:.35rem;text-align:left}
+.loot-card img{width:66px;height:66px}
+.loot-card small{display:block}
+.battle-results{width:min(630px,calc(100% - 20px));max-height:calc(100dvh - 28px)}
+.battle-results .reveal>img{height:min(20vh,130px);margin:auto}
+.item-dialog{width:min(740px,calc(100% - 20px));max-height:calc(100dvh - 24px)}
+.item-flow .screen-heading{margin-bottom:.35rem}
+.equip-candidate{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:.42rem;padding:.4rem;margin-bottom:.4rem}
+.equip-candidate img,.equip-head img,.resource-choice img{width:62px;height:62px}
+.equip-candidate p{margin:.18rem 0}
+.recommend{background:#ffebaa;color:#754408;border-radius:8px;padding:.12rem .32rem;font-weight:750}
+.stat-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;margin:.32rem 0}
+.stat-comparison div{background:#fff5e9;border-radius:8px;padding:.22rem .32rem}
+.stat-comparison dt{font-size:.75rem;font-weight:720}
+.stat-comparison dd{margin:0;font-weight:750}
+.stat-comparison .increase{color:#286748}
+.stat-comparison .decrease{color:#963a58}
+.equip-head,.resource-choice{display:flex;align-items:center;gap:.55rem}
+.resource-choice{margin-bottom:.22rem}
+.resource-choice span{flex:1}
+@media(max-width:650px){
+  .field-foe:nth-child(n){transform:none}
+  .field-foe .rank-tag{font-size:.95rem}
+  .field-goal{font-size:1.5rem}
+  .team-line .rank-tag{font-size:1rem}
+  .team-selected{font-size:.59rem}
+  .team-line .team-heading{flex-wrap:wrap}
+  .team-line .team-heading b{max-width:100%}
+  .equip-candidate{grid-template-columns:45px minmax(0,1fr)}
+  .equip-candidate>button{grid-column:2;justify-self:start}
+  .stat-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:650px){
+  .adventure-v3{grid-template-rows:auto minmax(135px,1fr) auto}
+  .field-enemy img{height:clamp(46px,14vh,105px)}
+}
+.field-foe.inactive-foe .field-enemy img{filter:grayscale(.45);opacity:.66}

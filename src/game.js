@@ -1,7 +1,7 @@
-import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.3';
-import manifest from '../lumina_assets/manifest.json?v=0.3' with {type:'json'};
-import data from './data/adventure.json?v=0.3' with {type:'json'};
-import {questionFromId} from './data/questions.js?v=0.3';
+import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.4';
+import manifest from '../lumina_assets/manifest.json?v=0.4' with {type:'json'};
+import data from './data/adventure.json?v=0.4' with {type:'json'};
+import {questionFromId} from './data/questions.js?v=0.4';
 
 export const saveKey = 'lumina-adventure-v1';
 export const art = path => './lumina_assets/' + path;
@@ -165,12 +165,17 @@ export function summon(g,rare=false,random=Math.random) {
   const pool=Object.values(byId).filter(m=>m.rarity===rarity);
   return recruit(g,pool[Math.floor(random()*pool.length)].id,random);
 }
+export function availableEquipment(g,id,except=null) {
+  const slot=items[id]?.slot;
+  if(!equipment.includes(slot))return 0;
+  const used=Object.entries(g.members).filter(([uid,m])=>uid!==except&&m.gear[slot]===id).length;
+  return (g.inventory[id]??0)-used;
+}
 export function equip(g,uid,slot,id) {
   const member=g.members[uid];
   if (!member || !equipment.includes(slot)) return false;
   if (!id) {delete member.gear[slot];return true;}
-  const used=Object.entries(g.members).filter(([key,m])=>key!==uid&&m.gear[slot]===id).length;
-  if (items[id]?.slot!==slot || (g.inventory[id]??0)<=used) return false;
+  if (items[id]?.slot!==slot || availableEquipment(g,id,uid)<=0) return false;
   member.gear[slot]=id;
   return true;
 }
