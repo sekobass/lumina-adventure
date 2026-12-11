@@ -1,6 +1,6 @@
-import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js';
+import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js?v=0.3';
 
-import {prepareExpedition, encounterIds, turnLimit} from './expedition.js';
+import {prepareExpedition, encounterIds, turnLimit} from './expedition.js?v=0.3';
 
 const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);

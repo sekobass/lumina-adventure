@@ -23,3 +23,12 @@ GitHub Pages はブランチのルートを配信できる静的構成です。�
 - [第2次開発の検証結果と動画](docs/verification-v2.md)
 - `npm run simulate:v2` で20シードの比較を実行。
 - `node tests/browser-v2.cjs` でブラウザ検証。本体をポート4174で配信するか、`LUMINA_URL` を指定してください。
+
+## v0.3
+
+タイトルの新規開始とJSONバックアップ、冒険のカギ・目的表示、コンパクトなチーム一覧、仲間の左右切り替えを追加しました。「おまかせでチーム追加」は未編成の仲間で新しい1チームを作ります。
+
+- [第3次改修仕様](docs/gameplay-v3.md)
+- [改善No.10～18の検証、20シード比較、画像・動画](docs/verification-v3.md)
+- `npm test` と `npm run simulate:v3` で検証を再実行できます。
+- Chromiumの実操作検証は `node tests/browser-v3.cjs`。サーバーは4175ポート、または `LUMINA_URL` で指定します。Playwright、Chromium、FFmpeg の設定は従来と同じです。

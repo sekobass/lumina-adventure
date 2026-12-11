@@ -1,10 +1,10 @@
 // Uses the tower battle's event snapshots and windup → impact → recovery model.
-import {art,regions,power,rank} from './game.js';
+import {art,regions,power,rank} from './game.js?v=0.3';
 
 const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
-export const playbackTiming=(count,boss)=>({
-  opening:boss?480:230,
-  step:Math.max(88,Math.min(305,(boss?16800:15300)/Math.max(1,count)))
+export const playbackTiming=(count,boss,{rate=.75}={})=>({
+  opening:(boss?480:230)/rate,
+  step:Math.max(88,Math.min(305,(boss?16800:15300)/Math.max(1,count)))/rate
 });
 export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1,finish}) {
   const field=root.querySelector('.battlefield');

@@ -1,7 +1,7 @@
-import {adventureRules as rules,trainingMilestones} from './data/gameplay.js';
-import manifest from '../lumina_assets/manifest.json' with {type:'json'};
-import data from './data/adventure.json' with {type:'json'};
-import {questionFromId} from './data/questions.js';
+import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.3';
+import manifest from '../lumina_assets/manifest.json?v=0.3' with {type:'json'};
+import data from './data/adventure.json?v=0.3' with {type:'json'};
+import {questionFromId} from './data/questions.js?v=0.3';
 
 export const saveKey = 'lumina-adventure-v1';
 export const art = path => './lumina_assets/' + path;
