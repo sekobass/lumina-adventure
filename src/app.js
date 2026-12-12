@@ -16,13 +16,14 @@ const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
 let g,loadIssue=false;
 try {g=load();} catch {g=prepareExpedition(newGame());loadIssue=true;}
+let bulkMode=false,bulkSelected=new Set();
 let statusOrder=[],openTeam=null,sortieMessage='',itemFlow=null;
 let page='title',uid=null,arena,question,feedback,startedAt,hinted=false,category='reading',teamQuery='',bookQuery='',bookFilter='all',noticeTimer;
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.7';
+const version='v0.8';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -39,7 +40,7 @@ function say(text) {
 }
 function go(next) {
   arena?.stop();arena=null;
-  if(next==='teams'&&page!=='teams')openTeam=null;
+  if(next==='teams'&&page!=='teams'){openTeam=null;bulkMode=false;bulkSelected.clear();}
   if(next==='adventure')sortieMessage='';
   page=next;render();
   if(next==='teams') app.querySelector('.team-scroll').scrollTop=g.teamScroll;
@@ -191,7 +192,7 @@ function chooseItemUser(id){
   itemModal('<h2>'+escape(material?.[1]??itemName(item))+'を使う</h2>'+(options.length?options.map(([uid,m])=>'<div class="resource-choice">'+img(byId[m.species])+'<span>'+escape(byId[m.species].name)+' Lv.'+m.level+'</span><button data-action="apply-item" data-value="'+uid+'" data-item="'+id+'">使う</button></div>').join(''):'<p>使えるなかまがいないよ。</p>')+button('とじる','close'));
 }
 function summoning(){
-  return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光のひろば</span><h1>なかまをよぶ</h1><div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('なかまをよぶ（75コイン）','summon','','primary')+button('なかまチケット ×'+g.materials.ticket,'summon','ticket')+button('レアなかまをよぶ ×'+g.materials.rare,'summon','rare')+'</div></div></section>';
+  return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光のひろば</span><h1>なかまをよぶ</h1><div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('なかまをよぶ（75コイン）','summon','','primary')+button('なかまチケット ×'+g.materials.ticket,'summon','ticket')+button('レアなかまをよぶ ×'+g.materials.rare,'summon','rare')+button('ずかんへ','nav','book')+'</div></div></section>';
 }
 function teamScore(t) {
   const p=lineup(g,t.id);
@@ -203,6 +204,7 @@ function teamRows(){
   return rows.map(({t,party,score})=>{
     const open=openTeam===t.id;
     const active=g.active===t.id;
+    if(bulkMode)return '<article class="team panel"><label style="display:flex;align-items:center;gap:12px;padding:10px"><input type="checkbox" data-bulk-team="'+escape(t.id)+'" '+(bulkSelected.has(t.id)?'checked':'')+'> <b>'+escape(t.name)+'</b>'+(active?'（使用中）':'')+' · '+party.length+'人</label></article>';
     return '<article class="team panel '+(active?'active-team':'')+'"><div class="team-line" data-action="team-open" data-value="'+t.id+'"><button class="team-heading" aria-expanded="'+open+'" aria-controls="details-'+t.id+'" data-action="team-open" data-value="'+t.id+'"><span aria-hidden="true">'+(open?'▾':'▸')+'</span><b>'+escape(t.name)+'</b>'+(active?'<small class="team-selected">使用中</small>':'')+'</button><span class="team-thumb">'+party.map(m=>{const state=memberState(m.uid);return '<span class="'+(state?'spent':'')+'" title="'+escape(m.name+' · '+(state||'Lv.'+m.level))+'">'+img(m)+(state?'<i aria-label="'+state+'">'+(state.includes('たおれた')?'×':'✓')+'</i>':'')+'</span>';}).join('')+'</span>'+rankTag(rank(score,true))+readinessTag(t.id)+dispatchButton(t.id,'たたかう')+'</div>'+(open?teamDetails(t):'')+'</article>';
   }).join('')||'<p>見つからなかったよ。</p>';
 }
@@ -216,8 +218,9 @@ function teamDetails(t){
     return '<div class="slot"><span>'+(i<3?'前 ':'後ろ ')+(i%3+1)+'</span>'+(m?'<div class="slot-body '+(memberState(id)?'spent':'')+'">'+img(u)+'<div><b>'+escape(u.name)+'</b> '+rankTag(rank(power(u.stats)))+' <small class="skill-role">'+roleLabels[skillRole(u)]+'</small><br>Lv.'+m.level+'　'+linkDirections(u).map(d=>arrows[d]).join('')+(u.link?' · リンク':'')+(memberState(id)?' · '+memberState(id):'')+'<br><small>そうび '+Object.keys(m.gear).length+'/3</small>'+gauge('体力',Math.ceil(u.stats.hp*hpRatio(g,id)),u.stats.hp)+levelGauge(m)+'<button data-action="status" data-value="'+id+'" data-team-id="'+t.id+'">くわしく見る</button>'+'</div></div>':'<div class="empty-slot">あき</div>')+'<label>なかまを変える<select data-team="'+t.id+'" data-slot="'+i+'">'+option('あき','',!id)+choices.map(([u,m])=>option(byId[m.species].name+' · '+roleLabels[skillRole(byId[m.species])]+' · Lv.'+m.level+' ('+u+')',u,u===id)).join('')+'</select></label></div>';
   }).join('')+'</div></div>';
 }
+function bulkControls(){return bulkMode?'<div class="actions">'+button('すべて選択','bulk-all')+button('選択を解除','bulk-none')+button('選んだチームを消す（'+bulkSelected.size+'）','bulk-delete')+button('キャンセル','bulk-mode')+'</div>':button('一括削除','bulk-mode');}
 function teams(){
-  return '<section class="screen paper teams-v3"><div class="team-toolbar"><h1>チーム <small>'+g.teams.length+' / 50</small></h1><div class="actions">'+button('おまかせでチームを作る','auto-add','','primary')+button('チームを作る','add-team')+'</div><div class="filters"><input id="team-search" aria-label="チームをさがす" placeholder="名前・なかまをさがす" value="'+escape(teamQuery)+'"><select id="team-sort" aria-label="ならべかえ">'+[['name','名前順'],['power','強さ順'],['level','レベル順']].map(([v,l])=>option(l,v,g.sort===v)).join('')+'</select></div></div><div class="team-scroll">'+teamRows()+'</div></section>';
+  return '<section class="screen paper teams-v3"><div class="team-toolbar"><h1>チーム <small>'+g.teams.length+' / 50</small></h1><div class="actions">'+button('おまかせでチームを作る','auto-add','','primary')+button('チームを作る','add-team')+bulkControls()+'</div><div class="filters"><input id="team-search" aria-label="チームをさがす" placeholder="名前・なかまをさがす" value="'+escape(teamQuery)+'"><select id="team-sort" aria-label="ならべかえ">'+[['name','名前順'],['power','強さ順'],['level','レベル順']].map(([v,l])=>option(l,v,g.sort===v)).join('')+'</select></div></div><div class="team-scroll">'+teamRows()+'</div></section>';
 }
 function visibleMonsters(){
   return Object.values(byId).filter(m=>{
@@ -305,7 +308,7 @@ function parents(){
 function acquisition(id,source='なかまをよぶ') {
   const m=byId[g.members[id].species];
   uid=id;
-  modal('<div class="reveal summon-reveal '+(m.rarity>=4?'rare':'')+'"><span class="chapter">'+(m.rarity>=4?'きらきらの光！':source)+'</span>'+img(m)+'<h2>'+escape(m.name)+'</h2>'+rarity(m)+'<p>なかまになった！</p><div class="actions">'+button('なかまを見る','status',id,'primary')+button('ずかんへ','close')+'</div></div>');
+  modal('<div class="reveal summon-reveal '+(m.rarity>=4?'rare':'')+'"><span class="chapter">'+(m.rarity>=4?'きらきらの光！':source)+'</span>'+img(m)+'<h2>'+escape(m.name)+'</h2>'+rarity(m)+'<p>なかまになった！</p><div class="actions">'+button('なかまを見る','status',id,'primary')+button('ずかんへ','nav','book')+'</div></div>');
 }
 function modal(html) {
   const previous=app.querySelector('dialog');
@@ -399,6 +402,7 @@ app.addEventListener('submit',event=>{
   if(value) answer(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)?String(Number(value)):value);
 });
 app.addEventListener('click',event=>{
+  if(event.target.matches('[data-bulk-team]')){const id=event.target.dataset.bulkTeam;if(event.target.checked)bulkSelected.add(id);else bulkSelected.delete(id);const b=app.querySelector('[data-action="bulk-delete"]');if(b)b.textContent='選んだチームを消す（'+bulkSelected.size+'）';return;}
   const node=event.target.closest('[data-action]');
   if(!node)return;
   const {action,value}=node.dataset;
@@ -476,6 +480,9 @@ app.addEventListener('click',event=>{
     if(!name){say('チーム名を入れてね。');return;}
     team.name=name;save();go('teams');
   } else if(action==='team-active'){g.active=value;save();go('teams');say('このチームでたたかうよ！');}
+  else if(action==='bulk-mode'){bulkMode=!bulkMode;bulkSelected.clear();openTeam=null;go('teams');}
+  else if(action==='bulk-all'||action==='bulk-none'){bulkSelected.clear();if(action==='bulk-all')for(const t of g.teams)bulkSelected.add(t.id);go('teams');}
+  else if(action==='bulk-delete'){const ids=g.teams.filter(t=>bulkSelected.has(t.id)).map(t=>t.id);if(!ids.length){say('消すチームをえらんでね。');return;}if(confirm(ids.length+'チームを消す？ なかまやそうびは残るよ。'+(ids.length===g.teams.length?' 空のチームを1つ作るよ。':''))){for(const id of ids)deleteTeam(g,id);bulkSelected.clear();bulkMode=false;openTeam=null;save();go('teams');say(ids.length+'チームを消したよ。');}}
   else if(action==='delete'){if(confirm(team.name+'を消す？')){deleteTeam(g,value);if(openTeam===value)openTeam=null;save();go('teams');}}
   else if(action==='book-entry'){
     const b=byId[value];
