@@ -36,3 +36,13 @@ test('movement mirrors both teams, has increasing offsets and returns to the hom
     }
   }
 });
+
+import {playbackTiming} from '../src/arena.js';
+test('standard playback gives every attack at least 420ms and slows sparse battles',()=>{
+  for(const boss of [false,true]) for(const count of [1,25,100,300,1000]){
+    const now=playbackTiming(count,boss);
+    assert(now.step>=420);
+    const old=Math.max(88,Math.min(305,(boss?16800:15300)/count))/.75;
+    assert(now.step>=old/.6-1e-8);
+  }
+});

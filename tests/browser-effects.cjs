@@ -17,7 +17,7 @@ const path=require('node:path');
     ['m117','prison'],['m117','shard','break'],['m103','punch'],['m116','seal','cast']
   ]){
     const result=await p.evaluate(async({id,expected,phase})=>{
-      const {mountArena,playbackTiming}=await import('/src/arena.js?v=0.10');
+      const {mountArena,playbackTiming}=await import('/src/arena.js?v=0.11');
       const {byId,stages}=await import('/src/game.js?v=0.9');
       window.testArena?.stop();
       document.body.innerHTML='<div class="battlefield" style="width:1240px;height:490px"><div class="field-vignette"></div><div class="battle-message"></div></div><div class="battle-log"><ol></ol></div>';
