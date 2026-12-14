@@ -1,0 +1,3006 @@
+{
+  "status": "integrated",
+  "notes": "Source artwork mapped by illustrated role. Evolution keeps the same species.",
+  "characters": [
+    {
+      "id": "m101",
+      "name": "剣ねこ",
+      "type": "戦士",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 1,
+      "base": [
+        109,
+        33,
+        15,
+        21,
+        13,
+        14
+      ],
+      "skill": "剣ねこの一撃",
+      "effect": "strike",
+      "evolutionSkill": "剣ねこの光技",
+      "evolution": "m101",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "剣ねこ（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m102",
+      "name": "斧うさぎ",
+      "type": "戦士",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 1,
+      "base": [
+        110,
+        29,
+        16,
+        22,
+        14,
+        15
+      ],
+      "skill": "斧うさぎの一撃",
+      "effect": "strike",
+      "evolutionSkill": "斧うさぎの光技",
+      "evolution": "m102",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "斧うさぎ（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m103",
+      "name": "こうてつ犬",
+      "type": "戦士",
+      "element": "fire",
+      "role": "fighter",
+      "rarity": 1,
+      "base": [
+        111,
+        30,
+        17,
+        23,
+        10,
+        16
+      ],
+      "skill": "こうてつ犬の一撃",
+      "effect": "strike",
+      "evolutionSkill": "こうてつ犬の光技",
+      "evolution": "m103",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "こうてつ犬（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m104",
+      "name": "大剣ウルフ",
+      "type": "戦士",
+      "element": "wood",
+      "role": "fighter",
+      "rarity": 2,
+      "base": [
+        115,
+        32,
+        14,
+        25,
+        12,
+        17
+      ],
+      "skill": "大剣ウルフの一撃",
+      "effect": "strike",
+      "evolutionSkill": "大剣ウルフの光技",
+      "evolution": "m104",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "大剣ウルフ（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m105",
+      "name": "鉄のカニ",
+      "type": "戦士",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 2,
+      "base": [
+        111,
+        33,
+        15,
+        26,
+        13,
+        13
+      ],
+      "skill": "鉄のカニの一撃",
+      "effect": "strike",
+      "evolutionSkill": "鉄のカニの光技",
+      "evolution": "m105",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "鉄のカニ（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m106",
+      "name": "闘うモグラ",
+      "type": "戦士",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 2,
+      "base": [
+        112,
+        34,
+        16,
+        22,
+        14,
+        14
+      ],
+      "skill": "闘うモグラの一撃",
+      "effect": "strike",
+      "evolutionSkill": "闘うモグラの光技",
+      "evolution": "m106",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "闘うモグラ（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m107",
+      "name": "見習い騎士",
+      "type": "戦士",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 3,
+      "base": [
+        116,
+        31,
+        18,
+        24,
+        16,
+        15
+      ],
+      "skill": "見習い騎士の一撃",
+      "effect": "strike",
+      "evolutionSkill": "見習い騎士の光技",
+      "evolution": "m107",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "見習い騎士（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m108",
+      "name": "牛戦士",
+      "type": "戦士",
+      "element": "fire",
+      "role": "fighter",
+      "rarity": 3,
+      "base": [
+        117,
+        32,
+        19,
+        25,
+        12,
+        16
+      ],
+      "skill": "牛戦士の一撃",
+      "effect": "strike",
+      "evolutionSkill": "牛戦士の光技",
+      "evolution": "m108",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "牛戦士（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m109",
+      "name": "火トカゲ",
+      "type": "戦士",
+      "element": "fire",
+      "role": "fighter",
+      "rarity": 3,
+      "base": [
+        118,
+        33,
+        15,
+        26,
+        13,
+        17
+      ],
+      "skill": "火トカゲの一撃",
+      "effect": "strike",
+      "evolutionSkill": "火トカゲの光技",
+      "evolution": "m109",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "火トカゲ（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m110",
+      "name": "獅子ライオン",
+      "type": "戦士",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 4,
+      "base": [
+        117,
+        35,
+        17,
+        28,
+        15,
+        13
+      ],
+      "skill": "獅子ライオンの一撃",
+      "effect": "strike",
+      "evolutionSkill": "獅子ライオンの光技",
+      "evolution": "m110",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "run",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "獅子ライオン（戦士）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m111",
+      "name": "いやしフクロウ",
+      "type": "回復",
+      "element": "water",
+      "role": "support",
+      "rarity": 4,
+      "base": [
+        116,
+        23,
+        14,
+        35,
+        21,
+        16
+      ],
+      "skill": "いやしフクロウのいやし",
+      "effect": "heal",
+      "evolutionSkill": "いやしフクロウの光技",
+      "evolution": "m111",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "いやしフクロウ（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m112",
+      "name": "しずくクラゲ",
+      "type": "回復",
+      "element": "water",
+      "role": "support",
+      "rarity": 4,
+      "base": [
+        116,
+        23,
+        14,
+        35,
+        21,
+        16
+      ],
+      "skill": "しずくクラゲのいやし",
+      "effect": "heal",
+      "evolutionSkill": "しずくクラゲの光技",
+      "evolution": "m112",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "しずくクラゲ（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m113",
+      "name": "森のキョウ",
+      "type": "回復",
+      "element": "wood",
+      "role": "support",
+      "rarity": 5,
+      "base": [
+        115,
+        25,
+        16,
+        37,
+        23,
+        12
+      ],
+      "skill": "森のキョウのいやし",
+      "effect": "heal",
+      "evolutionSkill": "森のキョウの光技",
+      "evolution": "m113",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "森のキョウ（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m114",
+      "name": "回復スライム",
+      "type": "回復",
+      "element": "wood",
+      "role": "support",
+      "rarity": 5,
+      "base": [
+        115,
+        25,
+        16,
+        37,
+        23,
+        12
+      ],
+      "skill": "回復スライムのいやし",
+      "effect": "heal",
+      "evolutionSkill": "回復スライムの光技",
+      "evolution": "m114",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "回復スライム（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m115",
+      "name": "きずなフェアリー",
+      "type": "回復",
+      "element": "dark",
+      "role": "support",
+      "rarity": 5,
+      "base": [
+        115,
+        25,
+        16,
+        37,
+        23,
+        12
+      ],
+      "skill": "きずなフェアリーのいやし",
+      "effect": "heal",
+      "evolutionSkill": "きずなフェアリーの光技",
+      "evolution": "m115",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "きずなフェアリー（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m116",
+      "name": "火のしずく",
+      "type": "魔法",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 1,
+      "base": [
+        97,
+        24,
+        12,
+        33,
+        18,
+        13
+      ],
+      "skill": "火のしずくの魔法",
+      "effect": "magic",
+      "evolutionSkill": "火のしずくの光技",
+      "evolution": "m116",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "火のしずく（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m117",
+      "name": "氷の魔女",
+      "type": "魔法",
+      "element": "water",
+      "role": "magic",
+      "rarity": 1,
+      "base": [
+        98,
+        20,
+        13,
+        34,
+        19,
+        14
+      ],
+      "skill": "氷の魔女の魔法",
+      "effect": "magic",
+      "evolutionSkill": "氷の魔女の光技",
+      "evolution": "m117",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "氷の魔女（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m118",
+      "name": "雷のこま",
+      "type": "魔法",
+      "element": "light",
+      "role": "magic",
+      "rarity": 1,
+      "base": [
+        99,
+        21,
+        14,
+        35,
+        15,
+        15
+      ],
+      "skill": "雷のこまの魔法",
+      "effect": "magic",
+      "evolutionSkill": "雷のこまの光技",
+      "evolution": "m118",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "雷のこま（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m119",
+      "name": "風のまじょ",
+      "type": "魔法",
+      "element": "wood",
+      "role": "magic",
+      "rarity": 2,
+      "base": [
+        103,
+        23,
+        11,
+        37,
+        17,
+        16
+      ],
+      "skill": "風のまじょの魔法",
+      "effect": "magic",
+      "evolutionSkill": "風のまじょの光技",
+      "evolution": "m119",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "風のまじょ（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m120",
+      "name": "水の精",
+      "type": "魔法",
+      "element": "water",
+      "role": "magic",
+      "rarity": 2,
+      "base": [
+        99,
+        24,
+        12,
+        38,
+        18,
+        12
+      ],
+      "skill": "水の精の魔法",
+      "effect": "magic",
+      "evolutionSkill": "水の精の光技",
+      "evolution": "m120",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "水の精（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m121",
+      "name": "闇のしもべ",
+      "type": "魔法",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 2,
+      "base": [
+        100,
+        25,
+        13,
+        34,
+        19,
+        13
+      ],
+      "skill": "闇のしもべの魔法",
+      "effect": "magic",
+      "evolutionSkill": "闇のしもべの光技",
+      "evolution": "m121",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "闇のしもべ（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m122",
+      "name": "砂の魔導士",
+      "type": "魔法",
+      "element": "light",
+      "role": "magic",
+      "rarity": 3,
+      "base": [
+        104,
+        22,
+        15,
+        36,
+        21,
+        14
+      ],
+      "skill": "砂の魔導士の魔法",
+      "effect": "magic",
+      "evolutionSkill": "砂の魔導士の光技",
+      "evolution": "m122",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "砂の魔導士（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m123",
+      "name": "星のまねき",
+      "type": "魔法",
+      "element": "light",
+      "role": "magic",
+      "rarity": 3,
+      "base": [
+        105,
+        23,
+        16,
+        37,
+        17,
+        15
+      ],
+      "skill": "星のまねきの魔法",
+      "effect": "magic",
+      "evolutionSkill": "星のまねきの光技",
+      "evolution": "m123",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "星のまねき（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m124",
+      "name": "霧の術師",
+      "type": "魔法",
+      "element": "wood",
+      "role": "magic",
+      "rarity": 3,
+      "base": [
+        106,
+        24,
+        12,
+        38,
+        18,
+        16
+      ],
+      "skill": "霧の術師の魔法",
+      "effect": "magic",
+      "evolutionSkill": "霧の術師の光技",
+      "evolution": "m124",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "霧の術師（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m125",
+      "name": "光の妖精",
+      "type": "魔法",
+      "element": "light",
+      "role": "magic",
+      "rarity": 4,
+      "base": [
+        105,
+        26,
+        14,
+        40,
+        20,
+        12
+      ],
+      "skill": "光の妖精の魔法",
+      "effect": "magic",
+      "evolutionSkill": "光の妖精の光技",
+      "evolution": "m125",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "cast",
+        "range": "far",
+        "attack": "magic",
+        "idle": "breathe"
+      },
+      "artBrief": "光の妖精（魔法）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m126",
+      "name": "精霊コウモリ",
+      "type": "召喚",
+      "element": "water",
+      "role": "magic",
+      "rarity": 4,
+      "base": [
+        109,
+        25,
+        13,
+        39,
+        19,
+        16
+      ],
+      "skill": "精霊コウモリの魔法",
+      "effect": "magic",
+      "evolutionSkill": "精霊コウモリの光技",
+      "evolution": "m126",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "精霊コウモリ（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m127",
+      "name": "人形つかい",
+      "type": "召喚",
+      "element": "light",
+      "role": "magic",
+      "rarity": 4,
+      "base": [
+        109,
+        25,
+        13,
+        39,
+        19,
+        16
+      ],
+      "skill": "人形つかいの魔法",
+      "effect": "magic",
+      "evolutionSkill": "人形つかいの光技",
+      "evolution": "m127",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "人形つかい（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m128",
+      "name": "獣よびの少年",
+      "type": "召喚",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 5,
+      "base": [
+        108,
+        27,
+        15,
+        41,
+        21,
+        12
+      ],
+      "skill": "獣よびの少年の魔法",
+      "effect": "magic",
+      "evolutionSkill": "獣よびの少年の光技",
+      "evolution": "m128",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "獣よびの少年（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m129",
+      "name": "霊のランタン",
+      "type": "召喚",
+      "element": "wood",
+      "role": "magic",
+      "rarity": 5,
+      "base": [
+        108,
+        27,
+        15,
+        41,
+        21,
+        12
+      ],
+      "skill": "霊のランタンの魔法",
+      "effect": "magic",
+      "evolutionSkill": "霊のランタンの光技",
+      "evolution": "m129",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "霊のランタン（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m130",
+      "name": "召喚ねこ",
+      "type": "召喚",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 5,
+      "base": [
+        108,
+        27,
+        15,
+        41,
+        21,
+        12
+      ],
+      "skill": "召喚ねこの魔法",
+      "effect": "magic",
+      "evolutionSkill": "召喚ねこの光技",
+      "evolution": "m130",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "召喚ねこ（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m131",
+      "name": "森の弓手",
+      "type": "射撃",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 1,
+      "base": [
+        99,
+        31,
+        10,
+        23,
+        13,
+        21
+      ],
+      "skill": "森の弓手の射撃",
+      "effect": "pierce",
+      "evolutionSkill": "森の弓手の光技",
+      "evolution": "m131",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "森の弓手（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m132",
+      "name": "風のアーチャー",
+      "type": "射撃",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 1,
+      "base": [
+        100,
+        27,
+        11,
+        24,
+        14,
+        22
+      ],
+      "skill": "風のアーチャーの射撃",
+      "effect": "pierce",
+      "evolutionSkill": "風のアーチャーの光技",
+      "evolution": "m132",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "風のアーチャー（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m133",
+      "name": "きつね射手",
+      "type": "射撃",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 2,
+      "base": [
+        104,
+        29,
+        13,
+        26,
+        11,
+        23
+      ],
+      "skill": "きつね射手の射撃",
+      "effect": "pierce",
+      "evolutionSkill": "きつね射手の光技",
+      "evolution": "m133",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "きつね射手（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m134",
+      "name": "カモメシューター",
+      "type": "射撃",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 2,
+      "base": [
+        105,
+        30,
+        9,
+        27,
+        12,
+        24
+      ],
+      "skill": "カモメシューターの射撃",
+      "effect": "pierce",
+      "evolutionSkill": "カモメシューターの光技",
+      "evolution": "m134",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "カモメシューター（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m135",
+      "name": "きのこ砲手",
+      "type": "射撃",
+      "element": "dark",
+      "role": "scout",
+      "rarity": 3,
+      "base": [
+        104,
+        32,
+        11,
+        29,
+        14,
+        20
+      ],
+      "skill": "きのこ砲手の射撃",
+      "effect": "pierce",
+      "evolutionSkill": "きのこ砲手の光技",
+      "evolution": "m135",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "きのこ砲手（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m136",
+      "name": "機械アロー",
+      "type": "射撃",
+      "element": "water",
+      "role": "scout",
+      "rarity": 3,
+      "base": [
+        105,
+        33,
+        12,
+        25,
+        15,
+        21
+      ],
+      "skill": "機械アローの射撃",
+      "effect": "pierce",
+      "evolutionSkill": "機械アローの光技",
+      "evolution": "m136",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "機械アロー（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m137",
+      "name": "リボンアーチャー",
+      "type": "射撃",
+      "element": "light",
+      "role": "scout",
+      "rarity": 4,
+      "base": [
+        109,
+        30,
+        14,
+        27,
+        17,
+        22
+      ],
+      "skill": "リボンアーチャーの射撃",
+      "effect": "pierce",
+      "evolutionSkill": "リボンアーチャーの光技",
+      "evolution": "m137",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "リボンアーチャー（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m138",
+      "name": "サボテンガンナー",
+      "type": "射撃",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 4,
+      "base": [
+        110,
+        31,
+        15,
+        28,
+        13,
+        23
+      ],
+      "skill": "サボテンガンナーの射撃",
+      "effect": "pierce",
+      "evolutionSkill": "サボテンガンナーの光技",
+      "evolution": "m138",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "サボテンガンナー（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m139",
+      "name": "狙うオオカミ",
+      "type": "射撃",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 5,
+      "base": [
+        114,
+        33,
+        12,
+        30,
+        15,
+        24
+      ],
+      "skill": "狙うオオカミの射撃",
+      "effect": "pierce",
+      "evolutionSkill": "狙うオオカミの光技",
+      "evolution": "m139",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "狙うオオカミ（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m140",
+      "name": "連射ハチ",
+      "type": "射撃",
+      "element": "dark",
+      "role": "scout",
+      "rarity": 5,
+      "base": [
+        110,
+        34,
+        13,
+        31,
+        16,
+        20
+      ],
+      "skill": "連射ハチの射撃",
+      "effect": "pierce",
+      "evolutionSkill": "連射ハチの光技",
+      "evolution": "m140",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aim",
+        "range": "far",
+        "attack": "pierce",
+        "idle": "breathe"
+      },
+      "artBrief": "連射ハチ（射撃）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m141",
+      "name": "盾たぬき",
+      "type": "防御",
+      "element": "water",
+      "role": "guard",
+      "rarity": 1,
+      "base": [
+        124,
+        25,
+        20,
+        20,
+        20,
+        9
+      ],
+      "skill": "盾たぬきの守り",
+      "effect": "guard",
+      "evolutionSkill": "盾たぬきの光技",
+      "evolution": "m141",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "盾たぬき（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m142",
+      "name": "甲らガメ",
+      "type": "防御",
+      "element": "light",
+      "role": "guard",
+      "rarity": 1,
+      "base": [
+        125,
+        21,
+        21,
+        21,
+        21,
+        10
+      ],
+      "skill": "甲らガメの守り",
+      "effect": "guard",
+      "evolutionSkill": "甲らガメの光技",
+      "evolution": "m142",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "甲らガメ（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m143",
+      "name": "鉄のゴリラ",
+      "type": "防御",
+      "element": "fire",
+      "role": "guard",
+      "rarity": 2,
+      "base": [
+        129,
+        23,
+        23,
+        23,
+        18,
+        11
+      ],
+      "skill": "鉄のゴリラの守り",
+      "effect": "guard",
+      "evolutionSkill": "鉄のゴリラの光技",
+      "evolution": "m143",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "鉄のゴリラ（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m144",
+      "name": "城のゴレム",
+      "type": "防御",
+      "element": "wood",
+      "role": "guard",
+      "rarity": 2,
+      "base": [
+        130,
+        24,
+        19,
+        24,
+        19,
+        12
+      ],
+      "skill": "城のゴレムの守り",
+      "effect": "guard",
+      "evolutionSkill": "城のゴレムの光技",
+      "evolution": "m144",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "城のゴレム（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m145",
+      "name": "守りのユニコ",
+      "type": "防御",
+      "element": "dark",
+      "role": "guard",
+      "rarity": 3,
+      "base": [
+        129,
+        26,
+        21,
+        26,
+        21,
+        8
+      ],
+      "skill": "守りのユニコの守り",
+      "effect": "guard",
+      "evolutionSkill": "守りのユニコの光技",
+      "evolution": "m145",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "守りのユニコ（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m146",
+      "name": "壁ねこ",
+      "type": "防御",
+      "element": "water",
+      "role": "guard",
+      "rarity": 3,
+      "base": [
+        130,
+        27,
+        22,
+        22,
+        22,
+        9
+      ],
+      "skill": "壁ねこの守り",
+      "effect": "guard",
+      "evolutionSkill": "壁ねこの光技",
+      "evolution": "m146",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "壁ねこ（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m147",
+      "name": "重装ウサギ",
+      "type": "防御",
+      "element": "light",
+      "role": "guard",
+      "rarity": 4,
+      "base": [
+        134,
+        24,
+        24,
+        24,
+        24,
+        10
+      ],
+      "skill": "重装ウサギの守り",
+      "effect": "guard",
+      "evolutionSkill": "重装ウサギの光技",
+      "evolution": "m147",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "重装ウサギ（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m148",
+      "name": "かたいサボテン",
+      "type": "防御",
+      "element": "wood",
+      "role": "guard",
+      "rarity": 4,
+      "base": [
+        135,
+        25,
+        25,
+        25,
+        20,
+        11
+      ],
+      "skill": "かたいサボテンの守り",
+      "effect": "guard",
+      "evolutionSkill": "かたいサボテンの光技",
+      "evolution": "m148",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "かたいサボテン（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m149",
+      "name": "盾ペンギン",
+      "type": "防御",
+      "element": "water",
+      "role": "guard",
+      "rarity": 5,
+      "base": [
+        139,
+        27,
+        22,
+        27,
+        22,
+        12
+      ],
+      "skill": "盾ペンギンの守り",
+      "effect": "guard",
+      "evolutionSkill": "盾ペンギンの光技",
+      "evolution": "m149",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "盾ペンギン（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m150",
+      "name": "石の番人",
+      "type": "防御",
+      "element": "dark",
+      "role": "guard",
+      "rarity": 5,
+      "base": [
+        135,
+        28,
+        23,
+        28,
+        23,
+        8
+      ],
+      "skill": "石の番人の守り",
+      "effect": "guard",
+      "evolutionSkill": "石の番人の光技",
+      "evolution": "m150",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "brace",
+        "range": "close",
+        "attack": "guard",
+        "idle": "breathe"
+      },
+      "artBrief": "石の番人（防御）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m151",
+      "name": "影ねずみ",
+      "type": "暗殺",
+      "element": "dark",
+      "role": "scout",
+      "rarity": 1,
+      "base": [
+        99,
+        31,
+        10,
+        23,
+        13,
+        21
+      ],
+      "skill": "影ねずみの一撃",
+      "effect": "strike",
+      "evolutionSkill": "影ねずみの光技",
+      "evolution": "m151",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "影ねずみ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m152",
+      "name": "しのびカエル",
+      "type": "暗殺",
+      "element": "light",
+      "role": "scout",
+      "rarity": 1,
+      "base": [
+        100,
+        27,
+        11,
+        24,
+        14,
+        22
+      ],
+      "skill": "しのびカエルの一撃",
+      "effect": "strike",
+      "evolutionSkill": "しのびカエルの光技",
+      "evolution": "m152",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "しのびカエル（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m153",
+      "name": "まよいカラス",
+      "type": "暗殺",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 2,
+      "base": [
+        104,
+        29,
+        13,
+        26,
+        11,
+        23
+      ],
+      "skill": "まよいカラスの一撃",
+      "effect": "strike",
+      "evolutionSkill": "まよいカラスの光技",
+      "evolution": "m153",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "まよいカラス（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m154",
+      "name": "くのいちネコ",
+      "type": "暗殺",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 2,
+      "base": [
+        105,
+        30,
+        9,
+        27,
+        12,
+        24
+      ],
+      "skill": "くのいちネコの一撃",
+      "effect": "strike",
+      "evolutionSkill": "くのいちネコの光技",
+      "evolution": "m154",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "くのいちネコ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m155",
+      "name": "幻のねこ",
+      "type": "暗殺",
+      "element": "dark",
+      "role": "scout",
+      "rarity": 3,
+      "base": [
+        104,
+        32,
+        11,
+        29,
+        14,
+        20
+      ],
+      "skill": "幻のねこの一撃",
+      "effect": "strike",
+      "evolutionSkill": "幻のねこの光技",
+      "evolution": "m155",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "幻のねこ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m156",
+      "name": "すりかえイタチ",
+      "type": "暗殺",
+      "element": "water",
+      "role": "scout",
+      "rarity": 3,
+      "base": [
+        105,
+        33,
+        12,
+        25,
+        15,
+        21
+      ],
+      "skill": "すりかえイタチの一撃",
+      "effect": "strike",
+      "evolutionSkill": "すりかえイタチの光技",
+      "evolution": "m156",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "すりかえイタチ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m157",
+      "name": "かげウサギ",
+      "type": "暗殺",
+      "element": "light",
+      "role": "scout",
+      "rarity": 4,
+      "base": [
+        109,
+        30,
+        14,
+        27,
+        17,
+        22
+      ],
+      "skill": "かげウサギの一撃",
+      "effect": "strike",
+      "evolutionSkill": "かげウサギの光技",
+      "evolution": "m157",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "かげウサギ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m158",
+      "name": "音なしヘビ",
+      "type": "暗殺",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 4,
+      "base": [
+        110,
+        31,
+        15,
+        28,
+        13,
+        23
+      ],
+      "skill": "音なしヘビの一撃",
+      "effect": "strike",
+      "evolutionSkill": "音なしヘビの光技",
+      "evolution": "m158",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "音なしヘビ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m159",
+      "name": "くろキツネ",
+      "type": "暗殺",
+      "element": "dark",
+      "role": "scout",
+      "rarity": 5,
+      "base": [
+        114,
+        33,
+        12,
+        30,
+        15,
+        24
+      ],
+      "skill": "くろキツネの一撃",
+      "effect": "strike",
+      "evolutionSkill": "くろキツネの光技",
+      "evolution": "m159",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "くろキツネ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m160",
+      "name": "夜のフクロウ",
+      "type": "暗殺",
+      "element": "dark",
+      "role": "scout",
+      "rarity": 5,
+      "base": [
+        110,
+        34,
+        13,
+        31,
+        16,
+        20
+      ],
+      "skill": "夜のフクロウの一撃",
+      "effect": "strike",
+      "evolutionSkill": "夜のフクロウの光技",
+      "evolution": "m160",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "dash",
+        "range": "close",
+        "attack": "strike",
+        "idle": "breathe"
+      },
+      "artBrief": "夜のフクロウ（暗殺）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m161",
+      "name": "風ひよこ",
+      "type": "飛行",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 1,
+      "base": [
+        99,
+        31,
+        10,
+        23,
+        13,
+        21
+      ],
+      "skill": "風ひよこの一撃",
+      "effect": "strike",
+      "evolutionSkill": "風ひよこの光技",
+      "evolution": "m161",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "風ひよこ（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m162",
+      "name": "空のリス",
+      "type": "飛行",
+      "element": "light",
+      "role": "scout",
+      "rarity": 1,
+      "base": [
+        100,
+        27,
+        11,
+        24,
+        14,
+        22
+      ],
+      "skill": "空のリスの一撃",
+      "effect": "strike",
+      "evolutionSkill": "空のリスの光技",
+      "evolution": "m162",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "空のリス（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m163",
+      "name": "羽ウサギ",
+      "type": "飛行",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 2,
+      "base": [
+        104,
+        29,
+        13,
+        26,
+        11,
+        23
+      ],
+      "skill": "羽ウサギの一撃",
+      "effect": "strike",
+      "evolutionSkill": "羽ウサギの光技",
+      "evolution": "m163",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "羽ウサギ（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m164",
+      "name": "くもスライム",
+      "type": "飛行",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 2,
+      "base": [
+        105,
+        30,
+        9,
+        27,
+        12,
+        24
+      ],
+      "skill": "くもスライムの一撃",
+      "effect": "strike",
+      "evolutionSkill": "くもスライムの光技",
+      "evolution": "m164",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "くもスライム（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m165",
+      "name": "そらイルカ",
+      "type": "飛行",
+      "element": "water",
+      "role": "scout",
+      "rarity": 3,
+      "base": [
+        104,
+        32,
+        11,
+        29,
+        14,
+        20
+      ],
+      "skill": "そらイルカの一撃",
+      "effect": "strike",
+      "evolutionSkill": "そらイルカの光技",
+      "evolution": "m165",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "そらイルカ（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m166",
+      "name": "風のグリフォン",
+      "type": "飛行",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 3,
+      "base": [
+        105,
+        33,
+        12,
+        25,
+        15,
+        21
+      ],
+      "skill": "風のグリフォンの一撃",
+      "effect": "strike",
+      "evolutionSkill": "風のグリフォンの光技",
+      "evolution": "m166",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "風のグリフォン（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m167",
+      "name": "飛行ペガサス",
+      "type": "飛行",
+      "element": "light",
+      "role": "scout",
+      "rarity": 4,
+      "base": [
+        109,
+        30,
+        14,
+        27,
+        17,
+        22
+      ],
+      "skill": "飛行ペガサスの一撃",
+      "effect": "strike",
+      "evolutionSkill": "飛行ペガサスの光技",
+      "evolution": "m167",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "飛行ペガサス（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m168",
+      "name": "つばさトカゲ",
+      "type": "飛行",
+      "element": "fire",
+      "role": "scout",
+      "rarity": 4,
+      "base": [
+        110,
+        31,
+        15,
+        28,
+        13,
+        23
+      ],
+      "skill": "つばさトカゲの一撃",
+      "effect": "strike",
+      "evolutionSkill": "つばさトカゲの光技",
+      "evolution": "m168",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "つばさトカゲ（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m169",
+      "name": "風ドラゴン",
+      "type": "飛行",
+      "element": "wood",
+      "role": "scout",
+      "rarity": 5,
+      "base": [
+        114,
+        33,
+        12,
+        30,
+        15,
+        24
+      ],
+      "skill": "風ドラゴンの一撃",
+      "effect": "strike",
+      "evolutionSkill": "風ドラゴンの光技",
+      "evolution": "m169",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "風ドラゴン（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m170",
+      "name": "てんしうさぎ",
+      "type": "飛行",
+      "element": "dark",
+      "role": "scout",
+      "rarity": 5,
+      "base": [
+        110,
+        34,
+        13,
+        31,
+        16,
+        20
+      ],
+      "skill": "てんしうさぎの一撃",
+      "effect": "strike",
+      "evolutionSkill": "てんしうさぎの光技",
+      "evolution": "m170",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "hover",
+        "range": "close",
+        "attack": "dive",
+        "idle": "hover"
+      },
+      "artBrief": "てんしうさぎ（飛行）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m171",
+      "name": "岩ころ巨人",
+      "type": "重量",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 1,
+      "base": [
+        109,
+        33,
+        15,
+        21,
+        13,
+        14
+      ],
+      "skill": "岩ころ巨人の一撃",
+      "effect": "strike",
+      "evolutionSkill": "岩ころ巨人の光技",
+      "evolution": "m171",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "岩ころ巨人（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m172",
+      "name": "鉄のサイ",
+      "type": "重量",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 1,
+      "base": [
+        110,
+        29,
+        16,
+        22,
+        14,
+        15
+      ],
+      "skill": "鉄のサイの一撃",
+      "effect": "strike",
+      "evolutionSkill": "鉄のサイの光技",
+      "evolution": "m172",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "鉄のサイ（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m173",
+      "name": "溶岩ゴーレム",
+      "type": "重量",
+      "element": "fire",
+      "role": "fighter",
+      "rarity": 2,
+      "base": [
+        114,
+        31,
+        18,
+        24,
+        11,
+        16
+      ],
+      "skill": "溶岩ゴーレムの一撃",
+      "effect": "strike",
+      "evolutionSkill": "溶岩ゴーレムの光技",
+      "evolution": "m173",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "溶岩ゴーレム（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m174",
+      "name": "氷のマンモス",
+      "type": "重量",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 2,
+      "base": [
+        115,
+        32,
+        14,
+        25,
+        12,
+        17
+      ],
+      "skill": "氷のマンモスの一撃",
+      "effect": "strike",
+      "evolutionSkill": "氷のマンモスの光技",
+      "evolution": "m174",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "氷のマンモス（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m175",
+      "name": "古代ロボ",
+      "type": "重量",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 3,
+      "base": [
+        114,
+        34,
+        16,
+        27,
+        14,
+        13
+      ],
+      "skill": "古代ロボの一撃",
+      "effect": "strike",
+      "evolutionSkill": "古代ロボの光技",
+      "evolution": "m175",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "古代ロボ（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m176",
+      "name": "地鳴りカバ",
+      "type": "重量",
+      "element": "water",
+      "role": "fighter",
+      "rarity": 3,
+      "base": [
+        115,
+        35,
+        17,
+        23,
+        15,
+        14
+      ],
+      "skill": "地鳴りカバの一撃",
+      "effect": "strike",
+      "evolutionSkill": "地鳴りカバの光技",
+      "evolution": "m176",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "地鳴りカバ（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m177",
+      "name": "大きなクモ",
+      "type": "重量",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 4,
+      "base": [
+        119,
+        32,
+        19,
+        25,
+        17,
+        15
+      ],
+      "skill": "大きなクモの一撃",
+      "effect": "strike",
+      "evolutionSkill": "大きなクモの光技",
+      "evolution": "m177",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "大きなクモ（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m178",
+      "name": "山のクマ",
+      "type": "重量",
+      "element": "fire",
+      "role": "fighter",
+      "rarity": 4,
+      "base": [
+        120,
+        33,
+        20,
+        26,
+        13,
+        16
+      ],
+      "skill": "山のクマの一撃",
+      "effect": "strike",
+      "evolutionSkill": "山のクマの光技",
+      "evolution": "m178",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "山のクマ（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m179",
+      "name": "雷ガメ",
+      "type": "重量",
+      "element": "light",
+      "role": "fighter",
+      "rarity": 5,
+      "base": [
+        124,
+        35,
+        17,
+        28,
+        15,
+        17
+      ],
+      "skill": "雷ガメの一撃",
+      "effect": "strike",
+      "evolutionSkill": "雷ガメの光技",
+      "evolution": "m179",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "雷ガメ（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m180",
+      "name": "砂のワーム",
+      "type": "重量",
+      "element": "dark",
+      "role": "fighter",
+      "rarity": 5,
+      "base": [
+        120,
+        36,
+        18,
+        29,
+        16,
+        13
+      ],
+      "skill": "砂のワームの一撃",
+      "effect": "strike",
+      "evolutionSkill": "砂のワームの光技",
+      "evolution": "m180",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "stomp",
+        "range": "close",
+        "attack": "slam",
+        "idle": "heavy"
+      },
+      "artBrief": "砂のワーム（重量）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m181",
+      "name": "薬草こぐま",
+      "type": "回復",
+      "element": "wood",
+      "role": "support",
+      "rarity": 1,
+      "base": [
+        104,
+        22,
+        13,
+        29,
+        20,
+        13
+      ],
+      "skill": "薬草こぐまのいやし",
+      "effect": "heal",
+      "evolutionSkill": "薬草こぐまの光技",
+      "evolution": "m181",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "薬草こぐま（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m182",
+      "name": "花のうさぎ",
+      "type": "回復",
+      "element": "wood",
+      "role": "support",
+      "rarity": 2,
+      "base": [
+        108,
+        19,
+        15,
+        31,
+        22,
+        14
+      ],
+      "skill": "花のうさぎのいやし",
+      "effect": "heal",
+      "evolutionSkill": "花のうさぎの光技",
+      "evolution": "m182",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "花のうさぎ（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m183",
+      "name": "水のカピバラ",
+      "type": "回復",
+      "element": "water",
+      "role": "support",
+      "rarity": 3,
+      "base": [
+        112,
+        21,
+        17,
+        33,
+        19,
+        15
+      ],
+      "skill": "水のカピバラのいやし",
+      "effect": "heal",
+      "evolutionSkill": "水のカピバラの光技",
+      "evolution": "m183",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "水のカピバラ（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m184",
+      "name": "やすらぎシカ",
+      "type": "回復",
+      "element": "wood",
+      "role": "support",
+      "rarity": 4,
+      "base": [
+        116,
+        23,
+        14,
+        35,
+        21,
+        16
+      ],
+      "skill": "やすらぎシカのいやし",
+      "effect": "heal",
+      "evolutionSkill": "やすらぎシカの光技",
+      "evolution": "m184",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "やすらぎシカ（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m185",
+      "name": "天使ハムスター",
+      "type": "回復",
+      "element": "light",
+      "role": "support",
+      "rarity": 5,
+      "base": [
+        115,
+        25,
+        16,
+        37,
+        23,
+        12
+      ],
+      "skill": "天使ハムスターのいやし",
+      "effect": "heal",
+      "evolutionSkill": "天使ハムスターの光技",
+      "evolution": "m185",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "pray",
+        "range": "far",
+        "attack": "heal",
+        "idle": "breathe"
+      },
+      "artBrief": "天使ハムスター（回復）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m186",
+      "name": "笛ふきリス",
+      "type": "召喚",
+      "element": "water",
+      "role": "magic",
+      "rarity": 1,
+      "base": [
+        97,
+        24,
+        12,
+        33,
+        18,
+        13
+      ],
+      "skill": "笛ふきリスの魔法",
+      "effect": "magic",
+      "evolutionSkill": "笛ふきリスの光技",
+      "evolution": "m186",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "笛ふきリス（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m187",
+      "name": "まねっこモモンガ",
+      "type": "召喚",
+      "element": "light",
+      "role": "magic",
+      "rarity": 2,
+      "base": [
+        101,
+        21,
+        14,
+        35,
+        20,
+        14
+      ],
+      "skill": "まねっこモモンガの魔法",
+      "effect": "magic",
+      "evolutionSkill": "まねっこモモンガの光技",
+      "evolution": "m187",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "まねっこモモンガ（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m188",
+      "name": "ちいさなドラゴン",
+      "type": "召喚",
+      "element": "fire",
+      "role": "magic",
+      "rarity": 3,
+      "base": [
+        105,
+        23,
+        16,
+        37,
+        17,
+        15
+      ],
+      "skill": "ちいさなドラゴンの魔法",
+      "effect": "magic",
+      "evolutionSkill": "ちいさなドラゴンの光技",
+      "evolution": "m188",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "ちいさなドラゴン（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m189",
+      "name": "こびとの召喚士",
+      "type": "召喚",
+      "element": "wood",
+      "role": "magic",
+      "rarity": 4,
+      "base": [
+        109,
+        25,
+        13,
+        39,
+        19,
+        16
+      ],
+      "skill": "こびとの召喚士の魔法",
+      "effect": "magic",
+      "evolutionSkill": "こびとの召喚士の光技",
+      "evolution": "m189",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "こびとの召喚士（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m190",
+      "name": "影のあやつり",
+      "type": "召喚",
+      "element": "dark",
+      "role": "magic",
+      "rarity": 5,
+      "base": [
+        108,
+        27,
+        15,
+        41,
+        21,
+        12
+      ],
+      "skill": "影のあやつりの魔法",
+      "effect": "magic",
+      "evolutionSkill": "影のあやつりの光技",
+      "evolution": "m190",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "summon",
+        "range": "far",
+        "attack": "summon",
+        "idle": "breathe"
+      },
+      "artBrief": "影のあやつり（召喚）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m191",
+      "name": "応援パンダ",
+      "type": "支援・特殊",
+      "element": "water",
+      "role": "support",
+      "rarity": 1,
+      "base": [
+        104,
+        22,
+        13,
+        29,
+        20,
+        13
+      ],
+      "skill": "応援パンダの応援",
+      "effect": "haste",
+      "evolutionSkill": "応援パンダの光技",
+      "evolution": "m191",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "応援パンダ（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m192",
+      "name": "ともだちイルカ",
+      "type": "支援・特殊",
+      "element": "water",
+      "role": "support",
+      "rarity": 1,
+      "base": [
+        105,
+        18,
+        14,
+        30,
+        21,
+        14
+      ],
+      "skill": "ともだちイルカの応援",
+      "effect": "weaken",
+      "evolutionSkill": "ともだちイルカの光技",
+      "evolution": "m192",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "ともだちイルカ（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m193",
+      "name": "しきるペンギン",
+      "type": "支援・特殊",
+      "element": "water",
+      "role": "support",
+      "rarity": 2,
+      "base": [
+        109,
+        20,
+        16,
+        32,
+        18,
+        15
+      ],
+      "skill": "しきるペンギンの応援",
+      "effect": "sleep",
+      "evolutionSkill": "しきるペンギンの光技",
+      "evolution": "m193",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "しきるペンギン（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m194",
+      "name": "すばやいハリネズミ",
+      "type": "支援・特殊",
+      "element": "wood",
+      "role": "support",
+      "rarity": 2,
+      "base": [
+        110,
+        21,
+        12,
+        33,
+        19,
+        16
+      ],
+      "skill": "すばやいハリネズミの応援",
+      "effect": "haste",
+      "evolutionSkill": "すばやいハリネズミの光技",
+      "evolution": "m194",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "すばやいハリネズミ（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m195",
+      "name": "迷いのランプ",
+      "type": "支援・特殊",
+      "element": "dark",
+      "role": "support",
+      "rarity": 3,
+      "base": [
+        109,
+        23,
+        14,
+        35,
+        21,
+        12
+      ],
+      "skill": "迷いのランプの応援",
+      "effect": "weaken",
+      "evolutionSkill": "迷いのランプの光技",
+      "evolution": "m195",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "迷いのランプ（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m196",
+      "name": "曇りのカエル",
+      "type": "支援・特殊",
+      "element": "water",
+      "role": "support",
+      "rarity": 3,
+      "base": [
+        110,
+        24,
+        15,
+        31,
+        22,
+        13
+      ],
+      "skill": "曇りのカエルの応援",
+      "effect": "sleep",
+      "evolutionSkill": "曇りのカエルの光技",
+      "evolution": "m196",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "曇りのカエル（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m197",
+      "name": "導きのフクロウ",
+      "type": "支援・特殊",
+      "element": "light",
+      "role": "support",
+      "rarity": 4,
+      "base": [
+        114,
+        21,
+        17,
+        33,
+        24,
+        14
+      ],
+      "skill": "導きのフクロウの応援",
+      "effect": "haste",
+      "evolutionSkill": "導きのフクロウの光技",
+      "evolution": "m197",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "導きのフクロウ（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m198",
+      "name": "時のうさぎ",
+      "type": "支援・特殊",
+      "element": "fire",
+      "role": "support",
+      "rarity": 4,
+      "base": [
+        115,
+        22,
+        18,
+        34,
+        20,
+        15
+      ],
+      "skill": "時のうさぎの応援",
+      "effect": "weaken",
+      "evolutionSkill": "時のうさぎの光技",
+      "evolution": "m198",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "時のうさぎ（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m199",
+      "name": "つながるツリー",
+      "type": "支援・特殊",
+      "element": "wood",
+      "role": "support",
+      "rarity": 5,
+      "base": [
+        119,
+        24,
+        15,
+        36,
+        22,
+        16
+      ],
+      "skill": "つながるツリーの応援",
+      "effect": "sleep",
+      "evolutionSkill": "つながるツリーの光技",
+      "evolution": "m199",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "つながるツリー（支援・特殊）",
+      "artStatus": "candidate"
+    },
+    {
+      "id": "m200",
+      "name": "星の指揮者",
+      "type": "支援・特殊",
+      "element": "light",
+      "role": "support",
+      "rarity": 5,
+      "base": [
+        115,
+        25,
+        16,
+        37,
+        23,
+        12
+      ],
+      "skill": "星の指揮者の応援",
+      "effect": "haste",
+      "evolutionSkill": "星の指揮者の光技",
+      "evolution": "m200",
+      "evolutionLevel": 6,
+      "dropStage": null,
+      "animation": {
+        "entrance": "aura",
+        "range": "far",
+        "attack": "haste",
+        "idle": "breathe"
+      },
+      "artBrief": "星の指揮者（支援・特殊）",
+      "artStatus": "candidate"
+    }
+  ]
+}

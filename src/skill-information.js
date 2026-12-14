@@ -1,8 +1,8 @@
-import {stats} from './game.js?v=0.6';
+import {stats} from './game.js?v=0.9';
 import {
   activation,skillChance,skillLevelFor,skillName,skillStrength,healAmount,isMagical,
   rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers
-} from './skill-rules.js?v=0.6';
+} from './skill-rules.js?v=0.9';
 
 const categories = {
   strike:['物理攻撃','前衛'],

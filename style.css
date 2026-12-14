@@ -488,3 +488,17 @@ button:disabled{cursor:default;color:#705562;box-shadow:none}
   .team-toolbar .actions{gap:.25rem}
   .team-toolbar .actions button{padding:.22rem .38rem;font-size:.83rem}
 }
+.draw-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;margin:1rem auto}
+.draw-grid img{width:100%;height:min(14vh,105px);object-fit:contain;display:block}
+.draw-grid button{padding:.3rem;font-size:.85rem;white-space:normal}
+.draw-star{animation:arrival .55s both;--shine:#c0dcff;--turn:0deg}
+.star-2{--shine:#5ce195;--turn:12deg}
+.star-3{--shine:#69baff;--turn:-30deg}
+.star-4{--shine:#e394fc;--turn:90deg}
+.star-5{--shine:#ffcc41;--turn:360deg}
+@keyframes arrival{from{opacity:0;transform:scale(.3) rotate(var(--turn))}70%{transform:scale(1.04);box-shadow:0 0 30px var(--shine)}to{box-shadow:inset 0 0 12px var(--shine)}}
+.reduced .draw-star{animation:none}
+.battle-effect.sigil{color:var(--effect);font-size:1.6rem;text-shadow:0 0 9px currentColor}
+dialog:has(.draw-grid){width:min(830px,95vw)}
+.draw-grid .stars{display:block}
+@media(prefers-reduced-motion:reduce){.draw-star{animation:none}}

@@ -69,6 +69,6 @@ test('18 configurable ranks, directional adjacency, and no milestone farming fro
   const snapshot={...g.materials};
   const repeated=train(g,'u1',questions[0],questions[0].answer,false,900);
   assert.equal(repeated.xp,5);assert.equal(g.studyCount,30);
-  assert.deepEqual(g.materials,snapshot);assert.equal(g.materials.ticket,2);
+  assert.deepEqual(g.materials,snapshot);assert.equal(g.materials.ticket,8);
   assert.equal(g.materials.gear,2);
 });

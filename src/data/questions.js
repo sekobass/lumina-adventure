@@ -1,4 +1,5 @@
-import { readings } from './reading.js?v=0.6';
+import {extra} from './study-v09.js?v=0.9';
+import { readings } from './reading.js?v=0.9';
 
 // Fields: unit, level, prompt, correct choice, three distractors, hint, explanation.
 const word = `加法|1|図書室に物語が38冊、図鑑が24冊。合わせて何冊？|62冊|52冊|14冊|72冊|種類がちがっても冊数を合わせる|38＋24＝62。
@@ -190,6 +191,7 @@ export const questions = [
   ...rows('calculation', calculation),
   ...rows('language', language),
   ...rows('science', science),
+  ...extra,
 ];
 export const questionsById = Object.fromEntries(questions.map((question) => [question.id, question]));
 

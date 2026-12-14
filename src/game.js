@@ -1,15 +1,21 @@
-import {skillLevelFor} from './skill-rules.js?v=0.6';
-import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.6';
-import manifest from '../lumina_assets/manifest.json?v=0.6' with {type:'json'};
-import data from './data/adventure.json?v=0.6' with {type:'json'};
-import {questionFromId} from './data/questions.js?v=0.6';
+import {skillLevelFor} from './skill-rules.js?v=0.9';
+import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.9';
+import manifest from '../lumina_assets/manifest.json?v=0.9' with {type:'json'};
+import data from './data/adventure.json?v=0.9' with {type:'json'};
+import {questionFromId} from './data/questions.js?v=0.9';
 
+import roster from '../design/v09-character-roster.json?v=0.9' with {type:'json'};
 export const saveKey = 'lumina-adventure-v1';
 export const art = path => './lumina_assets/' + path;
 export const starters = ['m001','m002','m003'];
 export const stages = data.stages;
 export const regions = Object.fromEntries(manifest.backgrounds.map(entry => [entry.id,entry]));
 export const byId = Object.fromEntries(data.monsters.map((entry,i) => [entry.id,{...manifest.characters[i],...entry}]));
+for(const entry of roster.characters){
+  const asset=manifest.characters.find(x=>x.id===entry.id);
+  byId[entry.id]={...asset,...entry};
+}
+export const canEvolve=(m,s=byId[m.species])=>!!s.evolution&&(s.evolution!==s.id||!m.evolved);
 export const items = Object.fromEntries(data.items.map((entry,i) => {
   const item={...manifest.items[i],...entry};
   if(rules.gear.includes(item.id)) Object.assign(item,{name:'修行の光・'+item.name,value:34,study:true});
@@ -185,7 +191,7 @@ export function upgrade(g,uid,type) {
   if (!m) return false;
   const species=byId[m.species];
   if (!g.materials[type]) return false;
-  if (type==='evolve' && species.evolution && m.level>=species.evolutionLevel) {
+  if (type==='evolve' && canEvolve(m) && m.level>=species.evolutionLevel) {
     m.species=species.evolution;
     m.evolved=true;
     g.seen[m.species]=true;
@@ -216,8 +222,9 @@ export function train(g,uid,q,answer,hinted,ms) {
     g.points+=3;
     if(g.version===2){
       const count=++g.studyCount;
+      if(count%5===0){g.materials.ticket++;result.reward='なかまチケット';}
       const entry=trainingMilestones[(count-1)%30+1];
-      if(entry){const [key,amount,label]=entry;g.materials[key]+=amount;result.reward=label;}
+      if(entry){const [key,amount,label]=entry;g.materials[key]+=amount;result.reward=[result.reward,label].filter(Boolean).join(' ＋ ');}
     } else {
       const count=g.history.filter(x=>x.correct).length;
       const entry=milestones[(count-1)%30+1];
@@ -230,4 +237,31 @@ export function retryQuestions(g) {
   const wrong=new Set();
   for (const h of g.history) if (h.correct) wrong.delete(h.id); else wrong.add(h.id);
   return [...wrong].map(questionFromId).filter(Boolean);
+}
+
+export function drawBatch(g,payment,count,random=Math.random){
+  if(![1,10].includes(count))return [];
+  const balance={coin:g.coins/75,ticket:g.materials.ticket,rare:g.materials.rare};
+  if(!Object.hasOwn(balance,payment)||!(balance[payment]>=count))return [];
+  const seen=new Set(Object.keys(g.seen));
+  return Array.from({length:count},()=>{
+    const id=summon(g,payment==='ticket'?'ticket':payment==='rare',random);
+    const species=g.members[id].species;
+    const fresh=!seen.has(species);
+    seen.add(species);
+    return {id,species,fresh};
+  });
+}
+
+export function studyPool(pool,history,retry=false){
+  const last=new Map(history.map((h,i)=>[h.id,i]));
+  const eligible=pool.filter(q=>!last.has(q.id)||history.length-last.get(q.id)>50);
+  if(!eligible.length){
+    const oldest=Math.min(...pool.map(q=>last.get(q.id)));
+    return pool.filter(q=>last.get(q.id)===oldest);
+  }
+  const due=eligible.filter(q=>last.has(q.id)&&!history[last.get(q.id)].correct);
+  const unseen=eligible.filter(q=>!last.has(q.id));
+  if(due.length&&(retry||history.length%5===0||!unseen.length))return due;
+  return unseen.length?unseen:eligible;
 }
