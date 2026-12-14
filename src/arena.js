@@ -5,9 +5,9 @@ import {battleLabel} from './simple-language.js?v=0.9';
 import {art,regions,power,rank} from './game.js?v=0.9';
 
 const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
-export const playbackTiming=(count,boss,{rate=.75}={})=>({
+export const playbackTiming=(count,boss,{rate=.45}={})=>({
   opening:(boss?480:230)/rate,
-  step:Math.max(88,Math.min(305,(boss?16800:15300)/Math.max(1,count)))/rate
+  step:Math.max(190,Math.min(305,(boss?16800:15300)/Math.max(1,count)))/rate
 });
 export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1,finish}) {
   const field=root.querySelector('.battlefield');
@@ -36,7 +36,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
       const img=node.querySelector('img');
       const idle=img.animate([rest,motion.idle,rest],{duration:980+motion.number%13*65,iterations:Infinity});
       idle.currentTime=i*173;
-      const enter=node.querySelector('.fighter-art').animate([motion.entry,rest],210+motion.seed%96);
+      const enter=node.querySelector('.fighter-art').animate([motion.entry,rest],350+motion.seed%160);
       enter.onfinish=()=>continuous.delete(enter);
       for(const a of [idle,enter]){a.playbackRate=initialSpeed;continuous.add(a);}
     }
@@ -169,7 +169,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     if(!paused) {
       elapsed+=delta*speed;
       if(ending){
-        if(elapsed>=650){closed=true;finish(result.won);return;}
+        if(elapsed>=1000){closed=true;finish(result.won);return;}
       } else if(index===0) {
         if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='たたかいスタート！';if(result.events[0]) windup(result.events[0]);}
       } else {
@@ -186,7 +186,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
               const seed=motions.get(key).seed;
               animate(node.querySelector('.fighter-art'),win?
                 [rest,{transform:'translateY(-'+(25+seed%42)+'px) rotate('+(seed%2?20:-20)+'deg)'},rest,{transform:'translateY(-'+(10+seed%20)+'px)'},rest]:
-                [rest,{transform:'translateY(15px) rotate(72deg)',opacity:.4}],600);
+                [rest,{transform:'translateY(15px) rotate(72deg)',opacity:.4}],950);
             }
           }else windup(next);
         }
