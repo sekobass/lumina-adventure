@@ -1,4 +1,4 @@
-import {nextXp} from './game.js?v=0.9';
+import {nextXp} from './game.js?v=0.17';
 
 export const regionNames={meadow:'草原',forest:'森',stream:'川',cave:'どうくつ',volcano:'火山',snow:'雪原',ruins:'いせき',tower:'まほうのとう'};
 export const elementLabels={fire:'ほのお',water:'水',wood:'草',light:'光',dark:'やみ'};

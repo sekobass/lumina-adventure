@@ -1,4 +1,4 @@
-import {isMagical} from './skill-rules.js?v=0.9';
+import {isMagical} from './skill-rules.js?v=0.17';
 
 // Visual themes share the existing five combat affinities.
 const colors={water:'#21a8ff',earth:'#ffa649',guard:'#71ebff',fire:'#ff5620',ice:'#70eaff',storm:'#ffdb39',wind:'#69ffd4',dark:'#bb61ff',light:'#ffe584',heal:'#62ffaf',summon:'#bb92ff'};

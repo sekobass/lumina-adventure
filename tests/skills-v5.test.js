@@ -6,9 +6,9 @@ import {skillInformation} from '../src/skill-information.js';
 import {parseSave} from '../src/storage.js';
 import {questions} from '../src/data/questions.js';
 
-test('all 200 species have complete information for base and awakened/evolved configurations',()=>{
+test('all 220 species have complete information for base and awakened/evolved configurations',()=>{
   const monsters=Object.values(byId);
-  assert.equal(monsters.length,200);
+  assert.equal(monsters.length,220);
   const counts={};
   for(const m of monsters){
     const g=newGame(),id=recruit(g,m.id,()=>.5);
@@ -32,7 +32,7 @@ test('all 200 species have complete information for base and awakened/evolved co
       }
       if(['guard','haste'].includes(m.effect)){
         assert.match(info.normal,/2行動/);
-        assert.match(info.ultimate,/3行動/);
+        assert.match(info.ultimate,m.secret?/4行動/:/3行動/);
       }
     }
     counts[m.effect]=(counts[m.effect]??0)+1;

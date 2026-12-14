@@ -36,7 +36,7 @@ test('key, objective and readiness derive from the live run and survive the v2 s
   assert(sortieIssue(g,t.id,'boss'));
   assert.equal(teamReadiness(g,'missing').label,'未編成');
 });
-test('75% playback scales every phase and gives the same battle with saved ×1, ×2 and ×4',()=>{
+test('45% playback scales every phase and gives the same battle with saved ×1, ×2 and ×4',()=>{
   const g=game();
   const start=planSortie(g,'t1','scout',1138).outcome;
   for(const speed of [1,2,4]) {
@@ -47,7 +47,7 @@ test('75% playback scales every phase and gives the same battle with saved ×1, 
   for(const count of [1,20,200])for(const boss of [false,true]){
     const old=playbackTiming(count,boss,{rate:1});
     const current=playbackTiming(count,boss);
-    for(const key of ['opening','step'])assert.equal(current[key]*.75,old[key]);
+    for(const key of ['opening','step'])assert.equal(current[key],old[key]/0.45);
   }
 });
 test('one new team per action, assigned members excluded, partial team, distinct names and cap',()=>{

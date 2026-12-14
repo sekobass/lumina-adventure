@@ -556,3 +556,35 @@ dialog:has(.roulette){width:min(690px,calc(100vw - 20px));}
 .summon-panel .actions{flex-wrap:wrap;}
 @media(max-height:520px){.roulette-card img{height:18dvh;}.roulette-card{gap:2px;}.roulette-cards{margin:5px 0;}.draw-grid img{height:9dvh;}.summon-panel .starter-art img{height:15dvh;}.summon-reveal>img{height:23dvh;}}
 @media(max-width:480px){.draw-grid{grid-template-columns:repeat(5,minmax(0,1fr));}.draw-grid button{font-size:.65rem;padding:2px;}.roulette-card .stars{font-size:.75rem;}}
+
+/* v0.17 — the star gate */
+.secret-button,.secret-toast,.secret-book,.secret-spin,.summon-reveal.star-6{
+  color:#fff0be;background:radial-gradient(ellipse at 50% 0,#603b94,transparent 68%),#181738;
+  border:2px solid #f3c675;border-radius:18px;text-align:center
+}
+.secret-button{padding:.6rem 1.6rem;box-shadow:0 3px 0 #946330,0 0 16px #ffc85e99;font-size:1.08rem}
+.secret-button:hover{color:#fff;background:#59348a}
+.secret-toast{position:fixed;inset:12px 0 auto;margin:auto;width:fit-content;max-width:92vw;padding:.8rem 1.2rem;z-index:120;pointer-events:none;font-weight:bold}
+.secret-book{margin:1.8rem auto;padding:1rem}
+.secret-book h2,.secret-spin h2,.summon-reveal.star-6 h2{color:#ffdd8e;margin:.35rem 0 .85rem}
+.secret-card{background:#ffffff10;border:1px solid #b697d3;color:white;border-radius:14px;display:grid;place-items:center;gap:.3rem;padding:.6rem .15rem;overflow-wrap:anywhere;min-width:0}
+.secret-card img,.secret-card.unknown span{height:104px;width:100%;object-fit:contain}
+.secret-card.unknown span{font-size:4rem;line-height:104px;color:#b3a6e8}
+.secret-card.waiting{background:#efdcff;color:#392050}
+.secret-card.waiting img{filter:brightness(0) opacity(.76)}
+.secret-card.found,.secret-card.found:hover{background:linear-gradient(#573477,#271f4a);border-color:#f3c675;color:white}
+.secret-card.found .stars,.star-6 .stars{color:#ffde76}
+.summon-panel:has(.secret-button) .starter-art img{height:min(15vh,122px)}
+dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:#171537;border-color:#fac678;max-height:96dvh}
+.secret-spin,.summon-reveal.star-6{padding:clamp(10px,2vh,22px);border:0}
+.secret-wheel{width:min(66vw,40vh,320px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:auto;background:radial-gradient(#fffbe5,#ffcb6c55 40%,transparent 70%)}
+.secret-orbit{position:absolute;inset:0;border:5px double #ffdf81;border-radius:50%;box-shadow:0 0 18px #ffc34277,inset 0 0 24px #ce79ff;background:repeating-conic-gradient(#fff7ba 0 2deg,transparent 2deg 15deg);mask:radial-gradient(transparent 55%,black 56%);animation:star-orbit 2s cubic-bezier(.18,.55,.25,1) both}
+.secret-wheel img{width:76%;height:76%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 7px white)}
+.secret-wheel.chosen img{filter:drop-shadow(0 0 15px #ffc856);animation:arrival .55s both}
+@keyframes star-orbit{to{transform:rotate(650deg)}}
+.reduced .secret-spin *,.reduced .star-6 *{animation:none}
+@media(prefers-reduced-motion:reduce){.secret-spin *,.star-6 *{animation:none}}
+.secret-spin button,.summon-reveal.star-6 button:not(.primary){color:#422346}
+.summon-reveal.star-6 .chapter{color:#ffe6a7}
+.secret-wheel::before,.secret-wheel::after{content:'✦';position:absolute;top:12%;left:12%;font-size:1.9rem;color:#fff3c9;text-shadow:0 0 8px #ffbc35,0 0 15px #e397ff}
+.secret-wheel::after{inset:auto 12% 12% auto}

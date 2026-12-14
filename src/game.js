@@ -1,4 +1,5 @@
-import {skillLevelFor} from './skill-rules.js?v=0.9';
+import {secrets,secretPool,migrateSecrets,recordStudy,recordItem,checkSecrets} from './secrets.js';
+import {skillLevelFor} from './skill-rules.js?v=0.17';
 import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.9';
 import manifest from '../lumina_assets/manifest.json?v=0.9' with {type:'json'};
 import data from './data/adventure.json?v=0.9' with {type:'json'};
@@ -14,6 +15,15 @@ export const byId = Object.fromEntries(data.monsters.map((entry,i) => [entry.id,
 for(const entry of roster.characters){
   const asset=manifest.characters.find(x=>x.id===entry.id);
   byId[entry.id]={...asset,...entry};
+}
+for(const m of secrets)byId[m.id]=m;
+export function drawSecret(g,random=Math.random){
+  const pool=secretPool(migrateSecrets(g,byId));
+  if(!pool.length)return null;
+  const species=pool[Math.floor(random()*pool.length)].id;
+  const id=recruit(g,species,random);
+  checkSecrets(g,byId);
+  return {id,species,fresh:true};
 }
 export const canEvolve=(m,s=byId[m.species])=>!!s.evolution&&(s.evolution!==s.id||!m.evolved);
 export const items = Object.fromEntries(data.items.map((entry,i) => {
@@ -170,7 +180,10 @@ export function summon(g,rare=false,random=Math.random) {
   const roll=random();
   const rarity=rare ? (roll<.2?5:4) : (roll<.035?5:roll<.11?4:roll<.28?3:roll<.55?2:1);
   const pool=Object.values(byId).filter(m=>m.rarity===rarity);
-  return recruit(g,pool[Math.floor(random()*pool.length)].id,random);
+  const id=recruit(g,pool[Math.floor(random()*pool.length)].id,random);
+  migrateSecrets(g,byId).secrets.draws++;
+  checkSecrets(g,byId);
+  return id;
 }
 export function availableEquipment(g,id,except=null) {
   const slot=items[id]?.slot;
@@ -201,6 +214,7 @@ export function upgrade(g,uid,type) {
     grantXp(m,50);
   } else return false;
   g.materials[type]--;
+  recordItem(g,byId);
   return true;
 }
 export function train(g,uid,q,answer,hinted,ms) {
@@ -209,7 +223,10 @@ export function train(g,uid,q,answer,hinted,ms) {
   const correct=q.answer===answer;
   const before=power(stats(byId[m.species],m));
   const repeat=g.version===2&&g.history.some(h=>h.id===q.id&&h.correct);
-  g.history.push({id:q.id,subject:q.subject,correct,hinted,ms,time:new Date().toISOString()});
+  if(!g.secrets)migrateSecrets(g,byId);
+  const h={id:q.id,subject:q.subject,uid,correct,hinted,ms,time:new Date().toISOString()};
+  g.history.push(h);
+  recordStudy(g,h,byId);
   const result={correct,levels:0,delta:0,reward:null,xp:0,repeat};
   if(correct&&repeat){
     result.xp=5;result.levels=grantXp(m,result.xp);

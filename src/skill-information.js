@@ -1,8 +1,8 @@
-import {stats} from './game.js?v=0.9';
+import {stats} from './game.js?v=0.17';
 import {
   activation,skillChance,skillLevelFor,skillName,skillStrength,healAmount,isMagical,
   rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers
-} from './skill-rules.js?v=0.9';
+} from './skill-rules.js?v=0.17';
 
 const categories = {
   strike:['物理攻撃','前衛'],
@@ -48,7 +48,7 @@ export function skillInformation(monster,member){
     info.target='生存中の味方全員（自分を含む）';
     info.effect=attribute+' ×'+factor;
     info.normal='×'+factor+'／'+buffTurns(false)+'行動';
-    info.ultimate='×'+factor+'／'+buffTurns(true)+'行動';
+    info.ultimate='×'+factor+'／'+buffTurns(true,unit)+'行動';
     info.duration='各対象の行動終了で残り回数が減る';
     info.details.push(buffNote,'スキルレベルでこの倍率・回数は変わりません。');
   }else{

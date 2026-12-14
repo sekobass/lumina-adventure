@@ -1,4 +1,5 @@
-import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.9';
+import {recordItem} from './secrets.js';
+import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.17';
 
 export const gearNames={weapon:'ぶき',armor:'守りの道具',accessory:'アクセサリー'};
 export const statNames={hp:'体力',atk:'たたく力',def:'守り',mag:'まほう',res:'まほうへの守り',spd:'すばやさ'};
@@ -30,5 +31,6 @@ export function useConsumable(g,uid,id){
   if(!item||isGear(item)||!member||member.level>=999||!(g.inventory[id]>0))return false;
   if(--g.inventory[id]===0)delete g.inventory[id];
   grantXp(member,item.value*5);
+  recordItem(g,byId);
   return true;
 }

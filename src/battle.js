@@ -1,6 +1,6 @@
 const config = {battle: {rounds: 18, step: 570, comboAttack: 0.04, comboDefense: 0.035, bossSupport: 0.015}};
-import {activation,skillChance,isUltimate,skillName,skillStrength,healAmount,isMagical,rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers,burnAmount} from './skill-rules.js?v=0.9';
-import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.9';
+import {activation,skillChance,isUltimate,skillName,skillStrength,healAmount,isMagical,rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers,burnAmount} from './skill-rules.js?v=0.17';
+import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.17';
 
 
 const advantages = { fire: 'wood', wood: 'water', water: 'fire', light: 'dark', dark: 'light' };
@@ -142,7 +142,7 @@ export function simulateBattle(allies, enemies, { seed = 1, combo = 0, boss = fa
           actor.healing += healed;
           act(actor, wounded, healed, 'heal', label, { technique, ultimate });
         } else if (technique === 'guard' || technique === 'haste') {
-          for (const friend of friends) applyStatus(friend, technique, buffTurns(ultimate), actor);
+          for (const friend of friends) applyStatus(friend, technique, buffTurns(ultimate,actor), actor);
           act(actor, actor, 0, 'buff', label, {
             technique,
             ultimate,
