@@ -1,16 +1,17 @@
-import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.9';
-import {skillInformation,skillRole} from './skill-information.js?v=0.9';
-import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.9';
+import {secrets,secretPool,recordItem} from './secrets.js';
+import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.17';
+import {skillInformation,skillRole} from './skill-information.js?v=0.17';
+import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.17';
 import {adventureRules as rules} from './data/gameplay.js?v=0.9';
-import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.9';
+import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.17';
 import {
   art,regions,byId,items,stages,starters,equipment,subjects,saveKey,newGame,teamById,
-  lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,drawBatch,studyPool,canEvolve,equip,availableEquipment,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
-} from './game.js?v=0.9';
-import {enemiesFor} from './battle.js?v=0.9';
+  lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,drawSecret,drawBatch,studyPool,canEvolve,equip,availableEquipment,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
+} from './game.js?v=0.17';
+import {enemiesFor} from './battle.js?v=0.17';
 import {questions,generateQuestion} from './data/questions.js?v=0.9';
-import {load,persist,parseSave,csv} from './storage.js?v=0.9';
-import {mountArena} from './arena.js?v=0.11';
+import {load,persist,parseSave,csv} from './storage.js?v=0.17';
+import {mountArena} from './arena.js?v=0.17';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
@@ -23,7 +24,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.16';
+const version='v0.17';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -46,6 +47,7 @@ function go(next) {
   if(next==='teams') app.querySelector('.team-scroll').scrollTop=g.teamScroll;
 }
 function render() {
+  if(page!=='battle'&&page!=='title'&&g.secrets.pending.length)queueMicrotask(announceSecrets);
   document.body.classList.toggle('reduced',g.reduced);
   if(page==='title'){app.innerHTML=title();return;}
   const views={teams,adventure,book,study,parents,inventory,summoning};
@@ -203,8 +205,66 @@ function chooseItemUser(id){
   });
   itemModal('<h2>'+escape(material?.[1]??itemName(item))+'を使う</h2>'+(options.length?options.map(([uid,m])=>'<div class="resource-choice">'+img(byId[m.species])+'<span>'+escape(byId[m.species].name)+' Lv.'+m.level+'</span><button data-action="apply-item" data-value="'+uid+'" data-item="'+id+'">使う</button></div>').join(''):'<p>使えるなかまがいないよ。</p>')+button('とじる','close'));
 }
+function announceSecrets(){
+  if(!g.secrets.pending.length||loadIssue)return;
+  const count=g.secrets.pending.length;
+  const toast=document.createElement('div');
+  toast.className='secret-toast';
+  toast.setAttribute('role','status');
+  toast.setAttribute('popover','manual');
+  toast.textContent='✦ ひみつの仲間があらわれた！'+(count>1?' ×'+count:'')+'　「仲間を呼ぶ」を見てね';
+  document.body.append(toast);
+  toast.showPopover?.();
+  g.secrets.pending=[];
+  save();
+  setTimeout(()=>toast.remove(),4200);
+}
+
+function secretBook(){
+  const rows=secrets.filter(m=>{
+    if(bookFilter==='favorite'&&!visibleOwner(m.id))return false;
+    if(bookFilter==='owned'&&!g.seen[m.id])return false;
+    return m.id.includes(bookQuery)||(g.seen[m.id]&&m.name.includes(bookQuery));
+  }).map(m=>{
+    if(g.seen[m.id])return '<button class="secret-card found" data-action="book-entry" data-value="'+m.id+'">'+img(m)+'<b>'+escape(m.name)+'</b>'+rarity(m)+'</button>';
+    if(g.secrets.open.includes(m.id))return '<button class="secret-card waiting" data-action="nav" data-value="summoning"><img class="silhouette" src="'+art(m.image)+'" alt=""><b>ひみつガチャへ</b>'+rarity(m)+'</button>';
+    return '<div class="secret-card unknown"><span aria-hidden="true">✧</span><b>？？？</b><small>'+m.id.toUpperCase()+'</small></div>';
+  });
+  return '<h2>✦ シークレット　'+secrets.filter(m=>g.seen[m.id]).length+' / 20</h2><div class="book-grid">'+rows.join('')+'</div>';
+}
+
+function secretRoulette(prize,pool){
+  const reduced=g.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const winner=byId[prize.species];
+  const dialog=modal('<section class="secret-spin"><small>✦　★ 6　✦</small><h2>ひみつガチャ</h2>'+
+    '<div class="secret-wheel"><div class="secret-orbit"></div><img alt=""></div>'+
+    '<p role="status">星の門がひらくよ！</p>'+button('結果へ','secret-skip')+'</section>');
+  const face=dialog.querySelector('img');
+  const reveal=()=>{if(dialog.open&&dialog.isConnected)acquisition(prize.id,'ひみつの仲間',true);};
+  let timer;
+  const finish=()=>{clearTimeout(timer);reveal();};
+  dialog.querySelector('button').onclick=finish;
+  dialog.oncancel=e=>{e.preventDefault();finish();};
+  let i=0;
+  function tick(){
+    if(!dialog.open||!dialog.isConnected)return;
+    if(reduced||i===15){
+      face.src=art(winner.image);
+      dialog.querySelector('.secret-wheel').classList.add('chosen');
+      dialog.querySelector('p').textContent='✦ '+winner.name+' ✦';
+      timer=setTimeout(finish,reduced?350:900);
+      return;
+    }
+    face.src=art(pool[i%pool.length].image);
+    timer=setTimeout(tick,75+Math.floor(i++**2*.8));
+  }
+  tick();
+}
+
 function summoning(){
-  return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光のひろば</span><h1>ガチャ</h1><div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('1回ガチャ（75コイン）','summon','','primary')+button('なかまチケット ×'+g.materials.ticket,'summon','ticket')+button('10連ガチャ（750コイン）','summon','coin10')+button('10回（チケット10まい）','summon','ticket10')+button('レアなかまをよぶ ×'+g.materials.rare,'summon','rare')+button('ずかんへ','nav','book')+'</div><p>1回ごとのわり合い　★1 45%　★2 27%　★3 17%　★4 7.5%　★5 3.5%<br>レアチケット　★4 80%　★5 20%<br>はじめて正かいした問題が5問ふえるたび、チケット1まい！</p></div></section>';
+  const count=secretPool(g).length;
+  const special=count?button('✦ ひみつガチャ（無料） あと'+count+'体','secret-draw','','secret-button'):'';
+  return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光のひろば</span><h1>ガチャ</h1>'+special+'<div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('1回ガチャ（75コイン）','summon','','primary')+button('なかまチケット ×'+g.materials.ticket,'summon','ticket')+button('10連ガチャ（750コイン）','summon','coin10')+button('10回（チケット10まい）','summon','ticket10')+button('レアなかまをよぶ ×'+g.materials.rare,'summon','rare')+button('ずかんへ','nav','book')+'</div><p>1回ごとのわり合い　★1 45%　★2 27%　★3 17%　★4 7.5%　★5 3.5%<br>レアチケット　★4 80%　★5 20%<br>はじめて正かいした問題が5問ふえるたび、チケット1まい！</p></div></section>';
 }
 function teamScore(t) {
   const p=lineup(g,t.id);
@@ -236,6 +296,7 @@ function teams(){
 }
 function visibleMonsters(){
   return Object.values(byId).filter(m=>{
+    if(m.secret)return false;
     if(bookFilter==='owned'&&!g.seen[m.id]) return false;
     if(bookFilter==='favorite'&&!memberEntries().some(([,s])=>s.species===m.id&&s.favorite)) return false;
     return m.name.includes(bookQuery)||m.id.includes(bookQuery);
@@ -251,7 +312,7 @@ function bookRows(){
   }).join('');
 }
 function book(){
-  return '<section class="screen paper"><div class="screen-heading"><div><span class="chapter">'+Object.keys(g.seen).length+' / 200</span><h1>ずかん</h1></div><div class="actions">'+button('なかまをよぶ · コイン75','summon','','primary')+(g.materials.rare?button('レアなかまチケット ×'+g.materials.rare,'summon','rare'):'')+'</div></div><div class="filters"><input id="book-search" aria-label="ずかんでさがす" placeholder="名前・番号でさがす" value="'+escape(bookQuery)+'"><select id="book-filter" aria-label="ずかんでえらぶ">'+[['all','全部'],['owned','見つけた'],['favorite','お気に入り']].map(([v,l])=>option(l,v,bookFilter===v)).join('')+'</select></div><div class="book-grid">'+bookRows()+'</div></section>';
+  return '<section class="screen paper"><div class="screen-heading"><div><span class="chapter">'+Object.keys(g.seen).filter(id=>!byId[id].secret).length+' / 200</span><h1>ずかん</h1></div><div class="actions">'+button('なかまをよぶ · コイン75','summon','','primary')+(g.materials.rare?button('レアなかまチケット ×'+g.materials.rare,'summon','rare'):'')+'</div></div><div class="filters"><input id="book-search" aria-label="ずかんでさがす" placeholder="名前・番号でさがす" value="'+escape(bookQuery)+'"><select id="book-filter" aria-label="ずかんでえらぶ">'+[['all','全部'],['owned','見つけた'],['favorite','お気に入り']].map(([v,l])=>option(l,v,bookFilter===v)).join('')+'</select></div><div class="book-grid">'+bookRows()+'</div><section class="secret-book">'+secretBook()+'</section></section>';
 }
 function radar(s){
   const values=[s.hp/2,s.atk*1.8,s.def*2.6,s.mag*1.8,s.spd*2.4];
@@ -342,7 +403,7 @@ function roulette(batch,payment){
   const run=()=>{
     if(finished||!dialog.isConnected||!dialog.open)return;
     const actual=batch[index], winner=byId[actual.species];
-    const pool=Object.values(byId).filter(m=>m.id!==winner.id&&(payment!=='rare'||m.rarity>=4));
+    const pool=Object.values(byId).filter(m=>!m.secret&&m.id!==winner.id&&(payment!=='rare'||m.rarity>=4));
     const a=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
     const b=pool[Math.floor(Math.random()*pool.length)];
     const candidates=[a,b];const winningIndex=Math.floor(Math.random()*3);
@@ -372,7 +433,7 @@ function roulette(batch,payment){
 function acquisition(id,source='なかまをよぶ',fresh=false) {
   const m=byId[g.members[id].species];
   uid=id;
-  modal('<div class="reveal summon-reveal draw-star star-'+m.rarity+' '+(m.rarity>=4?'rare':'')+'"><span class="chapter">'+(m.rarity>=4?'きらきらの光！':source)+'</span>'+img(m)+'<h2>'+(fresh?'NEW　':'')+escape(m.name)+'</h2>'+rarity(m)+'<p>なかまになった！</p><div class="actions">'+button('なかまを見る','status',id,'primary')+button('ずかんへ','nav','book')+'</div></div>');
+  modal('<div class="reveal summon-reveal draw-star star-'+m.rarity+' '+(m.rarity>=4?'rare':'')+'"><span class="chapter">'+(m.secret?'✦ ひみつの仲間 ✦':m.rarity>=4?'きらきらの光！':source)+'</span>'+img(m)+'<h2>'+(fresh?'NEW　':'')+escape(m.name)+'</h2>'+rarity(m)+'<p>なかまになった！</p><div class="actions">'+button('なかまを見る','status',id,'primary')+button('ずかんへ','nav','book')+'</div></div>');
 }
 function modal(html) {
   const previous=app.querySelector('dialog');
@@ -432,7 +493,7 @@ function fight(teamId=g.active,target=null){
     arena?.stop();arena=null;
     app.querySelector('.battle-playback').textContent='たたかい終わり';
     for(const control of app.querySelectorAll('.battle-controls button'))control.disabled=true;
-    showResults();
+    showResults();announceSecrets();
   };
   function showResults(){
     const m=r.recruit?byId[g.members[r.recruit].species]:null;
@@ -567,8 +628,16 @@ app.addEventListener('click',event=>{
   else if(action==='book-entry'){
     const b=byId[value];
     const owned=visibleOwner(value);
-    if(owned)openStatus(owned,visibleMonsters().map(m=>visibleOwner(m.id)));
+    if(owned)openStatus(owned,(b.secret?secrets:visibleMonsters()).map(m=>visibleOwner(m.id)));
     else modal('<div class="reveal"><h2>'+escape(g.seen[value]?b.name:'まだ会っていないなかま')+'</h2>'+img(b,g.seen[value]?'':'silhouette')+rarity(b)+'<p>'+(b.dropStage?'ぼうけん '+b.dropStage+' でゲット・なかまをよぶ':starters.includes(b.id)?'はじめのなかま・なかまをよぶ':'なかまをよぶ')+'</p>'+button('とじる','close','','primary')+'</div>');
+  } else if(action==='secret-draw'){
+    const pool=secretPool(g);
+    if(!pool.length||app.querySelector('dialog'))return;
+    const next=structuredClone(g);
+    const prize=drawSecret(next);
+    try{persist(next);}catch{return say('セーブできないよ。もう一度ためしてね。');}
+    g=next;bookQuery='';bookFilter='all';render();
+    secretRoulette(prize,pool);
   } else if(action==='summon'){
     const batch=drawBatch(g,value?.replace('10','')||'coin',value?.endsWith('10')?10:1);
     if(!batch.length)return say('コインかチケットがたりないよ。');
@@ -605,7 +674,7 @@ app.addEventListener('click',event=>{
     if(!g.materials.gear){say('学習でそうびチケットをゲット！');return;}
     const choices=rules.gear.map(id=>items[id]);
     const item=choices.find(x=>!g.inventory[x.id])??choices[0];
-    g.materials.gear--;g.inventory[item.id]=(g.inventory[item.id]??0)+1;save();render();
+    g.materials.gear--;recordItem(g,byId);g.inventory[item.id]=(g.inventory[item.id]??0)+1;save();render();
     itemModal(lootCards([item.id])+'<div class="actions">'+button('あとで','close')+'</div>');
   } else if(action==='upgrade'){
     const old=byId[m.species];
@@ -642,7 +711,7 @@ app.addEventListener('input',event=>{
   if(id==='team-search'){
     teamQuery=value;const list=app.querySelector('.team-scroll');list.innerHTML=teamRows();list.scrollTop=0;
   }
-  if(id==='book-search'){bookQuery=value;app.querySelector('.book-grid').innerHTML=bookRows();}
+  if(id==='book-search'){bookQuery=value;app.querySelector('.book-grid').innerHTML=bookRows();app.querySelector('.secret-book').innerHTML=secretBook();}
 });
 app.addEventListener('change',async event=>{
   const el=event.target,{id,value}=el;

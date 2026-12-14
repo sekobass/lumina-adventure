@@ -1,6 +1,7 @@
+import {migrateSecrets,recordFight,checkSecrets} from './secrets.js';
 import {adventureRules as rules} from './data/gameplay.js?v=0.9';
-import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.9';
-import {enemiesFor,simulateBattle} from './battle.js?v=0.9';
+import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.17';
+import {enemiesFor,simulateBattle} from './battle.js?v=0.17';
 
 export const encounterIds = ['scout','elite','boss'];
 export const encounterNames = {scout:'通常敵',elite:'強敵',boss:'守護者'};
@@ -13,7 +14,7 @@ export function prepareExpedition(g) {
   g.rewards??={};
   g.materials.ticket??=0;
   g.studyCount??=new Set(g.history.filter(h=>h.correct).map(h=>h.id)).size;
-  return g;
+  return migrateSecrets(g,byId);
 }
 export const turnLimit = floor => floor<=rules.earlyLast?rules.earlyTurns:rules.turns;
 export function beginExpedition(g,floor=g.frontier) {
@@ -138,6 +139,7 @@ export function commitSortie(g,plan,random=Math.random) {
     }
   }
   const reward={key:outcome.won&&id!=='boss'&&!hasKey(run),won:outcome.won,xp:0,gold:0,recruit:null,gear:null,loot:[],cleared:false,levels:0};
+  recordFight(g,plan,byId);
   if(!outcome.won) return reward;
   run.wins.push(id);
   const key=stage.number+'-'+id;
@@ -168,6 +170,7 @@ export function commitSortie(g,plan,random=Math.random) {
       if(stage.number%10===0)g.materials.awaken++;
     }
     g.wins++;
+    checkSecrets(g,byId);
   }
   run.combo=Math.min(rules.comboCap,run.combo+allies.filter(u=>u.hpRatio>0).length);
   if(id==='boss'){

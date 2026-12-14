@@ -1,6 +1,7 @@
-import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js?v=0.9';
+import {validSecrets} from './secrets.js';
+import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js?v=0.17';
 
-import {prepareExpedition, encounterIds, turnLimit} from './expedition.js?v=0.9';
+import {prepareExpedition, encounterIds, turnLimit} from './expedition.js?v=0.17';
 
 const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -58,6 +59,7 @@ export function parseSave(json) {
       assert((r.remaining===0)===(r.phase==='timeout')&&(r.phase==='clear')===r.wins.includes('boss'));
     }
   }
+  if(g.secrets!==undefined)assert(validSecrets(g.secrets));
   return g;
 }
 export function load() {
