@@ -5,7 +5,7 @@ import {adventureRules as rules} from './data/gameplay.js?v=0.9';
 import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.9';
 import {
   art,regions,byId,items,stages,starters,equipment,subjects,saveKey,newGame,teamById,
-  lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,drawBatch,studyPool,canEvolve,equip,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
+  lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,drawBatch,studyPool,canEvolve,equip,availableEquipment,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
 } from './game.js?v=0.9';
 import {enemiesFor} from './battle.js?v=0.9';
 import {questions,generateQuestion} from './data/questions.js?v=0.9';
@@ -23,7 +23,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.11';
+const version='v0.12';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -157,13 +157,25 @@ function itemModal(html,restore=null){
   dialog.returnFromEquipment=restore;
   if(restore)dialog.addEventListener('close',restore,{once:true});
 }
+function equipmentState(id){
+  const item=items[id],total=g.inventory[id]??0;
+  const users=memberEntries().filter(([,m])=>m.gear[item.slot]===id);
+  return {total,users,free:availableEquipment(g,id),candidates:equipmentCandidates(g,id)};
+}
+function equipmentStateText(state){return '持っている数 '+state.total+'　使用中 '+state.users.length+'　空き '+Math.max(0,state.free);}
+function equipmentEmptyText(state){
+  if(!state.total)return 'このアイテムはまだ持っていないよ。';
+  if(state.free<=0)return 'すべての '+ 'アイテムを仲間が使っているよ。';
+  if(state.users.length===memberEntries().length)return '全員がこのそうびを使っているよ。';
+  return '今は新しくつけられる仲間がいないよ。';
+}
 function pickEquipment(id,restore){
   const item=items[id];
   if(!isGear(item))return;
   itemFlow={id,restore};
-  const candidates=equipmentCandidates(g,id);
-  const rows=candidates.map((c,index)=>'<article class="equip-candidate panel">'+img(c.species)+'<div><b>'+escape(c.species.name)+'</b> Lv.'+c.member.level+' '+(index===0&&c.gain>0?'<small class="recommend">おすすめ</small>':'')+'<p>いまのそうび '+escape(c.current?itemName(c.current):'なし')+'</p><p>'+rankTag(c.from)+' → '+rankTag(c.to)+'　強さ '+(c.gain>0?'+':'')+c.gain+'</p>'+equipmentDeltas(c)+'</div>'+button('比べる','item-compare',c.uid)+'</article>').join('');
-  itemModal('<div class="screen-heading"><h2>だれにつける？</h2>'+button('もどる','close')+'</div><p>'+escape(itemName(item))+' · '+gearNames[item.slot]+' · '+itemEffect(item)+'</p>'+(rows||'<p>そうびできるなかまがいないよ。なかまのページでそうびを外せるよ。</p>'),restore);
+  const state=equipmentState(id);
+  const rows=state.candidates.map((c,index)=>'<article class="equip-candidate panel">'+img(c.species)+'<div><b>'+escape(c.species.name)+'</b> Lv.'+c.member.level+' '+(index===0&&c.gain>0?'<small class="recommend">おすすめ</small>':'')+'<p>いまのそうび '+escape(c.current?itemName(c.current):'なし')+'</p><p>'+rankTag(c.from)+' → '+rankTag(c.to)+'　強さ '+(c.gain>0?'+':'')+c.gain+'</p>'+equipmentDeltas(c)+'</div>'+button('比べる','item-compare',c.uid)+'</article>').join('');
+  itemModal('<div class="screen-heading"><h2>だれにつける？</h2>'+button('もどる','close')+'</div><p>'+escape(itemName(item))+' · '+gearNames[item.slot]+' · '+itemEffect(item)+'</p>'+'<p>'+equipmentStateText(state)+'</p>'+(rows||'<p>'+equipmentEmptyText(state)+'</p>')+(state.users.length?'<h3>すでに使っている仲間</h3>'+state.users.map(([uid,m])=>'<div class="resource-choice">'+img(byId[m.species])+'<span>'+escape(byId[m.species].name)+' Lv.'+m.level+'（そうび中）</span>'+button('外す','item-remove',uid)+'</div>').join(''):'')+'<div class="actions">'+button('あとで','close')+'</div>',restore);
 }
 function compareEquipment(uid){
   if(!itemFlow)return;
@@ -176,9 +188,9 @@ function compareEquipment(uid){
 function lootCards(ids){
   const cards=ids.map(id=>{
     const item=items[id];
-    return '<article class="loot-card panel">'+img(item)+'<div><b>'+escape(itemName(item))+'</b><small>レア '+item.rank+' · '+(gearNames[item.slot]??'使うもの')+'</small><p>'+itemEffect(item)+'</p>'+(isGear(item)?button('そうびする','item-pick',id):'')+'</div></article>';
+    return '<article class="loot-card panel">'+img(item)+'<div><b>'+escape(itemName(item))+'</b><small>レア '+item.rank+' · '+(gearNames[item.slot]??'使うもの')+'</small><p>'+itemEffect(item)+'</p>'+(isGear(item)?'<p>'+equipmentStateText(equipmentState(id))+'</p>'+button(equipmentCandidates(g,id).length?'そうびする':'そうびの確認','item-pick',id):'')+'</div></article>';
   });
-  return '<section class="loot-list"><h2>アイテムゲット！</h2>'+(ids.some(id=>isGear(items[id]))?'<p>アイテムをつける？</p>':'')+cards.join('')+'</section>';
+  return '<section class="loot-list"><h2>アイテムゲット！</h2>'+(ids.some(id=>isGear(items[id]))?'<p>手に入れたそうびを確認しよう。</p>':'')+cards.join('')+'</section>';
 }
 function chooseItemUser(id){
   const material=materialsForUse.find(([key])=>key===id);
@@ -509,6 +521,12 @@ app.addEventListener('click',event=>{
     const dialog=node.closest('dialog');
     const restore=dialog?.returnFromEquipment??null;
     pickEquipment(value,restore);
+  } else if(action==='item-remove'){
+    const flow=itemFlow,item=items[flow?.id];
+    if(!item||g.members[value]?.gear[item.slot]!==flow.id)return;
+    if(!confirm(byId[g.members[value].species].name+'からそうびを外す？'))return;
+    if(!equip(g,value,item.slot,null))return;
+    save();pickEquipment(flow.id,flow.restore);
   } else if(action==='item-compare'){
     compareEquipment(value);
   } else if(action==='item-equip'){
