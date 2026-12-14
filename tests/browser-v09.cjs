@@ -15,13 +15,15 @@ const assert=require('node:assert/strict');
   const old=newGame();old.started=true;old.coins=825;
   train(old,'u1',questions[0],questions[0].answer,false,1000);
   await p.goto(process.env.LUMINA_URL||'http://127.0.0.1:4178/');
-  assert.equal(await p.locator('.version').innerText(),'v0.14');
+  assert.equal(await p.locator('.version').innerText(),'v0.15');
   await p.evaluate(([k,g])=>localStorage.setItem(k,JSON.stringify(g)),[saveKey,old]);
   await p.reload();await act('start');
   assert.deepEqual((await saved()).history,old.history);
   await act('nav','summoning');
   await act('summon','coin10');
   assert.equal(await p.locator('.roulette-card').count(),3);
+  assert.ok(await p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+  assert.ok(await p.locator('.roulette-cards').evaluate(d=>{const r=d.getBoundingClientRect(),p=d.closest('dialog').getBoundingClientRect();return r.left>=p.left&&r.right<=p.right;}));
   await act('roulette-skip');
   assert.equal(await p.locator('.draw-grid button').count(),10);
   assert.match(await p.locator('dialog').innerText(),/NEW/);
@@ -48,7 +50,7 @@ const assert=require('node:assert/strict');
   await p.waitForTimeout(40);
   await act('skip');await p.locator('dialog').waitFor();
   assert.deepEqual(errors,[]);
-  console.log('v0.14 Chromium passed at 1280x720');
+  console.log('v0.15 Chromium passed at 1280x720');
  }catch(e){console.error(errors,(await p.locator('body').innerText()).slice(0,250));throw e;}
  finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
