@@ -1,6 +1,7 @@
-import {battleLabel} from './simple-language.js?v=0.7';
+import {profile} from './motion.js';
+import {battleLabel} from './simple-language.js?v=0.9';
 // Uses the tower battle's event snapshots and windup → impact → recovery model.
-import {art,regions,power,rank} from './game.js?v=0.6';
+import {art,regions,power,rank} from './game.js?v=0.9';
 
 const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
 export const playbackTiming=(count,boss,{rate=.75}={})=>({
@@ -11,7 +12,9 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
   const field=root.querySelector('.battlefield');
   const message=root.querySelector('.battle-message');
   field.style.backgroundImage='url("'+art(regions[stage.region].image)+'")';
-  const positions=new Map();
+  const positions=new Map(),motions=new Map(),continuous=new Set();
+  const rest={transform:'none'};
+  let ending=false;
   for(const [i,unit] of units.entries()) {
     const side=Number(unit.key[0]);
     const row=unit.slot%3;
@@ -24,7 +27,16 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     node.innerHTML='<div class="fighter-label"><b></b><progress></progress></div><div class="fighter-art"><img alt=""></div>';
     node.querySelector('b').textContent=unit.name+' Lv.'+unit.level+' '+rank(power(unit.stats));
     node.querySelector('img').src=art(unit.image);
-    node.querySelector('.fighter-art').style.animationDelay=(-i*.23)+'s';
+    const motion=profile(unit);
+    motions.set(unit.key,motion);
+    node.querySelector('.fighter-art').style.animation='none';
+    if(!reduced){
+      const img=node.querySelector('img');
+      const idle=img.animate([rest,motion.idle,rest],{duration:980+motion.number%13*65,iterations:Infinity});
+      idle.currentTime=i*173;
+      const enter=node.querySelector('.fighter-art').animate([motion.entry,rest],280);
+      for(const a of [idle,enter]){a.playbackRate=initialSpeed;continuous.add(a);}
+    }
     field.append(node);
     positions.set(unit.key,node);
   }
@@ -60,10 +72,26 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
   function windup(e) {
     const actor=positions.get(e.actor),target=positions.get(e.target);
     if(e.ultimate) {message.textContent=battleLabel(e.label);field.classList.add('ultimate-glow');}
-    if(reduced || e.kind==='status'||e.kind==='buff') return;
+    if(reduced || e.kind==='status') return;
+    const m=motions.get(e.actor);
+    animate(actor.querySelector('.fighter-art'),[rest,{...m.ready,offset:.22},{...m.attack,offset:.48},rest],duration);
+    if(e.ultimate||m.type==='召喚'||e.kind==='buff'){
+      const p=center(target);
+      const spiral=m.number%2;
+      for(let i=0;i<8;i++){
+        const angle=Math.PI*i/4;
+        const spark=effect('sigil',p,tones[e.element],m.glyph);
+        const point=(r,a)=>({transform:'translate('+r*Math.cos(a)+'px,'+r*Math.sin(a)+'px)'});
+        animate(spark,[{...point(spiral?80:0,angle),opacity:0},
+          {...point(44,angle+spiral),opacity:1},{...point(spiral?0:85,angle+spiral*2),opacity:0}],duration);
+      }
+    }
+    if(e.kind==='buff')return;
     const from=center(actor),to=center(target);
-    if(e.ranged || e.kind==='heal') {
+    if(e.ranged || e.kind==='heal'||['射撃','召喚','魔法'].includes(m.type)) {
       const orb=effect('projectile',from,tones[e.element]);
+      if(m.type==='射撃'){orb.style.width='42px';orb.style.height='5px';}
+      if(m.type==='召喚')orb.textContent='♞';
       animate(orb,[{transform:'translate(0,0) scale(.55)'},{transform:'translate('+(to.x-from.x)*.55+'px,'+((to.y-from.y)*.55-24)+'px) scale(1.15)',offset:.55},{transform:'translate('+(to.x-from.x)+'px,'+(to.y-from.y)+'px) scale(.6)'}],duration*.48);
     } else {
       const dx=(to.x-from.x)*.84,dy=to.y-from.y;
@@ -74,6 +102,10 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
   function land(e) {
     const target=positions.get(e.target),p=center(target),healing=e.kind==='heal';
     state(e.state);
+    if(!reduced&&e.guarded){
+      const back=e.target.startsWith('1')?34:-34;
+      animate(target.querySelector('img'),[rest,{transform:'translate('+back+'px,-18px)'},rest],duration*.5);
+    }
     const entry=document.createElement('li');
     entry.textContent=battleLabel(e.label)+(e.amount?' '+e.amount:'');
     root.querySelector('.battle-log ol').prepend(entry);
@@ -103,7 +135,9 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     const delta=Math.min(60,now-last);last=now;
     if(!paused) {
       elapsed+=delta*speed;
-      if(index===0) {
+      if(ending){
+        if(elapsed>=650){closed=true;finish(result.won);return;}
+      } else if(index===0) {
         if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='たたかいスタート！';if(result.events[0]) windup(result.events[0]);}
       } else {
         const event=result.events[index-1];
@@ -111,8 +145,16 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
         if(!event||elapsed>=duration) {
           clean();index++;elapsed-=duration;impact=false;
           const next=result.events[index-1];
-          if(!next) {closed=true;finish(result.won);return;}
-          windup(next);
+          if(!next) {
+            if(reduced){closed=true;finish(result.won);return;}
+            ending=true;elapsed=0;
+            for(const [key,node] of positions){
+              const win=(key[0]==='0')===result.won&&!node.classList.contains('knocked-out');
+              animate(node.querySelector('.fighter-art'),win?
+                [rest,{transform:'translateY(-25px) rotate(10deg)'},rest,{transform:'translateY(-14px)'},rest]:
+                [rest,{transform:'translateY(15px) rotate(72deg)',opacity:.4}],600);
+            }
+          }else windup(next);
         }
       }
     }
@@ -122,8 +164,8 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
   if(stage.boss) field.classList.add('boss-field');
   frame=requestAnimationFrame(loop);
   return {
-    speed(value){speed=value;for(const a of animations) a.updatePlaybackRate(value);},
-    pause(){paused=!paused;field.classList.toggle('paused',paused);for(const a of animations) paused?a.pause():a.play();return paused;},
-    stop(){closed=true;cancelAnimationFrame(frame);clean();}
+    speed(value){speed=value;for(const a of [...animations,...continuous]) a.updatePlaybackRate(value);},
+    pause(){paused=!paused;field.classList.toggle('paused',paused);for(const a of [...animations,...continuous]) paused?a.pause():a.play();return paused;},
+    stop(){closed=true;cancelAnimationFrame(frame);clean();for(const a of continuous)a.cancel();}
   };
 }

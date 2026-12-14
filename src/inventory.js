@@ -1,4 +1,4 @@
-import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.6';
+import {availableEquipment,byId,equipment,items,power,rank,stats,grantXp} from './game.js?v=0.9';
 
 export const gearNames={weapon:'ぶき',armor:'守りの道具',accessory:'アクセサリー'};
 export const statNames={hp:'体力',atk:'たたく力',def:'守り',mag:'まほう',res:'まほうへの守り',spd:'すばやさ'};
