@@ -88,11 +88,12 @@ test('usual and rare draws exclude secrets; ownership and 30 draws unlock indepe
  times(17,()=>recruit(g,'m001'));checkSecrets(g,byId);
  assert(has(g,214));
 });
-test('free pool cannot repeat; tenth distinct secret and best streak unlock the jellyfish',()=>{
+test('ticket pool cannot repeat; tenth distinct secret and best streak unlock the jellyfish',()=>{
  const g=migrate(times(20,()=>lesson(1)));
  g.secrets.open=secrets.slice(0,10).map(m=>m.id);
  g.secrets.pending=[];
  const wallet=JSON.stringify([g.coins,g.materials]);
+ g.secrets.tickets=12;
  const draws=times(9,()=>drawSecret(g,()=>0));
  assert(!has(g,213));
  draws.push(drawSecret(g,()=>0));
@@ -106,6 +107,7 @@ test('free pool cannot repeat; tenth distinct secret and best streak unlock the 
 });
 test('obtained boss can join, equip, train and fight after a reload',()=>{
  let g=migrate(times(10,()=>lesson(1)));
+ g.secrets.tickets=1;
  const {id}=drawSecret(g);
  assert(setSlot(g,'t1',3,id));
  assert(equip(g,id,'weapon','i001'));
@@ -116,4 +118,20 @@ test('obtained boss can join, equip, train and fight after a reload',()=>{
  assert(plan.allies.some(u=>u.secret&&u.uid===id));
  assert(commitSortie(g,plan));
  assert.equal(g.secrets.wins,Number(plan.outcome.won));
+});
+
+test('secret tickets require five new correct answers after unlocking, persist, and are consumed',()=>{
+ let g=migrate(times(10,()=>lesson(1)));
+ assert.equal(g.secrets.tickets,0);assert.equal(drawSecret(g),null);
+ const qs=questions.filter(q=>q.id!=='test').slice(0,5);
+ for(const q of qs.slice(0,4))train(g,'u1',q,q.answer,false,80);
+ assert.equal(g.secrets.ticketProgress,4);assert.equal(drawSecret(g),null);
+ train(g,'u1',qs[0],qs[0].answer,false,80);
+ assert.equal(g.secrets.ticketProgress,4);
+ train(g,'u1',qs[4],'wrong',false,80);
+ assert.equal(g.secrets.ticketProgress,4);
+ assert(train(g,'u1',qs[4],qs[4].answer,false,80).secretTicket);
+ g=prepareExpedition(parseSave(JSON.stringify(g)));
+ assert.equal(g.secrets.tickets,1);assert.equal(g.secrets.ticketProgress,0);
+ assert(drawSecret(g));assert.equal(g.secrets.tickets,0);assert.equal(drawSecret(g),null);
 });

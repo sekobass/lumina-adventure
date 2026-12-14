@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
   const old=newGame();old.started=true;old.coins=825;
   train(old,'u1',questions[0],questions[0].answer,false,1000);
   await p.goto(process.env.LUMINA_URL||'http://127.0.0.1:4178/');
-  assert.equal(await p.locator('.version').innerText(),'v0.17');
+  assert.equal(await p.locator('.version').innerText(),'v0.18');
   await p.evaluate(([k,g])=>localStorage.setItem(k,JSON.stringify(g)),[saveKey,old]);
   await p.reload();await act('start');
   assert.deepEqual((await saved()).history,old.history);
@@ -50,7 +50,7 @@ const assert=require('node:assert/strict');
   await p.waitForTimeout(40);
   await act('skip');await p.locator('dialog').waitFor();
   assert.deepEqual(errors,[]);
-  console.log('v0.17 Chromium passed at 1280x720');
+  console.log('v0.18 Chromium passed at 1280x720');
  }catch(e){console.error(errors,(await p.locator('body').innerText()).slice(0,250));throw e;}
  finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

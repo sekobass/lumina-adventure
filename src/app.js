@@ -24,7 +24,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.17';
+const version='v0.18';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -263,7 +263,8 @@ function secretRoulette(prize,pool){
 
 function summoning(){
   const count=secretPool(g).length;
-  const special=count?button('✦ ひみつガチャ（無料） あと'+count+'体','secret-draw','','secret-button'):'';
+  const tickets=g.secrets.tickets,progress=g.secrets.ticketProgress;
+  const special=count?'<section class="secret-ticket-panel"><b>✦ ひみつガチャ券 '+tickets+'枚　あと'+count+'体</b><p>新しい問題に5問正解で1枚！　'+progress+'/5問</p><progress value="'+progress+'" max="5"></progress><div class="actions">'+(tickets?button('✦ ひみつガチャ（1枚）','secret-draw','','secret-button'):'<button class="secret-button" disabled>ひみつガチャ（券が必要）</button>')+button('学習へ','nav','study')+'</div></section>':'';
   return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光のひろば</span><h1>ガチャ</h1>'+special+'<div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('1回ガチャ（75コイン）','summon','','primary')+button('なかまチケット ×'+g.materials.ticket,'summon','ticket')+button('10連ガチャ（750コイン）','summon','coin10')+button('10回（チケット10まい）','summon','ticket10')+button('レアなかまをよぶ ×'+g.materials.rare,'summon','rare')+button('ずかんへ','nav','book')+'</div><p>1回ごとのわり合い　★1 45%　★2 27%　★3 17%　★4 7.5%　★5 3.5%<br>レアチケット　★4 80%　★5 20%<br>はじめて正かいした問題が5問ふえるたび、チケット1まい！</p></div></section>';
 }
 function teamScore(t) {
@@ -519,6 +520,7 @@ function answer(value) {
   const after=rank(power(stats(byId[member().species],member())));
   if(before!==after)feedback.promotion=before+' → '+after;
   save();render();
+  if(feedback.secretTicket)say('ひみつガチャ券を1枚ゲット！');
 }
 // Prevent casual copying of study material, but leave answer inputs and accessibility intact.
 const protectedStudy=node=>node instanceof Element&&node.closest('.question-body')&&!node.closest('input,textarea,select,[contenteditable="true"]');
@@ -632,9 +634,10 @@ app.addEventListener('click',event=>{
     else modal('<div class="reveal"><h2>'+escape(g.seen[value]?b.name:'まだ会っていないなかま')+'</h2>'+img(b,g.seen[value]?'':'silhouette')+rarity(b)+'<p>'+(b.dropStage?'ぼうけん '+b.dropStage+' でゲット・なかまをよぶ':starters.includes(b.id)?'はじめのなかま・なかまをよぶ':'なかまをよぶ')+'</p>'+button('とじる','close','','primary')+'</div>');
   } else if(action==='secret-draw'){
     const pool=secretPool(g);
-    if(!pool.length||app.querySelector('dialog'))return;
+    if(!pool.length||g.secrets.tickets<1||app.querySelector('dialog'))return;
     const next=structuredClone(g);
     const prize=drawSecret(next);
+    if(!prize)return;
     try{persist(next);}catch{return say('セーブできないよ。もう一度ためしてね。');}
     g=next;bookQuery='';bookFilter='all';render();
     secretRoulette(prize,pool);

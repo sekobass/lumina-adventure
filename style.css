@@ -588,3 +588,5 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
 .summon-reveal.star-6 .chapter{color:#ffe6a7}
 .secret-wheel::before,.secret-wheel::after{content:'✦';position:absolute;top:12%;left:12%;font-size:1.9rem;color:#fff3c9;text-shadow:0 0 8px #ffbc35,0 0 15px #e397ff}
 .secret-wheel::after{inset:auto 12% 12% auto}
+
+.secret-ticket-panel{margin:.35rem auto;padding:.35rem .6rem;border:2px solid #d5ac55;border-radius:12px;background:#fff5d8;color:#503b25}.secret-ticket-panel p{margin:.2rem 0}.secret-ticket-panel progress{width:min(100%,260px);height:12px}.secret-ticket-panel .actions{margin:.25rem 0;justify-content:center}.secret-ticket-panel button:disabled{opacity:.6;cursor:not-allowed}
