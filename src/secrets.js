@@ -60,7 +60,7 @@ function study(s,h){
 
 const fields='same bestSame streak daily clean days bestDays best bestDaily noHint reading math evening morning wins bosses items dry healer draws'.split(' ');
 export function validSecrets(s){
-  return s&&fields.every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)&&
+  return s&&(s.tickets===undefined||Number.isSafeInteger(s.tickets)&&s.tickets>=0)&&(s.ticketProgress===undefined||Number.isSafeInteger(s.ticketProgress)&&s.ticketProgress>=0&&s.ticketProgress<5)&&fields.every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)&&
     (s.day===null||Number.isSafeInteger(s.day))&&typeof s.partner==='string'&&typeof s.direct==='boolean'&&
     [s.open,s.pending].every(list=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(id=>secrets.some(m=>m.id===id)))&&
     s.pending.every(id=>s.open.includes(id));
@@ -71,6 +71,8 @@ export function migrateSecrets(g,byId){
       wins:g.wins,bosses:Math.max(g.cleared||0,Object.keys(g.rewards||{}).filter(k=>k.endsWith('-boss')).length)};
     for(const h of g.history)study(s,h);
   }
+  g.secrets.tickets??=0;
+  g.secrets.ticketProgress??=0;
   checkSecrets(g,byId);
   return g;
 }
@@ -92,9 +94,13 @@ export function checkSecrets(g,byId){
     }
   });
 }
-export function recordStudy(g,h,byId){
-  study(g.secrets,h);
+export function recordStudy(g,h,byId,repeat=false){
+  const s=g.secrets;
+  const eligible=secretPool(g).length>s.tickets;
+  study(s,h);
   checkSecrets(g,byId);
+  if(eligible&&h.correct&&!repeat&&++s.ticketProgress===5){s.ticketProgress=0;s.tickets++;return true;}
+  return false;
 }
 export function recordItem(g,byId){
   const s=migrateSecrets(g,byId).secrets;
