@@ -23,7 +23,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.12';
+const version='v0.13';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -412,6 +412,22 @@ function answer(value) {
   if(before!==after)feedback.promotion=before+' → '+after;
   save();render();
 }
+// Prevent casual copying of study material, but leave answer inputs and accessibility intact.
+const protectedStudy=node=>node instanceof Element&&node.closest('.question-body')&&!node.closest('input,textarea,select,[contenteditable="true"]');
+for(const type of ['copy','cut','contextmenu','dragstart','selectstart']){
+  app.addEventListener(type,event=>{
+    if(protectedStudy(event.target))event.preventDefault();
+  });
+}
+document.addEventListener('keydown',event=>{
+  if(page!=='study'||!(event.ctrlKey||event.metaKey)||!['a','c','x'].includes(event.key.toLowerCase()))return;
+  if(event.target instanceof Element&&event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+  event.preventDefault();
+});
+document.addEventListener('copy',event=>{
+  if(page!=='study'||event.target instanceof Element&&event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+  event.preventDefault();
+});
 app.addEventListener('submit',event=>{
   if(event.target.id!=='dynamic-form') return;
   event.preventDefault();
