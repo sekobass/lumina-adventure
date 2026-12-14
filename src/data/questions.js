@@ -1,3 +1,4 @@
+import {extra} from './study-v09.js?v=0.9';
 import { readings } from './reading.js?v=0.9';
 
 // Fields: unit, level, prompt, correct choice, three distractors, hint, explanation.
@@ -190,6 +191,7 @@ export const questions = [
   ...rows('calculation', calculation),
   ...rows('language', language),
   ...rows('science', science),
+  ...extra,
 ];
 export const questionsById = Object.fromEntries(questions.map((question) => [question.id, question]));
 

@@ -59,3 +59,11 @@ GitHub Pages はブランチのルートを配信できる静的構成です。�
 - [No.26〜28の検証とスクリーンショット](docs/verification-v6.md)
 - 自動テストは npm test。Chromiumでの操作検証は node tests/browser-v6.cjs。配信ポートは4178、または LUMINA_URL で指定します。
 - バランス比較は、v0.5の tests/simulate-v2.js の絶対パスを LUMINA_V5_SIMULATOR に指定し、npm run simulate:v6 を実行します。
+
+## v0.9
+
+- 図鑑は200体。追加100体の元画像名とタイプは [対応表](design/v09-source.csv)、ゲームのIDと画像の対応は [manifest](lumina_assets/manifest.json)、能力は [名簿](design/v09-character-roster.json) を参照。元画像番号とゲームIDは別です。添付の候補画像を透過・拡大し、足元が切れた一部を簡易補完しました。新キャラはレベル6から同じIDのまま一度進化できます。
+- 通常ガチャは1回75コインかチケット1枚。10連は同じ通貨で10回分。初正解が5問増えるごとにチケット1枚を従来の報酬に追加します。
+- 固定1,000問。通常の出題では直近50問を避け、未出題を優先します。間隔を空けた誤答は5問区切りで復習候補になります。復習リストが短い場合は最も古い問題から選びます。
+- 戦闘はターン制です。回避の動きは防御時の演出で、ダメージ計算は変わりません。
+- 自動テストは `npm test`。Playwright と Chromium がある環境で `python3 -m http.server 4178` を起動し、別の端末で `node tests/browser-v09.cjs` を実行します。

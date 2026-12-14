@@ -1,0 +1,50 @@
+const {chromium}=require(process.env.LUMINA_PLAYWRIGHT||'playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const {saveKey,newGame,recruit,train}=await import('../src/game.js');
+ const {questions}=await import('../src/data/questions.js');
+ const browser=await chromium.launch({executablePath:process.env.LUMINA_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']});
+ const p=await browser.newPage({viewport:{width:1280,height:720}});
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ p.setDefaultTimeout(4000);
+ const act=(a,v)=>p.locator('[data-action="'+a+'"]'+(v!==undefined?'[data-value="'+v+'"]':'')).first().click();
+ const saved=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),saveKey);
+ try{
+  const old=newGame();old.started=true;old.coins=825;
+  train(old,'u1',questions[0],questions[0].answer,false,1000);
+  await p.goto(process.env.LUMINA_URL||'http://127.0.0.1:4178/');
+  assert.equal(await p.locator('.version').innerText(),'v0.9');
+  await p.evaluate(([k,g])=>localStorage.setItem(k,JSON.stringify(g)),[saveKey,old]);
+  await p.reload();await act('start');
+  assert.deepEqual((await saved()).history,old.history);
+  await act('nav','summoning');
+  await act('summon','coin10');
+  assert.equal(await p.locator('.draw-grid button').count(),10);
+  assert.match(await p.locator('dialog').innerText(),/NEW/);
+  assert.equal((await saved()).coins,75);
+  assert.ok(await p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth));
+  await p.locator('dialog [data-value=book]').click();
+  assert.equal(await p.locator('.book-card').count(),200);
+  await p.locator('.book-card img').evaluateAll(imgs=>Promise.all(imgs.map(x=>x.decode())));
+  await act('nav','summoning');await act('summon','');
+  assert.equal((await saved()).coins,0);
+  await p.locator('dialog [data-value=book]').click();
+  await act('nav','study');await act('question');await act('answer','0');
+  assert.equal((await saved()).history.length,2);
+  await act('nav','teams');await act('bulk-mode');await act('bulk-all');await act('bulk-none');
+  const g=await saved();
+  for(const [i,id] of ['m161','m186','m200'].entries())g.teams[0].slots[i+3]=recruit(g,id);
+  await p.evaluate(([k,g])=>localStorage.setItem(k,JSON.stringify(g)),[saveKey,g]);
+  await p.reload();await act('start');await act('enemy','scout');
+  await act('pause');await act('speed','4');
+  assert.equal((await saved()).speed,4);
+  await act('pause');
+  await p.waitForTimeout(40);
+  await act('skip');await p.locator('dialog').waitFor();
+  assert.deepEqual(errors,[]);
+  console.log('v0.9 Chromium passed at 1280x720');
+ }catch(e){console.error(errors,(await p.locator('body').innerText()).slice(0,250));throw e;}
+ finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -71,7 +71,7 @@ test('auto battle event HP, capped damage, valid targets, repeatability and six 
   for(let slot=1;slot<6;slot++)setSlot(g,g.active,slot,null);
   assert.equal(battleFor(g,stages[0],5).initial.length,3);
 });
-test('200 fixed questions with distinct choices, expected distribution and complete explained answer keys',()=>{
+test('1000 fixed questions with distinct choices, expected distribution and complete explained answer keys',()=>{
   const counts={};
   for(const q of questions) {
     assert.equal(q.options.length,4,q.id);
@@ -81,8 +81,8 @@ test('200 fixed questions with distinct choices, expected distribution and compl
     if(q.subject==='reading')assert(q.passage.includes(q.evidence),q.id);
     counts[q.subject]=(counts[q.subject]??0)+1;
   }
-  assert.equal(new Set(questions.map(q=>q.id)).size,200);
-  assert.deepEqual(counts,{reading:80,word:50,calculation:30,language:20,science:20});
+  assert.equal(new Set(questions.map(q=>q.id)).size,1000);
+  assert.deepEqual(counts,{reading:300,word:250,calculation:150,language:150,science:150});
   const random=seeded(581);
   for(let i=0;i<100;i++) {
     const q=generateQuestion(5,random);

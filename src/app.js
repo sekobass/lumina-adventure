@@ -273,16 +273,23 @@ function status(){
   const index=statusOrder.indexOf(uid);
   const desktopOpen=matchMedia('(min-width:761px)').matches?' open':'';
   const arrow=(direction,label,letter)=>'<button data-action="status-step" data-value="'+direction+'" aria-label="'+label+'" '+(statusOrder.length<2?'disabled':'')+'>'+letter+'</button>';
-  return '<section class="screen paper status"><div class="status-pager">'+arrow(-1,'前のなかま','←')+'<small>'+(index+1)+' / '+statusOrder.length+'</small>'+arrow(1,'次のなかま','→')+'</div><div class="screen-heading"><div><span class="chapter">'+s.id.toUpperCase()+' · '+elementLabels[s.element]+' · '+roleLabels[skillRole(s)]+'</span><h1>'+escape(s.name)+'</h1>'+rarity(s)+'</div><div class="actions">'+button(m.favorite?'★ お気に入り':'☆ お気に入り','favorite')+button('とじる','close')+'</div></div><div class="status-grid"><div class="portrait panel">'+img(s)+'<div class="status-basics"><strong>Lv.'+m.level+'　'+rankTag(rank(p))+'</strong>'+gauge('体力',Math.ceil(stat.hp*hpRatio(g,uid)),stat.hp)+levelGauge(m)+'</div>'+(duplicates.length>1?'<label class="individual-picker">なかま<select id="individual">'+duplicates.map(([id,x])=>option(id+'　Lv.'+x.level,id,id===uid)).join('')+'</select></label>':'')+'<details class="member-abilities"'+desktopOpen+'><summary>強さのグラフ</summary><div class="combat-basics"><h2>強さ '+p+'</h2>'+radar(stat)+'<dl class="member-values">'+Object.entries(statNames).filter(([key])=>key!=='hp').map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+stat[key]+'</dd></div>').join('')+'</dl></div></details>'+linkPanel(s)+'</div>'+skillPanel(s,skillInformation(s,m))+'<details class="panel stat-panel member-equipment"'+desktopOpen+'><summary>そうび・進化・パワーアップ</summary><h2>そうび</h2>'+equipment.map(slot=>'<label>'+gearNames[slot]+(m.gear[slot]?img(items[m.gear[slot]],'gear-icon'):'')+'<select data-equip="'+slot+'">'+option('そうびなし','',!m.gear[slot])+Object.entries(g.inventory).filter(([id])=>items[id].slot===slot).map(([id,n])=>option(itemName(items[id])+' ×'+n,id,m.gear[slot]===id)).join('')+'</select></label>').join('')+'<div class="actions">'+button('おまかせ','auto-gear')+button('全部外す','clear-gear')+(g.materials.gear?button('そうびチケットを使う','gear-ticket'):'')+'</div><h2>強くする</h2><p>'+(canEvolve(m)?'進化：Lv.'+s.evolutionLevel+' ＋ 進化アイテム':'進化はないよ')+'<br>パワーアップ：Lv.8 ＋ パワーアップアイテム（'+m.awaken+'/5）</p><div class="actions">'+button('強くする ×'+g.materials.stone,'upgrade','stone')+button('進化 ×'+g.materials.evolve,'upgrade','evolve','primary')+button('パワーアップ ×'+g.materials.awaken,'upgrade','awaken')+'</div><div class="actions">'+Object.entries(g.inventory).filter(([id])=>Number(id.slice(1))>60).map(([id,n])=>button(escape(itemName(items[id]))+' ×'+n,'material',id)).join('')+'</div>'+(duplicates.length>1?button('おわかれしてアイテムをもらう','salvage'):'')+'</details></div></section>';
+  return '<section class="screen paper status"><div class="status-pager">'+arrow(-1,'前のなかま','←')+'<small>'+(index+1)+' / '+statusOrder.length+'</small>'+arrow(1,'次のなかま','→')+'</div><div class="screen-heading"><div><span class="chapter">'+s.id.toUpperCase()+' · '+elementLabels[s.element]+' · '+roleLabels[skillRole(s)]+(s.type?' · '+escape(s.type):'')+'</span><h1>'+escape(s.name)+'</h1>'+rarity(s)+'</div><div class="actions">'+button(m.favorite?'★ お気に入り':'☆ お気に入り','favorite')+button('とじる','close')+'</div></div><div class="status-grid"><div class="portrait panel">'+img(s)+'<div class="status-basics"><strong>Lv.'+m.level+'　'+rankTag(rank(p))+'</strong>'+gauge('体力',Math.ceil(stat.hp*hpRatio(g,uid)),stat.hp)+levelGauge(m)+'</div>'+(duplicates.length>1?'<label class="individual-picker">なかま<select id="individual">'+duplicates.map(([id,x])=>option(id+'　Lv.'+x.level,id,id===uid)).join('')+'</select></label>':'')+'<details class="member-abilities"'+desktopOpen+'><summary>強さのグラフ</summary><div class="combat-basics"><h2>強さ '+p+'</h2>'+radar(stat)+'<dl class="member-values">'+Object.entries(statNames).filter(([key])=>key!=='hp').map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+stat[key]+'</dd></div>').join('')+'</dl></div></details>'+linkPanel(s)+'</div>'+skillPanel(s,skillInformation(s,m))+'<details class="panel stat-panel member-equipment"'+desktopOpen+'><summary>そうび・進化・パワーアップ</summary><h2>そうび</h2>'+equipment.map(slot=>'<label>'+gearNames[slot]+(m.gear[slot]?img(items[m.gear[slot]],'gear-icon'):'')+'<select data-equip="'+slot+'">'+option('そうびなし','',!m.gear[slot])+Object.entries(g.inventory).filter(([id])=>items[id].slot===slot).map(([id,n])=>option(itemName(items[id])+' ×'+n,id,m.gear[slot]===id)).join('')+'</select></label>').join('')+'<div class="actions">'+button('おまかせ','auto-gear')+button('全部外す','clear-gear')+(g.materials.gear?button('そうびチケットを使う','gear-ticket'):'')+'</div><h2>強くする</h2><p>'+(canEvolve(m)?'進化：Lv.'+s.evolutionLevel+' ＋ 進化アイテム':'進化はないよ')+'<br>パワーアップ：Lv.8 ＋ パワーアップアイテム（'+m.awaken+'/5）</p><div class="actions">'+button('強くする ×'+g.materials.stone,'upgrade','stone')+button('進化 ×'+g.materials.evolve,'upgrade','evolve','primary')+button('パワーアップ ×'+g.materials.awaken,'upgrade','awaken')+'</div><div class="actions">'+Object.entries(g.inventory).filter(([id])=>Number(id.slice(1))>60).map(([id,n])=>button(escape(itemName(items[id]))+' ×'+n,'material',id)).join('')+'</div>'+(duplicates.length>1?button('おわかれしてアイテムをもらう','salvage'):'')+'</details></div></section>';
 }
 function drawQuestion(){
   const pool=category==='retry'?retryQuestions(g):questions.filter(q=>q.subject===category);
-  if(category==='dynamic') question=generateQuestion(5);
+  if(category==='dynamic'){
+    const recent=new Set(g.history.slice(-50).map(h=>h.id));
+    for(let n=0;n<20;n++){
+      question=generateQuestion(5);
+      if(!recent.has(question.id))break;
+    }
+  }
   else {
     const count=g.history.filter(h=>h.subject===category&&h.correct).length;
     const level=Math.min(5,1+Math.floor(count/6));
     const difficulty=pool.filter(q=>q.level<=level);
-    const eligible=difficulty.length?difficulty:pool;
+    const recent=new Set(g.history.slice(-50).map(h=>h.id));
+    const eligible=category!=='retry'&&difficulty.some(q=>!recent.has(q.id))?difficulty:pool;
     const selection=studyPool(eligible,g.history,category==='retry');
     question=selection.length?selection[Math.floor(Math.random()*selection.length)]:null;
     if(question) question={...question,options:question.options?[...question.options]:null};
@@ -486,11 +493,11 @@ app.addEventListener('click',event=>{
     const b=byId[value];
     const owned=visibleOwner(value);
     if(owned)openStatus(owned,visibleMonsters().map(m=>visibleOwner(m.id)));
-    else modal('<div class="reveal"><h2>'+escape(g.seen[value]?b.name:'まだ会っていないなかま')+'</h2>'+img(b,g.seen[value]?'':'silhouette')+rarity(b)+'<p>'+(b.dropStage?'ぼうけん '+b.dropStage+' でゲット・なかまをよぶ':'はじめのなかま・なかまをよぶ')+'</p>'+button('とじる','close','','primary')+'</div>');
+    else modal('<div class="reveal"><h2>'+escape(g.seen[value]?b.name:'まだ会っていないなかま')+'</h2>'+img(b,g.seen[value]?'':'silhouette')+rarity(b)+'<p>'+(b.dropStage?'ぼうけん '+b.dropStage+' でゲット・なかまをよぶ':starters.includes(b.id)?'はじめのなかま・なかまをよぶ':'なかまをよぶ')+'</p>'+button('とじる','close','','primary')+'</div>');
   } else if(action==='summon'){
     const batch=drawBatch(g,value?.replace('10','')||'coin',value?.endsWith('10')?10:1);
     if(!batch.length)return say('コインかチケットがたりないよ。');
-    save();
+    save();render();
     bookQuery='';bookFilter='all';
     if(batch.length===1)acquisition(batch[0].id,'なかまをよぶ',batch[0].fresh);
     else modal('<div class="reveal"><h2>なかまになった！</h2><div class="draw-grid">'+batch.map(({id,species,fresh},i)=>{

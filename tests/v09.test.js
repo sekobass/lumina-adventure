@@ -42,3 +42,27 @@ test('batch charges once per draw, awards NEW once, evolution survives reload',(
  assert.equal(upgrade(g,id,'evolve'),false);
  assert.ok(parseSave(JSON.stringify(g)).members[id].evolved);
 });
+
+import {questions,questionFromId} from '../src/data/questions.js';
+import {profile} from '../src/motion.js';
+test('unseen first, spaced review after 50 answers, oldest fallback for small pools',()=>{
+ const [wrong,fresh,known]=questions;
+ const pool=[wrong,fresh,known];
+ const history=[{id:wrong.id,correct:false},...questions.slice(3,52).map(q=>({id:q.id,correct:true}))];
+ assert.deepEqual(studyPool([wrong,fresh],history),[fresh]);
+ assert.deepEqual(studyPool([wrong],history,true),[wrong]);
+ history.push({id:known.id,correct:true});
+ assert.deepEqual(studyPool(pool,history,true),[wrong]);
+ history.push(...history.slice(1,5));
+ assert.deepEqual(studyPool(pool,history),[wrong]);
+ history.push({id:wrong.id,correct:true});
+ assert.deepEqual(studyPool(pool,history),[fresh]);
+ assert.equal(new Set(questions.map(x=>x.text)).size,1000);
+ for(const q of questions)assert.equal(questionFromId(q.id).answer,q.answer);
+});
+test('motion variants are reachable across the full roster',()=>{
+ const motions=Object.values(byId).map(m=>profile({...m,key:'0-0'}));
+ assert.equal(new Set(motions.flatMap(m=>[m.idle.transform,m.entry.transform])).size,20);
+ assert.equal(new Set(motions.map(m=>m.ready.transform+m.attack.transform)).size,30);
+ assert.equal(new Set(motions.map(m=>m.glyph+m.number%2)).size,20);
+});
