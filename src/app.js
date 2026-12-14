@@ -23,11 +23,11 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.15';
+const version='v0.16';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
-const nav={adventure:'ぼうけん',teams:'チーム',book:'なかま',inventory:'アイテム',summoning:'ガチャ',study:'学習',parents:'設定'};
+const nav={adventure:'ぼうけん',teams:'チーム',book:'なかま',inventory:'アイテム',summoning:'仲間を呼ぶ',study:'学習',parents:'設定'};
 const stageLabel=s=>s.number+'．'+regionNames[s.region]+(s.boss?'のボス':'');
 const scene=(region='meadow')=>'--scene:url("'+art(regions[region].image)+'")';
 function save() {
