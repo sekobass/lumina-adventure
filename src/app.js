@@ -23,11 +23,11 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.13';
+const version='v0.14';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
-const nav={adventure:'ぼうけん',teams:'チーム',book:'なかま',inventory:'アイテム',summoning:'なかまをよぶ',study:'学習',parents:'設定'};
+const nav={adventure:'ぼうけん',teams:'チーム',book:'なかま',inventory:'アイテム',summoning:'ガチャ',study:'学習',parents:'設定'};
 const stageLabel=s=>s.number+'．'+regionNames[s.region]+(s.boss?'のボス':'');
 const scene=(region='meadow')=>'--scene:url("'+art(regions[region].image)+'")';
 function save() {
@@ -204,7 +204,7 @@ function chooseItemUser(id){
   itemModal('<h2>'+escape(material?.[1]??itemName(item))+'を使う</h2>'+(options.length?options.map(([uid,m])=>'<div class="resource-choice">'+img(byId[m.species])+'<span>'+escape(byId[m.species].name)+' Lv.'+m.level+'</span><button data-action="apply-item" data-value="'+uid+'" data-item="'+id+'">使う</button></div>').join(''):'<p>使えるなかまがいないよ。</p>')+button('とじる','close'));
 }
 function summoning(){
-  return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光のひろば</span><h1>なかまをよぶ</h1><div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('なかまをよぶ（75コイン）','summon','','primary')+button('なかまチケット ×'+g.materials.ticket,'summon','ticket')+button('10回（750コイン）','summon','coin10')+button('10回（チケット10まい）','summon','ticket10')+button('レアなかまをよぶ ×'+g.materials.rare,'summon','rare')+button('ずかんへ','nav','book')+'</div><p>1回ごとのわり合い　★1 45%　★2 27%　★3 17%　★4 7.5%　★5 3.5%<br>レアチケット　★4 80%　★5 20%<br>はじめて正かいした問題が5問ふえるたび、チケット1まい！</p></div></section>';
+  return '<section class="screen summon-screen" style=\''+scene('ruins')+'\'><div class="panel summon-panel"><span class="chapter">光のひろば</span><h1>ガチャ</h1><div class="starter-art">'+[byId.m046,byId.m064,byId.m092].map(m=>img(m)).join('')+'</div><div class="actions">'+button('1回ガチャ（75コイン）','summon','','primary')+button('なかまチケット ×'+g.materials.ticket,'summon','ticket')+button('10連ガチャ（750コイン）','summon','coin10')+button('10回（チケット10まい）','summon','ticket10')+button('レアなかまをよぶ ×'+g.materials.rare,'summon','rare')+button('ずかんへ','nav','book')+'</div><p>1回ごとのわり合い　★1 45%　★2 27%　★3 17%　★4 7.5%　★5 3.5%<br>レアチケット　★4 80%　★5 20%<br>はじめて正かいした問題が5問ふえるたび、チケット1まい！</p></div></section>';
 }
 function teamScore(t) {
   const p=lineup(g,t.id);
@@ -321,6 +321,53 @@ function parents(){
   const rows=Object.entries(subjects).map(([id,name])=>{const h=g.history.filter(x=>x.subject===id);const n=h.filter(x=>x.correct).length;return '<tr><th>'+name+'</th><td>'+h.length+'</td><td>'+(h.length?Math.round(n/h.length*100)+'%':'—')+'</td><td>'+(h.length?(h.reduce((a,x)=>a+x.ms,0)/h.length/1000).toFixed(1)+'秒':'—')+'</td><td>'+h.filter(x=>x.hinted).length+'</td></tr>';});
   const correct=g.history.filter(h=>h.correct).length;
   return '<section class="screen paper parents"><div class="screen-heading"><h1>設定・大人向けメニュー <small>'+version+'</small></h1>'+button('タイトルへ','nav','title')+'</div><div class="panel stat-panel"><h2>学習履歴</h2><p>'+g.history.length+' 回回答・'+correct+' 問正解'+(g.history.length?'（'+Math.round(correct/g.history.length*100)+'%）':'')+'</p><table><thead><tr><th>分野</th><th>回答</th><th>正解率</th><th>平均時間</th><th>ヒント</th></tr></thead><tbody>'+rows.join('')+'</tbody></table><div class="actions">'+button('CSVを書き出す','csv')+'</div></div><div class="panel stat-panel"><h2>セーブと表示</h2><p>学習履歴はこのブラウザに保存されます。</p><div class="actions">'+button('JSONを書き出す','export')+'<label class="file-button">JSONを読み込む<input id="import" type="file" accept=".json,application/json"></label>'+button('データをリセット','reset')+button(g.reduced?'動き軽減：オン':'動き軽減：オフ','reduced')+'</div></div></section>';
+}
+function roulette(batch,payment){
+  const reduced=g.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index=0,timer=null,finished=false;
+  const dialog=modal('<section class="roulette"><h2>ガチャ</h2><p class="roulette-count"></p><p class="roulette-message" role="status">どの仲間が出るかな？</p><div class="roulette-cards"></div><div class="actions">'+button('結果へ','roulette-skip')+'</div></section>');
+  const finish=()=>{
+    if(finished)return;
+    finished=true;clearTimeout(timer);
+    if(!dialog.isConnected||!dialog.open)return;
+    if(batch.length===1){acquisition(batch[0].id,'ガチャ',batch[0].fresh);return;}
+    modal('<div class="reveal"><h2>10連ガチャの結果</h2><div class="draw-grid">'+batch.map(({id,species,fresh},i)=>{
+      const s=byId[species];
+      return '<button data-action="status" data-value="'+id+'" class="draw-star star-'+s.rarity+'" style="animation-delay:'+i*.08+'s">'+img(s)+escape(s.name)+'<br>'+rarity(s)+(fresh?' NEW':'')+'</button>';
+    }).join('')+'</div>'+button('ガチャへ','nav','summoning')+button('ずかんへ','nav','book')+'</div>');
+  };
+  dialog.querySelector('[data-action="roulette-skip"]').addEventListener('click',finish);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();finish();});
+  dialog.addEventListener('close',()=>{finished=true;clearTimeout(timer);},{once:true});
+  const run=()=>{
+    if(finished||!dialog.isConnected||!dialog.open)return;
+    const actual=batch[index], winner=byId[actual.species];
+    const pool=Object.values(byId).filter(m=>m.id!==winner.id&&(payment!=='rare'||m.rarity>=4));
+    const a=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    const b=pool[Math.floor(Math.random()*pool.length)];
+    const candidates=[a,b];const winningIndex=Math.floor(Math.random()*3);
+    candidates.splice(winningIndex,0,winner);
+    dialog.querySelector('.roulette-count').textContent=(index+1)+' / '+batch.length+' 回';
+    const message=dialog.querySelector('.roulette-message');
+    message.textContent='どの仲間が出るかな？';
+    const cards=dialog.querySelector('.roulette-cards');
+    cards.innerHTML=candidates.map(m=>'<article class="roulette-card star-'+m.rarity+'">'+img(m)+'<b>'+escape(m.name)+'</b>'+rarity(m)+'</article>').join('');
+    const nodes=[...cards.children];
+    let steps=0;const limit=(batch.length===1?12:6)+winningIndex;
+    const tick=()=>{
+      if(finished||!dialog.isConnected||!dialog.open)return;
+      if(reduced||steps>limit){
+        nodes.forEach((node,i)=>{node.classList.toggle('roulette-selected',i===winningIndex);node.classList.toggle('roulette-muted',i!==winningIndex);});
+        message.textContent=winner.name+' が仲間になった！'+(actual.fresh?' NEW':'');
+        timer=setTimeout(()=>{index++;if(index===batch.length)finish();else run();},reduced?100:batch.length===1?950:320);
+        return;
+      }
+      nodes.forEach((node,i)=>node.classList.toggle('roulette-selected',i===steps%3));
+      steps++;timer=setTimeout(tick,(batch.length===1?65:42)+(steps>limit-4?(steps-limit+4)*(batch.length===1?55:20):0));
+    };
+    tick();
+  };
+  run();
 }
 function acquisition(id,source='なかまをよぶ',fresh=false) {
   const m=byId[g.members[id].species];
@@ -527,11 +574,7 @@ app.addEventListener('click',event=>{
     if(!batch.length)return say('コインかチケットがたりないよ。');
     save();render();
     bookQuery='';bookFilter='all';
-    if(batch.length===1)acquisition(batch[0].id,'なかまをよぶ',batch[0].fresh);
-    else modal('<div class="reveal"><h2>なかまになった！</h2><div class="draw-grid">'+batch.map(({id,species,fresh},i)=>{
-      const s=byId[species];
-      return '<button data-action="status" data-value="'+id+'" class="draw-star star-'+s.rarity+'" style="animation-delay:'+i*.08+'s">'+img(s)+escape(s.name)+'<br>'+rarity(s)+(fresh?' NEW':'')+'</button>';
-    }).join('')+'</div>'+button('ずかんへ','nav','book')+'</div>');
+    roulette(batch,value?.replace('10','')||'coin');
   } else if(action==='favorite'){m.favorite=!m.favorite;save();showStatus();}
   else if(action==='item-pick'){
     const dialog=node.closest('dialog');
