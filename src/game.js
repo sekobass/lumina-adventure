@@ -19,9 +19,10 @@ for(const entry of roster.characters){
 for(const m of secrets)byId[m.id]=m;
 export function drawSecret(g,random=Math.random){
   const pool=secretPool(migrateSecrets(g,byId));
-  if(!pool.length)return null;
+  if(!pool.length||g.secrets.tickets<1)return null;
   const species=pool[Math.floor(random()*pool.length)].id;
   const id=recruit(g,species,random);
+  g.secrets.tickets--;
   checkSecrets(g,byId);
   return {id,species,fresh:true};
 }
@@ -223,11 +224,11 @@ export function train(g,uid,q,answer,hinted,ms) {
   const correct=q.answer===answer;
   const before=power(stats(byId[m.species],m));
   const repeat=g.version===2&&g.history.some(h=>h.id===q.id&&h.correct);
-  if(!g.secrets)migrateSecrets(g,byId);
+  migrateSecrets(g,byId);
   const h={id:q.id,subject:q.subject,uid,correct,hinted,ms,time:new Date().toISOString()};
   g.history.push(h);
-  recordStudy(g,h,byId);
-  const result={correct,levels:0,delta:0,reward:null,xp:0,repeat};
+  const secretTicket=recordStudy(g,h,byId,repeat);
+  const result={correct,levels:0,delta:0,reward:null,xp:0,repeat,secretTicket};
   if(correct&&repeat){
     result.xp=5;result.levels=grantXp(m,result.xp);
     result.delta=power(stats(byId[m.species],m))-before;return result;
