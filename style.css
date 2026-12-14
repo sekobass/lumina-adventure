@@ -529,3 +529,7 @@ dialog:has(.draw-grid){width:min(830px,95vw)}
 .arcane.prison{filter:none}
 .arcane.seal,.arcane.rush,.arcane.shard{filter:none}
 .arcane.shade{background:linear-gradient(120deg,#0c0222,#200938,#080517)}
+
+/* Study text is readable but not casually selectable. Answer entry remains editable. */
+.study .question-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.study .question-body input,.study .question-body textarea,.study .question-body [contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
