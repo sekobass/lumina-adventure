@@ -16,7 +16,7 @@ const migrate=history=>prepareExpedition(parseSave(JSON.stringify({...newGame(),
 const fight=(g,{won=true,heal=false,team=['m001'],id='scout'}={})=>{
   recordFight(g,{id,allies:team.map(k=>({...byId[k],hpRatio:1})),outcome:{won,events:heal?[{kind:'heal',actor:'0-0',amount:30}]:[]}},byId);
 };
-test('twenty unique ZIP assets, stronger base power and bounded ultimate bonus',()=>{
+test('thirty unique assets, stronger base power and bounded ultimate bonus',()=>{
  const normal=Object.values(byId).filter(m=>!m.secret);
  assert.equal(normal.length,300);
  const score=m=>power(stats(m,newMember(m.id)));
@@ -30,7 +30,7 @@ test('twenty unique ZIP assets, stronger base power and bounded ultimate bonus',
    assert(skillStrength({...m,skillLevel:1},true)>skillStrength({skillLevel:1},true));
    assert.equal(buffTurns(true,m),4);
  }
- assert.equal(hashes.size,20);
+ assert.equal(hashes.size,30);
 });
 test('history migration preserves calendar days, time windows and streak records',()=>{
  const history=times(5,i=>lesson(i+1,5));
