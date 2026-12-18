@@ -1,7 +1,7 @@
-import {migrateSecrets,recordFight,checkSecrets} from './secrets.js';
-import {adventureRules as rules} from './data/gameplay.js?v=0.22';
-import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.22';
-import {enemiesFor,simulateBattle} from './battle.js?v=0.22';
+import {migrateSecrets,recordFight,checkSecrets} from './secrets.js?v=0.23';
+import {adventureRules as rules} from './data/gameplay.js?v=0.23';
+import {stages,lineup,grantXp,recruit,power,teamById,addTeam,linksFor,byId,stats,equipment,items,equip} from './game.js?v=0.23';
+import {enemiesFor,simulateBattle} from './battle.js?v=0.23';
 
 export const encounterIds = ['scout','elite','boss'];
 export const encounterNames = {scout:'通常敵',elite:'強敵',boss:'守護者'};
@@ -19,7 +19,7 @@ export function prepareExpedition(g) {
 export const turnLimit = floor => floor<=rules.earlyLast?rules.earlyTurns:rules.turns;
 export function beginExpedition(g,floor=g.frontier) {
   if(!Number.isInteger(floor)||floor<1||floor>g.frontier || g.expedition?.phase==='active') return false;
-  g.expedition={floor,remaining:turnLimit(floor),turn:1,phase:'active',selected:'scout',used:[],hp:{},foes:{},wins:[],combo:0,gold:0};
+  g.expedition={balance:23,floor,remaining:turnLimit(floor),turn:1,phase:'active',selected:'scout',used:[],hp:{},foes:{},wins:[],combo:0,gold:0};
   return true;
 }
 export function endTurn(g) {
@@ -37,7 +37,9 @@ export function retreat(g) {
   g.expedition.phase='retreated';
   return true;
 }
-export function encounter(floor,id) {
+// Saves through v0.22 store HP by slot. Keep those formations until this run ends.
+export function encounter(floor,id,run=null) {
+  const legacy=run?.phase==='active'&&run.balance===undefined;
   const base=stages[floor-1];
   const early=floor<=rules.earlyLast;
   const boss=id==='boss';
@@ -47,10 +49,18 @@ export function encounter(floor,id) {
     if(i<base.enemies.length&&!elite)return base.enemies[i];
     return 'm'+String(1+(floor*17+i*(elite?11:21))%100).padStart(3,'0');
   });
+  // Keep encounter identities and rewards stable; use support formations in later floors.
+  if(!legacy&&floor>=50&&count>=3){
+    const candidates=Object.values(byId).filter(m=>!m.secret&&m.rarity>=4);
+    const role=floor%2===0?'guard':'support';
+    const pool=candidates.filter(m=>m.role===role);
+    if(pool.length)enemies[count-1]=pool[floor%pool.length].id;
+  }
+  if(!legacy&&boss&&floor>=90&&floor%5===0)enemies[0]='m'+(321+(floor/5-18));
   const slots=(elite?[3,0,4,1,5,2]:[0,3,1,4,2,5]).slice(0,count);
   // Scout formations are small and the elite rewards justify an optional second sortie.
   const scale=base.scale*(boss?(early?.76:1.10+Math.max(0,floor-15)*.021):elite?(early?.67:.83):.66);
-  return {...base,id,boss,enemies,slots,scale,level:boss?base.level:Math.max(1,base.level-1)};
+  return {...base,legacy,id,boss,enemies,slots,scale,level:boss?base.level:Math.max(1,base.level-1)};
 }
 export const bossFocus=g=>Math.min(rules.bossFocusMax,Math.max(0,g.studyCount-rules.bossFocusStart)*.002);
 export const hpRatio=(g,id)=>g.expedition?.phase==='active'?(g.expedition.hp[id]??1):1;
@@ -107,7 +117,7 @@ export function expeditionGoal(g) {
 export function planSortie(g,teamId,id,seed,{links=true}={}) {
   if(sortieIssue(g,teamId,id))return null;
   const run=g.expedition;
-  const stage=encounter(run.floor,id);
+  const stage=encounter(run.floor,id,run);
   const allies=lineup(g,teamId).map(u=>({...u,stats:links?u.stats:stats(byId[u.id],g.members[u.uid]),hpRatio:hpRatio(g,u.uid)}));
   const enemies=enemiesFor(stage).map(u=>({...u,hpRatio:run.foes[id]?.[u.slot]??1}));
   const outcome=simulateBattle(allies,enemies,{seed,boss:stage.boss,combo:run.combo,sortieBoost:run.combo*rules.comboPower+(stage.boss?bossFocus(g):0)});

@@ -1,7 +1,7 @@
-import {validSecrets} from './secrets.js';
-import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js?v=0.22';
+import {validSecrets} from './secrets.js?v=0.23';
+import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js?v=0.23';
 
-import {prepareExpedition, encounterIds, turnLimit} from './expedition.js?v=0.22';
+import {prepareExpedition, encounterIds, turnLimit} from './expedition.js?v=0.23';
 
 const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -49,6 +49,7 @@ export function parseSave(json) {
     const r=g.expedition;
     if(r!==null){
       assert(object(r)&&integer(r.floor,1,g.frontier)&&integer(r.remaining,0,turnLimit(r.floor))&&integer(r.turn,1,turnLimit(r.floor)));
+      assert(r.balance===undefined||r.balance===23);
       assert(['active','clear','timeout','retreated'].includes(r.phase)&&encounterIds.includes(r.selected));
       assert(integer(r.combo,0,5)&&integer(r.gold,0,Number.MAX_SAFE_INTEGER));
       assert(Array.isArray(r.used)&&new Set(r.used).size===r.used.length&&r.used.every(id=>Object.hasOwn(g.members,id)));

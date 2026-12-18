@@ -1,4 +1,4 @@
-import {stats} from './game.js?v=0.22';
+import {stats} from './game.js?v=0.23';
 import {
   activation,skillChance,skillLevelFor,skillName,skillStrength,healAmount,isMagical,
   rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers

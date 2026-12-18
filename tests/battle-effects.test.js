@@ -4,7 +4,7 @@ import {byId} from '../src/game.js';
 import {profile,travel} from '../src/motion.js';
 import {visual} from '../src/battle-effects.js';
 
-test('all 320 characters have stable motion parameters and a supported visual theme',()=>{
+test('all 330 characters have stable motion parameters and a supported visual theme',()=>{
   const seeds=new Set(),themes=new Set(),modes=new Set();
   for(const unit of Object.values(byId)){
     const motion=profile({...unit,key:'0-0'});
@@ -17,7 +17,7 @@ test('all 320 characters have stable motion parameters and a supported visual th
     assert.match(v.color,/^#[0-9a-f]{6}$/i);
     assert(visual({...event,ultimate:true},motion).force>v.force);
   }
-  assert.equal(seeds.size,320);
+  assert.equal(seeds.size,330);
   assert.equal(modes.size,10);
   assert.equal(themes.size,8);
 });

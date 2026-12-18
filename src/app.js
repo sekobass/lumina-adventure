@@ -1,19 +1,19 @@
 import {stageImage} from "./scenery.js";
 import {adaptiveLevel} from './data/study-v020.js?v=0.20';
-import {secrets,secretPool,recordItem} from './secrets.js';
-import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.22';
-import {skillInformation,skillRole} from './skill-information.js?v=0.22';
-import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.22';
-import {adventureRules as rules} from './data/gameplay.js?v=0.22';
-import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.22';
+import {secrets,secretPool,recordItem} from './secrets.js?v=0.23';
+import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.23';
+import {skillInformation,skillRole} from './skill-information.js?v=0.23';
+import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.23';
+import {adventureRules as rules} from './data/gameplay.js?v=0.23';
+import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.23';
 import {
   art,regions,byId,regular,items,stages,starters,equipment,subjects,saveKey,newGame,teamById,
   lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,drawSecret,drawBatch,studyPool,canEvolve,equip,availableEquipment,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
-} from './game.js?v=0.22';
-import {enemiesFor} from './battle.js?v=0.22';
+} from './game.js?v=0.23';
+import {enemiesFor} from './battle.js?v=0.23';
 import {questions,generateQuestion} from './data/questions.js?v=0.20';
-import {load,persist,parseSave,csv} from './storage.js?v=0.22';
-import {mountArena} from './arena.js?v=0.22-bg';
+import {load,persist,parseSave,csv} from './storage.js?v=0.23';
+import {mountArena} from './arena.js?v=0.23';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
@@ -26,7 +26,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.22';
+const version='v0.23';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -91,7 +91,7 @@ function adventure(){
   const stage=stages[floor-1];
   const active=run?.phase==='active';
   const enemyCards=encounterIds.map(id=>{
-    const e=enemiesFor(encounter(floor,id));
+    const e=enemiesFor(encounter(floor,id,run));
     const clear=run?.wins.includes(id);
     const locked=id==='boss'&&!hasKey(run);
     const selected=id===run?.selected;
@@ -122,7 +122,7 @@ function adventure(){
 function showEnemyInfo(id){
   const run=g.expedition;
   if(!run)return;
-  const stage=encounter(run.floor,id||run.selected);
+  const stage=encounter(run.floor,id||run.selected,run);
   const enemies=enemiesFor(stage);
   const {claimed,xp,gold}=encounterReward(g,stage);
   const rewards=claimed?'もう手に入れたよ':xp+' レベルアップに · コイン '+gold+(stage.boss?' · そうびやなかま':stage.id==='elite'?' · なかまになることがあるよ':'');
@@ -230,9 +230,9 @@ function secretBook(){
   }).map(m=>{
     if(g.seen[m.id])return '<button class="secret-card found" data-action="book-entry" data-value="'+m.id+'">'+img(m)+'<b>'+escape(m.name)+'</b>'+rarity(m)+'</button>';
     if(g.secrets.open.includes(m.id))return '<button class="secret-card waiting" data-action="nav" data-value="summoning"><img class="silhouette" src="'+art(m.image)+'" alt=""><b>ひみつガチャへ</b>'+rarity(m)+'</button>';
-    return '<div class="secret-card unknown"><span aria-hidden="true">✧</span><b>？？？</b><small>'+m.id.toUpperCase()+'</small></div>';
+    return '<div class="secret-card unknown"><span aria-hidden="true">✧</span><b>？？？</b><small>'+m.id.toUpperCase()+'</small>'+(m.hint?'<small>'+escape(m.hint)+'</small>':'')+'</div>';
   });
-  return '<h2>✦ シークレット　'+secrets.filter(m=>g.seen[m.id]).length+' / 20</h2><div class="book-grid">'+rows.join('')+'</div>';
+  return '<h2>✦ シークレット　'+secrets.filter(m=>g.seen[m.id]).length+' / '+secrets.length+'</h2><div class="book-grid">'+rows.join('')+'</div>';
 }
 
 function secretRoulette(prize,pool){
