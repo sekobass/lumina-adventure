@@ -13,7 +13,7 @@ import {
 import {enemiesFor} from './battle.js?v=0.23';
 import {questions,generateQuestion} from './data/questions.js?v=0.20';
 import {load,persist,parseSave,csv} from './storage.js?v=0.23';
-import {mountArena} from './arena.js?v=0.23';
+import {mountArena} from './arena.js?v=0.25';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
@@ -26,7 +26,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.24';
+const version='v0.25';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';

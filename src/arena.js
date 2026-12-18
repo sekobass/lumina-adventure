@@ -10,6 +10,13 @@ export const playbackTiming=(count,boss,{rate=.45}={})=>({
   opening:(boss?480:230)/rate,
   step:Math.max(190,Math.min(305,(boss?16800:15300)/Math.max(1,count)))/rate
 });
+// Real, unpaused reading time: named skills remain visible until the next action.
+export function skillCaptionHold(event,speed=1) {
+  if(!event||event.kind==='status')return 0;
+  if(event.ultimate)return speed>=4?1200:speed>=2?2000:3000;
+  if(!event.label||event.label==='通常攻撃'||event.label==='魔法攻撃')return 0;
+  return speed>=4?800:speed>=2?1400:2000;
+}
 export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1,finish}) {
   const field=root.querySelector('.battlefield');
   const message=root.querySelector('.battle-message');
@@ -54,7 +61,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
   }
   state(result.initial);
   const animations=new Set();
-  let speed=initialSpeed,paused=false,closed=false,index=0,elapsed=0,impact=false,stepNodes=[],last=performance.now(),frame;
+  let speed=initialSpeed,paused=false,closed=false,index=0,elapsed=0,captionElapsed=0,impact=false,stepNodes=[],last=performance.now(),frame;
   const {opening,step:duration}=playbackTiming(result.events.length,stage.boss);
   const center=node=>({
     x:field.clientWidth*parseFloat(node.style.left)/100,
@@ -79,7 +86,11 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
   }
   function windup(e) {
     const actor=positions.get(e.actor),target=positions.get(e.target);
-    if(e.ultimate) {message.textContent=battleLabel(e.label);field.classList.add('ultimate-glow');}
+    captionElapsed=0;
+    message.classList.toggle('named-skill',skillCaptionHold(e,speed)>0);
+    message.classList.toggle('ultimate-caption',Boolean(e.ultimate));
+    if(skillCaptionHold(e,speed)>0)message.textContent=battleLabel(e.label);
+    if(e.ultimate)field.classList.add('ultimate-glow');
     if(reduced || e.kind==='status') return;
     const m=motions.get(e.actor);
     const v=look(e),dir=e.actor.startsWith('0')?1:-1;
@@ -131,7 +142,7 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
     const entry=document.createElement('li');
     entry.textContent=battleLabel(e.label)+(e.amount?' '+e.amount:'');
     root.querySelector('.battle-log ol').prepend(entry);
-    if(!e.ultimate) message.textContent=battleLabel(e.label);
+    if(!skillCaptionHold(e,speed))message.textContent=battleLabel(e.label);
     if(e.amount) {
       const color=healing?'#c7ffb9':e.critical?'#ffe392':'#fff4e7';
       const number=effect('damage',p,color,(healing?'+':'−')+e.amount);
@@ -175,9 +186,11 @@ export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1
         if(elapsed>=opening) {elapsed-=opening;index++;message.textContent='たたかいスタート！';if(result.events[0]) windup(result.events[0]);}
       } else {
         const event=result.events[index-1];
+        captionElapsed+=delta;
         if(event && elapsed>=duration*.48&&!impact) {impact=true;land(event);}
-        if(!event||elapsed>=duration) {
-          clean();index++;elapsed-=duration;impact=false;
+        // Do not accelerate the next action to catch up after the reading hold.
+        if(!event||(elapsed>=duration&&captionElapsed>=skillCaptionHold(event,speed))) {
+          clean();index++;elapsed=0;captionElapsed=0;impact=false;
           const next=result.events[index-1];
           if(!next) {
             if(reduced){closed=true;finish(result.won);return;}
