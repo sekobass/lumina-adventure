@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newGame,addTeam,recruit,teamById,train} from '../src/game.js';
+import {newGame,addTeam,recruit,teamById,train,rank} from '../src/game.js';
 import {playbackTiming} from '../src/arena.js';
 import {parseSave} from '../src/storage.js';
 import {prepareExpedition,beginExpedition,endTurn,hasKey,teamReadiness,sortieIssue,expeditionGoal,planSortie,commitSortie,addUnassignedTeam} from '../src/expedition.js';
@@ -78,4 +78,9 @@ test('learning experience, reward milestones and restored history remain unchang
   assert.equal(restored.materials.gear,1);
   assert.equal(restored.studyCount,5);
   assert.equal(restored.points,15);
+});
+
+test('SS and SSS rank boundaries remain distinct for individual and team scores',()=>{
+  for(const [p,label] of [[970,'S＋'],[1249,'S＋'],[1250,'SS'],[1649,'SS'],[1650,'SSS']])assert.equal(rank(p),label);
+  for(const [p,label] of [[5250,'S＋'],[6999,'S＋'],[7000,'SS'],[9499,'SS'],[9500,'SSS']])assert.equal(rank(p,true),label);
 });
