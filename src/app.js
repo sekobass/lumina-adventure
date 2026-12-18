@@ -553,6 +553,7 @@ app.addEventListener('click',event=>{
   if(event.target.matches('[data-bulk-team]')){const id=event.target.dataset.bulkTeam;if(event.target.checked)bulkSelected.add(id);else bulkSelected.delete(id);const b=app.querySelector('[data-action="bulk-delete"]');if(b)b.textContent='選んだチームを消す（'+bulkSelected.size+'）';return;}
   const node=event.target.closest('[data-action]');
   if(!node)return;
+  if(node.disabled)return;
   const {action,value}=node.dataset;
   const team=teamById(g,value);
   const m=member();
@@ -705,7 +706,7 @@ app.addEventListener('click',event=>{
     delete g.members[uid];g.materials.stone+=byId[m.species].rarity;uid=null;save();go('book');
   } else if(action==='question'){if(question&&(!feedback||performance.now()<nextAllowed))return;drawQuestion();render();}
   else if(action==='select-answer'){if(!question||feedback||!question.options||!Object.hasOwn(question.options,value))return;selectedAnswer=Number(value);render();}
-  else if(action==='confirm-answer'){if(!question||feedback)return;if(question.options){if(selectedAnswer>=0)answer(question.options[selectedAnswer]);}else if(answerInput.trim())answer(answerInput.normalize('NFKC').trim());}
+  else if(action==='confirm-answer'){if(!question||feedback)return;if(question.options){if(selectedAnswer>=0)answer(question.options[selectedAnswer]);}else if(answerInput.trim()){const v=answerInput.normalize('NFKC').trim();answer(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)?String(Number(v)):v);}}
   else if(action==='hint'){hinted=true;render();}
   else if(action==='export') {
     const raw=loadIssue?localStorage.getItem(saveKey):JSON.stringify(g,null,2);
