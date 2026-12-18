@@ -592,3 +592,5 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
 .secret-ticket-panel{margin:.35rem auto;padding:.35rem .6rem;border:2px solid #d5ac55;border-radius:12px;background:#fff5d8;color:#503b25}.secret-ticket-panel p{margin:.2rem 0}.secret-ticket-panel progress{width:min(100%,260px);height:12px}.secret-ticket-panel .actions{margin:.25rem 0;justify-content:center}.secret-ticket-panel button:disabled{opacity:.6;cursor:not-allowed}
 
 .study-fixed-controls{display:flex;justify-content:space-between;gap:12px;margin:12px 0;min-height:44px}.study-fixed-controls button{min-width:110px}.study-choices button[aria-pressed=true]{outline:3px solid #ac477b;background:#f5dce8;color:#503040}.study-choices button:disabled{opacity:1}.study-fixed-controls button:disabled{opacity:.45;pointer-events:none}
+
+.rank-SS{background:linear-gradient(135deg,#8a2236,#d56735);color:#fff}.rank-SSS{background:linear-gradient(135deg,#5533a3,#ab347e);color:#fff;box-shadow:0 0 0 1px #e2b76a}.rank-tag{white-space:nowrap}
