@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
   const old=newGame();old.started=true;old.coins=825;
   train(old,'u1',questions[0],questions[0].answer,false,1000);
   await p.goto(process.env.LUMINA_URL||'http://127.0.0.1:4178/');
-  assert.equal(await p.locator('.version').innerText(),'v0.18');
+  assert.equal(await p.locator('.version').innerText(),'v0.19');
   await p.evaluate(([k,g])=>localStorage.setItem(k,JSON.stringify(g)),[saveKey,old]);
   await p.reload();await act('start');
   assert.deepEqual((await saved()).history,old.history);
@@ -37,7 +37,7 @@ const assert=require('node:assert/strict');
   assert.equal(await p.locator('.roulette-card').count(),3);
   await p.locator('.summon-reveal').waitFor({timeout:6000});
   await p.locator('dialog [data-value=book]').click();
-  await act('nav','study');await act('question');await act('answer','0');
+  await act('nav','study');await act('question');await act('select-answer','0');await act('confirm-answer');
   assert.equal((await saved()).history.length,2);
   await act('nav','teams');await act('bulk-mode');await act('bulk-all');await act('bulk-none');
   const g=await saved();
@@ -50,7 +50,7 @@ const assert=require('node:assert/strict');
   await p.waitForTimeout(40);
   await act('skip');await p.locator('dialog').waitFor();
   assert.deepEqual(errors,[]);
-  console.log('v0.18 Chromium passed at 1280x720');
+  console.log('v0.19 Chromium passed at 1280x720');
  }catch(e){console.error(errors,(await p.locator('body').innerText()).slice(0,250));throw e;}
  finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
