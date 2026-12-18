@@ -24,7 +24,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.18';
+const version='v0.19';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -313,7 +313,7 @@ function bookRows(){
   }).join('');
 }
 function book(){
-  return '<section class="screen paper"><div class="screen-heading"><div><span class="chapter">'+Object.keys(g.seen).filter(id=>!byId[id].secret).length+' / 200</span><h1>ずかん</h1></div><div class="actions">'+button('なかまをよぶ · コイン75','summon','','primary')+(g.materials.rare?button('レアなかまチケット ×'+g.materials.rare,'summon','rare'):'')+'</div></div><div class="filters"><input id="book-search" aria-label="ずかんでさがす" placeholder="名前・番号でさがす" value="'+escape(bookQuery)+'"><select id="book-filter" aria-label="ずかんでえらぶ">'+[['all','全部'],['owned','見つけた'],['favorite','お気に入り']].map(([v,l])=>option(l,v,bookFilter===v)).join('')+'</select></div><div class="book-grid">'+bookRows()+'</div><section class="secret-book">'+secretBook()+'</section></section>';
+  return '<section class="screen paper"><div class="screen-heading"><div><span class="chapter">'+Object.keys(g.seen).filter(id=>!byId[id].secret).length+' / 200</span><h1>ずかん</h1></div><div class="actions">'+button('なかまをよぶ · コイン75','summon','','primary')+button('10連ガチャ · コイン750','summon','coin10')+button('10連ガチャ · チケット10枚','summon','ticket10')+(g.materials.rare?button('レアなかまチケット ×'+g.materials.rare,'summon','rare'):'')+'</div></div><div class="filters"><input id="book-search" aria-label="ずかんでさがす" placeholder="名前・番号でさがす" value="'+escape(bookQuery)+'"><select id="book-filter" aria-label="ずかんでえらぶ">'+[['all','全部'],['owned','見つけた'],['favorite','お気に入り']].map(([v,l])=>option(l,v,bookFilter===v)).join('')+'</select></div><div class="book-grid">'+bookRows()+'</div><section class="secret-book">'+secretBook()+'</section></section>';
 }
 function radar(s){
   const values=[s.hp/2,s.atk*1.8,s.def*2.6,s.mag*1.8,s.spd*2.4];
@@ -349,7 +349,9 @@ function status(){
   const arrow=(direction,label,letter)=>'<button data-action="status-step" data-value="'+direction+'" aria-label="'+label+'" '+(statusOrder.length<2?'disabled':'')+'>'+letter+'</button>';
   return '<section class="screen paper status"><div class="status-pager">'+arrow(-1,'前のなかま','←')+'<small>'+(index+1)+' / '+statusOrder.length+'</small>'+arrow(1,'次のなかま','→')+'</div><div class="screen-heading"><div><span class="chapter">'+s.id.toUpperCase()+' · '+elementLabels[s.element]+' · '+roleLabels[skillRole(s)]+(s.type?' · '+escape(s.type):'')+'</span><h1>'+escape(s.name)+'</h1>'+rarity(s)+'</div><div class="actions">'+button(m.favorite?'★ お気に入り':'☆ お気に入り','favorite')+button('とじる','close')+'</div></div><div class="status-grid"><div class="portrait panel">'+img(s)+'<div class="status-basics"><strong>Lv.'+m.level+'　'+rankTag(rank(p))+'</strong>'+gauge('体力',Math.ceil(stat.hp*hpRatio(g,uid)),stat.hp)+levelGauge(m)+'</div>'+(duplicates.length>1?'<label class="individual-picker">なかま<select id="individual">'+duplicates.map(([id,x])=>option(id+'　Lv.'+x.level,id,id===uid)).join('')+'</select></label>':'')+'<details class="member-abilities"'+desktopOpen+'><summary>強さのグラフ</summary><div class="combat-basics"><h2>強さ '+p+'</h2>'+radar(stat)+'<dl class="member-values">'+Object.entries(statNames).filter(([key])=>key!=='hp').map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+stat[key]+'</dd></div>').join('')+'</dl></div></details>'+linkPanel(s)+'</div>'+skillPanel(s,skillInformation(s,m))+'<details class="panel stat-panel member-equipment"'+desktopOpen+'><summary>そうび・進化・パワーアップ</summary><h2>そうび</h2>'+equipment.map(slot=>'<label>'+gearNames[slot]+(m.gear[slot]?img(items[m.gear[slot]],'gear-icon'):'')+'<select data-equip="'+slot+'">'+option('そうびなし','',!m.gear[slot])+Object.entries(g.inventory).filter(([id])=>items[id].slot===slot).map(([id,n])=>option(itemName(items[id])+' ×'+n,id,m.gear[slot]===id)).join('')+'</select></label>').join('')+'<div class="actions">'+button('おまかせ','auto-gear')+button('全部外す','clear-gear')+(g.materials.gear?button('そうびチケットを使う','gear-ticket'):'')+'</div><h2>強くする</h2><p>'+(canEvolve(m)?'進化：Lv.'+s.evolutionLevel+' ＋ 進化アイテム':'進化はないよ')+'<br>パワーアップ：Lv.8 ＋ パワーアップアイテム（'+m.awaken+'/5）</p><div class="actions">'+button('強くする ×'+g.materials.stone,'upgrade','stone')+button('進化 ×'+g.materials.evolve,'upgrade','evolve','primary')+button('パワーアップ ×'+g.materials.awaken,'upgrade','awaken')+'</div><div class="actions">'+Object.entries(g.inventory).filter(([id])=>Number(id.slice(1))>60).map(([id,n])=>button(escape(itemName(items[id]))+' ×'+n,'material',id)).join('')+'</div>'+(duplicates.length>1?button('おわかれしてアイテムをもらう','salvage'):'')+'</details></div></section>';
 }
+let selectedAnswer=-1, nextAllowed=0, answerInput='';
 function drawQuestion(){
+  selectedAnswer=-1;nextAllowed=0;answerInput='';
   const pool=category==='retry'?retryQuestions(g):questions.filter(q=>q.subject===category);
   if(category==='dynamic'){
     const recent=new Set(g.history.slice(-50).map(h=>h.id));
@@ -374,10 +376,15 @@ function drawQuestion(){
   }
   feedback=null;hinted=false;startedAt=performance.now();
 }
+function studyChoices(){
+  const locked=Boolean(feedback);
+  const choices=question.options?question.options.map((x,i)=>'<button type="button" data-action="select-answer" data-value="'+i+'" aria-pressed="'+(selectedAnswer===i)+'" class="'+(selectedAnswer===i?'current':'')+'" '+(locked?'disabled':'')+'>'+escape(x)+'</button>').join(''):'<form id="dynamic-form"><input name="answer" aria-label="答え" inputmode="decimal" required value="'+escape(answerInput)+'" '+(locked?'disabled':'')+'></form>';
+  return '<div class="answers study-choices">'+choices+'</div><div class="study-fixed-controls"><button type="button" data-action="question" '+(!locked||performance.now()<nextAllowed?'disabled':'')+'>次の問題</button><button type="button" class="primary" data-action="confirm-answer" '+(locked||(!question.options? !answerInput.trim():selectedAnswer<0)?'disabled':'')+'>答える</button></div>';
+}
 function study(){
   if(!member()) uid=memberEntries()[0][0];
   const m=byId[member().species];
-  return '<section class="screen paper study"><div class="screen-heading"><div><h1>学習</h1></div>'+button('ぼうけんへ','nav','adventure')+'</div><div class="study-layout"><aside class="panel study-partner">'+img(m)+'<label>学習するなかま<select id="partner">'+memberEntries().map(([id,x])=>option(byId[x.species].name+' Lv.'+x.level,id,id===uid)).join('')+'</select></label><p>とけるとなかまが強くなるよ！</p><small>1問からできるよ。</small></aside><div class="panel question"><label>問題をえらぶ<select id="subject">'+[...Object.entries(studyLabels),['dynamic','計算（ランダム）'],['retry','まちがえた問題']].map(([id,l])=>option(l,id,category===id)).join('')+'</select></label>'+(question?'<div class="question-body">'+(question.passage?'<h2>'+escape(question.title)+'</h2><p class="passage">'+escape(question.passage)+'</p>':'')+'<h2>'+escape(question.text)+'</h2>'+(feedback?'<div class="feedback"><b>'+(feedback.correct?'正解！　+'+feedback.xp+' すすんだ！'+(feedback.repeat?'':'　+3 ポイント'):'答え '+escape(question.answer))+'</b><p>'+escape(question.explanation)+'</p>'+(feedback.levels?'<p>レベルアップ！ もっと強くなった！ ＋'+feedback.delta+'</p>':'')+(feedback.promotion?'<p class="promotion">ランクアップ '+feedback.promotion+'</p>':'')+(feedback.reward?'<p>ゲット！ '+escape(simpleReward(feedback.reward))+'</p>':'')+(canEvolve(member())&&member().level>=byId[member().species].evolutionLevel?'<p>進化できるレベルになったよ！</p>':'')+button('次の問題','question','','primary')+'</div>':'<div class="answers">'+(question.options?question.options.map((x,i)=>button(escape(x),'answer',i)).join(''):'<form id="dynamic-form"><input name="answer" aria-label="答え" inputmode="decimal" required>'+button('答える','submit-answer','','primary')+'</form>')+'</div><div class="actions">'+button('ヒント','hint')+'</div>'+(hinted?'<p class="hint">'+escape(question.hint)+(question.evidence?'　'+escape(question.evidence):'')+'</p>':''))+'</div>':'<p>'+(category==='retry'?'やりなおす問題はないよ。':'1問からできるよ。')+'</p>'+(category==='retry'?'':button('問題をとく','question','','primary')))+'</div></div></section>';
+  return '<section class="screen paper study"><div class="screen-heading"><div><h1>学習</h1></div>'+button('ぼうけんへ','nav','adventure')+'</div><div class="study-layout"><aside class="panel study-partner">'+img(m)+'<label>学習するなかま<select id="partner">'+memberEntries().map(([id,x])=>option(byId[x.species].name+' Lv.'+x.level,id,id===uid)).join('')+'</select></label><p>とけるとなかまが強くなるよ！</p><small>1問からできるよ。</small></aside><div class="panel question"><label>問題をえらぶ<select id="subject">'+[...Object.entries(studyLabels),['dynamic','計算（ランダム）'],['retry','まちがえた問題']].map(([id,l])=>option(l,id,category===id)).join('')+'</select></label>'+(question?'<div class="question-body">'+(question.passage?'<h2>'+escape(question.title)+'</h2><p class="passage">'+escape(question.passage)+'</p>':'')+'<h2>'+escape(question.text)+'</h2>'+studyChoices()+(feedback?'<div class="feedback"><b>'+(feedback.correct?'正解！　+'+feedback.xp+' すすんだ！'+(feedback.repeat?'':'　+3 ポイント'):'答え '+escape(question.answer))+'</b><p>'+escape(question.explanation)+'</p>'+(feedback.levels?'<p>レベルアップ！ もっと強くなった！ ＋'+feedback.delta+'</p>':'')+(feedback.promotion?'<p class="promotion">ランクアップ '+feedback.promotion+'</p>':'')+(feedback.reward?'<p>ゲット！ '+escape(simpleReward(feedback.reward))+'</p>':'')+(canEvolve(member())&&member().level>=byId[member().species].evolutionLevel?'<p>進化できるレベルになったよ！</p>':'')+'</div>':'<div class="actions">'+button('ヒント','hint')+'</div>'+(hinted?'<p class="hint">'+escape(question.hint)+(question.evidence?'　'+escape(question.evidence):'')+'</p>':''))+'</div>':'<p>'+(category==='retry'?'やりなおす問題はないよ。':'1問からできるよ。')+'</p>'+(category==='retry'?'':button('問題をとく','question','','primary')))+'</div></div></section>';
 }
 function parents(){
   const rows=Object.entries(subjects).map(([id,name])=>{const h=g.history.filter(x=>x.subject===id);const n=h.filter(x=>x.correct).length;return '<tr><th>'+name+'</th><td>'+h.length+'</td><td>'+(h.length?Math.round(n/h.length*100)+'%':'—')+'</td><td>'+(h.length?(h.reduce((a,x)=>a+x.ms,0)/h.length/1000).toFixed(1)+'秒':'—')+'</td><td>'+h.filter(x=>x.hinted).length+'</td></tr>';});
@@ -515,12 +522,15 @@ function download(name,contents,type) {
 }
 function answer(value) {
   if(!question||feedback)return;
+  nextAllowed=performance.now()+2000;
   const before=rank(power(stats(byId[member().species],member())));
   feedback=train(g,uid,question,value,hinted,Math.round(performance.now()-startedAt));
   const after=rank(power(stats(byId[member().species],member())));
   if(before!==after)feedback.promotion=before+' → '+after;
   save();render();
   if(feedback.secretTicket)say('ひみつガチャ券を1枚ゲット！');
+  const current=question;
+  setTimeout(()=>{if(page==='study'&&question===current&&feedback){const b=app.querySelector('.study-fixed-controls [data-action="question"]');if(b)b.disabled=false;}},2050);
 }
 // Prevent casual copying of study material, but leave answer inputs and accessibility intact.
 const protectedStudy=node=>node instanceof Element&&node.closest('.question-body')&&!node.closest('input,textarea,select,[contenteditable="true"]');
@@ -538,12 +548,7 @@ document.addEventListener('copy',event=>{
   if(page!=='study'||event.target instanceof Element&&event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
   event.preventDefault();
 });
-app.addEventListener('submit',event=>{
-  if(event.target.id!=='dynamic-form') return;
-  event.preventDefault();
-  const value=new FormData(event.target).get('answer').normalize('NFKC').trim();
-  if(value) answer(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)?String(Number(value)):value);
-});
+app.addEventListener('submit',event=>{if(event.target.id==='dynamic-form')event.preventDefault();});
 app.addEventListener('click',event=>{
   if(event.target.matches('[data-bulk-team]')){const id=event.target.dataset.bulkTeam;if(event.target.checked)bulkSelected.add(id);else bulkSelected.delete(id);const b=app.querySelector('[data-action="bulk-delete"]');if(b)b.textContent='選んだチームを消す（'+bulkSelected.size+'）';return;}
   const node=event.target.closest('[data-action]');
@@ -698,8 +703,9 @@ app.addEventListener('click',event=>{
     if(g.lastSortie)g.lastSortie.ids=g.lastSortie.ids.filter(x=>x!==uid);
     if(g.expedition){delete g.expedition.hp[uid];g.expedition.used=g.expedition.used.filter(id=>id!==uid);}
     delete g.members[uid];g.materials.stone+=byId[m.species].rarity;uid=null;save();go('book');
-  } else if(action==='question'){drawQuestion();render();}
-  else if(action==='answer') answer(question.options[Number(value)]);
+  } else if(action==='question'){if(question&&(!feedback||performance.now()<nextAllowed))return;drawQuestion();render();}
+  else if(action==='select-answer'){if(!question||feedback||!question.options||!Object.hasOwn(question.options,value))return;selectedAnswer=Number(value);render();}
+  else if(action==='confirm-answer'){if(!question||feedback)return;if(question.options){if(selectedAnswer>=0)answer(question.options[selectedAnswer]);}else if(answerInput.trim())answer(answerInput.normalize('NFKC').trim());}
   else if(action==='hint'){hinted=true;render();}
   else if(action==='export') {
     const raw=loadIssue?localStorage.getItem(saveKey):JSON.stringify(g,null,2);
@@ -710,6 +716,7 @@ app.addEventListener('click',event=>{
   } else if(action==='reduced'){g.reduced=!g.reduced;save();render();}
 });
 app.addEventListener('input',event=>{
+  if(event.target.matches('#dynamic-form input')){answerInput=event.target.value;const b=app.querySelector('[data-action="confirm-answer"]');if(b)b.disabled=!answerInput.trim();return;}
   const {id,value}=event.target;
   if(id==='team-search'){
     teamQuery=value;const list=app.querySelector('.team-scroll');list.innerHTML=teamRows();list.scrollTop=0;
