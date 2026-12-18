@@ -357,15 +357,14 @@ function drawQuestion(){
   if(category==='dynamic'){
     const recent=new Set(g.history.slice(-50).map(h=>h.id));
     for(let n=0;n<20;n++){
-      question=generateQuestion(5);
+      question=generateQuestion(adaptiveLevel(g.history,'calculation'));
       if(!recent.has(question.id))break;
     }
   }
   else {
     const level=adaptiveLevel(g.history,category);
     const difficulty=pool.filter(q=>q.level===level);
-    const recent=new Set(g.history.slice(-50).map(h=>h.id));
-    const eligible=category!=='retry'&&difficulty.some(q=>!recent.has(q.id))?difficulty:pool;
+    const eligible=category!=='retry'&&difficulty.length?difficulty:pool;
     const selection=studyPool(eligible,g.history,category==='retry');
     question=selection.length?selection[Math.floor(Math.random()*selection.length)]:null;
     if(question) question={...question,options:question.options?[...question.options]:null};
