@@ -1,3 +1,4 @@
+import {refreshed} from './study-v020.js?v=0.20';
 import {extra} from './study-v09.js?v=0.9';
 import { readings } from './reading.js?v=0.9';
 
@@ -185,7 +186,7 @@ const readingQuestions = readings.flatMap((passage, i) => {
     };
   });
 });
-export const questions = [
+const legacyQuestions = [
   ...readingQuestions,
   ...rows('word', word),
   ...rows('calculation', calculation),
@@ -193,7 +194,8 @@ export const questions = [
   ...rows('science', science),
   ...extra,
 ];
-export const questionsById = Object.fromEntries(questions.map((question) => [question.id, question]));
+export const questions = refreshed;
+export const questionsById = Object.fromEntries([...legacyQuestions,...questions].map((question) => [question.id, question]));
 
 export function generateQuestion(level, random = Math.random) {
   const n = (max) => 1 + Math.floor(random() * max);
