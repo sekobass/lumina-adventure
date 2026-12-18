@@ -67,7 +67,7 @@ const path=require('node:path');
   await p.reload();await act('start');await act('nav','summoning');
   assert.equal(await p.locator('.secret-button').count(),0);
   await act('nav','study');await p.selectOption('#partner','u4');
-  await act('question');await act('answer','0');
+  await act('question');await act('select-answer','0');await act('confirm-answer');
   assert.equal((await read()).history.at(-1).uid,'u4');
   const party=await read();
   assert(setSlot(party,'t1',3,'u4'));
