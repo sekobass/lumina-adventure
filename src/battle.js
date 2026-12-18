@@ -24,6 +24,7 @@ const alive = (units) => units.filter((u) => u.hp > 0);
 const snapshot = (units) =>
   units.map((u) => ({ key: u.key, hp: u.hp, max: u.stats.hp, effects: Object.keys(u.effects) }));
 
+export const enemyDifficulty = n => n<=20?1:n<=40?1.10:n<=60?1.20:n<=80?1.30:1.45;
 export function enemiesFor(floor) {
   return floor.enemies.map((id, i) => {
     const slot = floor.slots[i],
@@ -31,7 +32,8 @@ export function enemiesFor(floor) {
     const member = { ...newMember(), level: floor.level + (boss ? 1 : 0), evolved: boss };
     const s = stats(byId[id], member);
     for (const key of ['hp', 'atk', 'mag', 'def', 'res'])
-      s[key] = Math.round(s[key] * floor.scale * (boss ? 1.13 : 1));
+      s[key] = Math.round(s[key] * floor.scale * enemyDifficulty(floor.number) * (boss ? 1.13 : 1));
+    if(floor.number>=70)s.spd=Math.round(s.spd*1.06);
     return {
       ...byId[id],
       slot,
