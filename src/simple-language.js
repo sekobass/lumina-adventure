@@ -1,10 +1,10 @@
-import {nextXp} from './game.js?v=0.17';
+import {nextXp} from './game.js?v=0.20';
 
 export const regionNames={meadow:'草原',forest:'森',stream:'川',cave:'どうくつ',volcano:'火山',snow:'雪原',ruins:'いせき',tower:'まほうのとう'};
 export const elementLabels={fire:'ほのお',water:'水',wood:'草',light:'光',dark:'やみ'};
 export const encounterLabels={scout:'てき',elite:'強いてき',boss:'ボス'};
 export const roleLabels={'物理攻撃':'たたく','魔法攻撃':'まほう','回復':'なかまを元気に','防御':'なかまを守る','味方強化':'なかまをおうえん','状態異常':'てきをじゃまする','特殊攻撃':'後ろをねらう'};
-export const studyLabels={reading:'文を読む',word:'算数の文しょう問題',calculation:'計算',language:'漢字とことば',science:'理科・社会'};
+export const studyLabels={reading:'文を読む',word:'算数の文しょう問題',calculation:'計算',language:'漢字とことば',science:'理科・社会',logic:'論理・推理'};
 export const xpRemaining=member=>member.level>=999?0:Math.max(0,nextXp(member.level)-member.xp);
 
 const moves={'一撃':'ひとふり','魔法':'まほう','守り':'守り','いやし':'いやし','狙撃':'ねらいうち','炎':'ほのお','追い風':'おいかぜ','封印':'じゃま','子守歌':'子守歌','光技':'光のわざ'};
