@@ -3,7 +3,7 @@ import {skillLevelFor} from './skill-rules.js?v=0.17';
 import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.9';
 import manifest from '../lumina_assets/manifest.json?v=0.9' with {type:'json'};
 import data from './data/adventure.json?v=0.9' with {type:'json'};
-import {questionFromId} from './data/questions.js?v=0.9';
+import {questionFromId} from './data/questions.js?v=0.20';
 
 import roster from '../design/v09-character-roster.json?v=0.9' with {type:'json'};
 export const saveKey = 'lumina-adventure-v1';
@@ -33,7 +33,7 @@ export const items = Object.fromEntries(data.items.map((entry,i) => {
   return [item.id,item];
 }));
 export const equipment = ['weapon','armor','accessory'];
-export const subjects = {reading:'読解',word:'算数文章題',calculation:'計算',language:'漢字・語彙',science:'理科・社会'};
+export const subjects = {reading:'読解',word:'算数文章題',calculation:'計算',language:'漢字・語彙',science:'理科・社会',logic:'論理・推理'};
 export const elementNames = {fire:'火',wood:'森',water:'水',light:'光',dark:'闇'};
 export const roleNames = {fighter:'前衛',magic:'魔法',guard:'守り',support:'支援',scout:'速攻'};
 export const milestones = {3:['stone','強化素材'],5:['gear','装備交換券'],10:['evolve','進化素材'],20:['awaken','覚醒素材'],30:['rare','レア仲間交換券']};
