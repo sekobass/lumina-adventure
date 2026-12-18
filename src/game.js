@@ -1,3 +1,4 @@
+import {expansion} from './expansion-v022.js?v=0.22';
 import {secrets,secretPool,migrateSecrets,recordStudy,recordItem,checkSecrets} from './secrets.js';
 import {skillLevelFor} from './skill-rules.js?v=0.17';
 import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.21';
@@ -17,6 +18,7 @@ for(const entry of roster.characters){
   byId[entry.id]={...asset,...entry};
 }
 for(const m of secrets)byId[m.id]=m;
+for(const m of expansion(Object.values(byId)))byId[m.id]=m;
 export function drawSecret(g,random=Math.random){
   const pool=secretPool(migrateSecrets(g,byId));
   if(!pool.length||g.secrets.tickets<1)return null;
