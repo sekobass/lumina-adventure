@@ -8,13 +8,13 @@ export const adventureRules = Object.freeze({
   comboXp: .03,
   linkPower: .03,
   trainingXp: 62,
-  advancedTrainingXp: 18,
+  advancedTrainingXp: 32,
   bossFocusStart: 240,
   bossFocusMax: .50,
   gear: ['i020','i040','i060'],
-  rankLabels: ['E−','E','E＋','D−','D','D＋','C−','C','C＋','B−','B','B＋','A−','A','A＋','S−','S','S＋'],
-  individualThresholds: [148,165,185,207,231,259,290,325,365,410,460,515,580,650,735,835,970],
-  teamThresholds: [240,340,460,595,750,925,1120,1340,1590,1870,2190,2550,2960,3420,3940,4530,5250],
+  rankLabels: ['E−','E','E＋','D−','D','D＋','C−','C','C＋','B−','B','B＋','A−','A','A＋','S−','S','S＋','SS','SSS'],
+  individualThresholds: [148,165,185,207,231,259,290,325,365,410,460,515,580,650,735,835,970,1250,1650],
+  teamThresholds: [240,340,460,595,750,925,1120,1340,1590,1870,2190,2550,2960,3420,3940,4530,5250,7000,9500],
 });
 export const trainingMilestones = {
   3: ['stone', 2, '強化素材 ×2'],

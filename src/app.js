@@ -1,18 +1,18 @@
 import {adaptiveLevel} from './data/study-v020.js?v=0.20';
 import {secrets,secretPool,recordItem} from './secrets.js';
-import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.20';
-import {skillInformation,skillRole} from './skill-information.js?v=0.20';
-import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.20';
-import {adventureRules as rules} from './data/gameplay.js?v=0.9';
-import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.20';
+import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.21';
+import {skillInformation,skillRole} from './skill-information.js?v=0.21';
+import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.21';
+import {adventureRules as rules} from './data/gameplay.js?v=0.21';
+import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.21';
 import {
   art,regions,byId,items,stages,starters,equipment,subjects,saveKey,newGame,teamById,
   lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,drawSecret,drawBatch,studyPool,canEvolve,equip,availableEquipment,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
-} from './game.js?v=0.20';
-import {enemiesFor} from './battle.js?v=0.20';
+} from './game.js?v=0.21';
+import {enemiesFor} from './battle.js?v=0.21';
 import {questions,generateQuestion} from './data/questions.js?v=0.20';
-import {load,persist,parseSave,csv} from './storage.js?v=0.20';
-import {mountArena} from './arena.js?v=0.20';
+import {load,persist,parseSave,csv} from './storage.js?v=0.21';
+import {mountArena} from './arena.js?v=0.21';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
@@ -25,7 +25,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.20';
+const version='v0.21';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -64,7 +64,7 @@ function gauge(label,value,max) {
   return '<span class="gauge"><small>'+label+' '+value+'/'+max+'</small><progress aria-label="'+label+'" value="'+value+'" max="'+max+'"></progress></span>';
 }
 function rankTag(value) {
-  return '<b class="rank-tag rank-'+value[0]+'">'+value+'</b>';
+  return '<b class="rank-tag rank-'+(['SS','SSS'].includes(value)?value:value[0])+'">'+value+'</b>';
 }
 function dispatchButton(teamId,label='たたかう！'){
   const active=g.expedition?.phase==='active';

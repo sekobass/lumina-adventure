@@ -1,6 +1,6 @@
 import {secrets,secretPool,migrateSecrets,recordStudy,recordItem,checkSecrets} from './secrets.js';
 import {skillLevelFor} from './skill-rules.js?v=0.17';
-import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.9';
+import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.21';
 import manifest from '../lumina_assets/manifest.json?v=0.9' with {type:'json'};
 import data from './data/adventure.json?v=0.9' with {type:'json'};
 import {questionFromId} from './data/questions.js?v=0.20';
