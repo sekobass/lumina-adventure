@@ -42,12 +42,12 @@ function calc(i){
 }
 function logic(i){
  const j=Math.floor(i/5),level=1+i%5,a=pick(names,j),b=pick(names,j+1),c=pick(names,j+2),d=pick(names,j+3);
- const obj=pick(objects,Math.floor(j/10)),place=pick(places,j),n=10+j;
+ const obj=pick(objects,Math.floor(j/10)),place=pick(places,j+Math.floor(j/10)),n=10+j;
  const defs=[
  [a+'は'+b+'より先に'+place+'へ来ました。'+b+'は'+c+'より先に来ました。最初に来たのは？',a,[b,c,'不明'],'先に来た順を並べる。'],
  [a+'は'+b+'より'+obj+'を多く持ち、'+c+'は'+b+'より少なく持っています。一番少ないのは？',c,[a,b,'不明'],'多い順に並べる。'],
  [赤、青、黄、緑の順に'+obj+'を並べ、同じ順番を繰り返します。'+n+'番目の色は？',colors[(n-1)%4],colors.slice(0,4).filter(x=>x!==colors[(n-1)%4]),'4個ずつのまとまりを考える。'],
- [a+'は'+b+'より前、'+c+'は'+a+'より前、'+d+'は'+b+'より後ろに並びます。2番目は？',a,[b,c,d],'前後の条件を一つずつつなぐ。'],
+ [a+'は'+b+'より前、'+c+'は'+a+'より前、'+d+'は'+b+'より後ろに'+place+'で'+obj+'を持って並びます。2番目は？',a,[b,c,d],'前後の条件を一つずつつなぐ。'],
  [赤い箱には'+n+'個、青い箱には赤より3個多く、白い箱には青より5個少なく'+obj+'があります。一番少ない箱は？','白い箱',['赤い箱','青い箱','同じ'],'箱ごとの個数を比べる。']
  ];
  const [text,answer,wrong,hint]=defs[level-1];
@@ -69,6 +69,7 @@ export function adaptiveLevel(history,subject){
  const recent=history.filter(h=>h.subject===subject).slice(-15);
  if(recent.length<5)return 1;
  const rate=recent.filter(h=>h.correct).length/recent.length;
- const base=Math.min(5,1+Math.floor(history.filter(h=>h.subject===subject&&h.correct).length/12));
+ const base=Math.min(5,1+Math.floor(new Set(history.filter(h=>h.subject===subject&&h.correct).map(h=>h.id)).size/12));
+ if(rate<.5)return 1;
  return Math.max(1,Math.min(5,base+(rate>=.85?1:rate<.5?-2:rate<.7?-1:0)));
 }
