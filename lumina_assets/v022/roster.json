@@ -1,0 +1,902 @@
+[
+  {
+    "id": "m221",
+    "name": "クリスタルスコル",
+    "element": "water",
+    "role": "fighter",
+    "rarity": 5,
+    "image": "v022/m221.png",
+    "category": "animal"
+  },
+  {
+    "id": "m222",
+    "name": "月角クワガ",
+    "element": "dark",
+    "role": "fighter",
+    "rarity": 4,
+    "image": "v022/m222.png",
+    "category": "animal"
+  },
+  {
+    "id": "m223",
+    "name": "城甲カブト",
+    "element": "light",
+    "role": "guard",
+    "rarity": 5,
+    "image": "v022/m223.png",
+    "category": "animal"
+  },
+  {
+    "id": "m224",
+    "name": "リーフマンティス",
+    "element": "wood",
+    "role": "scout",
+    "rarity": 3,
+    "image": "v022/m224.png",
+    "category": "animal"
+  },
+  {
+    "id": "m225",
+    "name": "月羽モルフォ",
+    "element": "light",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m225.png",
+    "category": "animal"
+  },
+  {
+    "id": "m226",
+    "name": "てんとうメディカ",
+    "element": "fire",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m226.png",
+    "category": "animal"
+  },
+  {
+    "id": "m227",
+    "name": "ほたるランプ",
+    "element": "light",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m227.png",
+    "category": "animal"
+  },
+  {
+    "id": "m228",
+    "name": "ピエロスパイダ",
+    "element": "dark",
+    "role": "scout",
+    "rarity": 3,
+    "image": "v022/m228.png",
+    "category": "animal"
+  },
+  {
+    "id": "m229",
+    "name": "ハニーランサー",
+    "element": "light",
+    "role": "fighter",
+    "rarity": 4,
+    "image": "v022/m229.png",
+    "category": "animal"
+  },
+  {
+    "id": "m230",
+    "name": "薬師カタツムリ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m230.png",
+    "category": "animal"
+  },
+  {
+    "id": "m231",
+    "name": "星読みキリン",
+    "element": "light",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m231.png",
+    "category": "animal"
+  },
+  {
+    "id": "m232",
+    "name": "象王エレファント",
+    "element": "water",
+    "role": "guard",
+    "rarity": 5,
+    "image": "v022/m232.png",
+    "category": "animal"
+  },
+  {
+    "id": "m233",
+    "name": "紫角ライノ",
+    "element": "dark",
+    "role": "fighter",
+    "rarity": 5,
+    "image": "v022/m233.png",
+    "category": "animal"
+  },
+  {
+    "id": "m234",
+    "name": "炎王レオガル",
+    "element": "fire",
+    "role": "fighter",
+    "rarity": 5,
+    "image": "v022/m234.png",
+    "category": "animal"
+  },
+  {
+    "id": "m235",
+    "name": "影豹パンサー",
+    "element": "dark",
+    "role": "scout",
+    "rarity": 4,
+    "image": "v022/m235.png",
+    "category": "animal"
+  },
+  {
+    "id": "m236",
+    "name": "雷走チータ",
+    "element": "light",
+    "role": "scout",
+    "rarity": 4,
+    "image": "v022/m236.png",
+    "category": "animal"
+  },
+  {
+    "id": "m237",
+    "name": "大角バイソン",
+    "element": "fire",
+    "role": "guard",
+    "rarity": 5,
+    "image": "v022/m237.png",
+    "category": "animal"
+  },
+  {
+    "id": "m238",
+    "name": "盾カバ",
+    "element": "water",
+    "role": "guard",
+    "rarity": 4,
+    "image": "v022/m238.png",
+    "category": "animal"
+  },
+  {
+    "id": "m239",
+    "name": "風駆ゼブラ",
+    "element": "water",
+    "role": "scout",
+    "rarity": 3,
+    "image": "v022/m239.png",
+    "category": "animal"
+  },
+  {
+    "id": "m240",
+    "name": "赤牙ボア",
+    "element": "fire",
+    "role": "fighter",
+    "rarity": 3,
+    "image": "v022/m240.png",
+    "category": "animal"
+  },
+  {
+    "id": "m241",
+    "name": "拳王クロコ",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 4,
+    "image": "v022/m241.png",
+    "category": "animal"
+  },
+  {
+    "id": "m242",
+    "name": "カメレオンメイジ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m242.png",
+    "category": "animal"
+  },
+  {
+    "id": "m243",
+    "name": "僧侶ケロ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m243.png",
+    "category": "animal"
+  },
+  {
+    "id": "m244",
+    "name": "探検トゥカン",
+    "element": "light",
+    "role": "scout",
+    "rarity": 2,
+    "image": "v022/m244.png",
+    "category": "animal"
+  },
+  {
+    "id": "m245",
+    "name": "星書フクロウ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m245.png",
+    "category": "animal"
+  },
+  {
+    "id": "m246",
+    "name": "金翼グリフォン",
+    "element": "light",
+    "role": "fighter",
+    "rarity": 5,
+    "image": "v022/m246.png",
+    "category": "animal"
+  },
+  {
+    "id": "m247",
+    "name": "虹羽クジャク",
+    "element": "light",
+    "role": "support",
+    "rarity": 4,
+    "image": "v022/m247.png",
+    "category": "animal"
+  },
+  {
+    "id": "m248",
+    "name": "紫冠コブラ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m248.png",
+    "category": "animal"
+  },
+  {
+    "id": "m249",
+    "name": "珊瑚リュウ",
+    "element": "water",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m249.png",
+    "category": "animal"
+  },
+  {
+    "id": "m250",
+    "name": "砂旅ラクダ",
+    "element": "fire",
+    "role": "support",
+    "rarity": 3,
+    "image": "v022/m250.png",
+    "category": "animal"
+  },
+  {
+    "id": "m251",
+    "name": "旅人アルパカ",
+    "element": "light",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m251.png",
+    "category": "animal"
+  },
+  {
+    "id": "m252",
+    "name": "忍者アライグマ",
+    "element": "dark",
+    "role": "scout",
+    "rarity": 3,
+    "image": "v022/m252.png",
+    "category": "animal"
+  },
+  {
+    "id": "m253",
+    "name": "岩拳ゴリラ",
+    "element": "fire",
+    "role": "fighter",
+    "rarity": 5,
+    "image": "v022/m253.png",
+    "category": "animal"
+  },
+  {
+    "id": "m254",
+    "name": "森のナマケ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m254.png",
+    "category": "animal"
+  },
+  {
+    "id": "m255",
+    "name": "夢見コアラ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 2,
+    "image": "v022/m255.png",
+    "category": "animal"
+  },
+  {
+    "id": "m256",
+    "name": "氷針ハリネ",
+    "element": "water",
+    "role": "guard",
+    "rarity": 4,
+    "image": "v022/m256.png",
+    "category": "animal"
+  },
+  {
+    "id": "m257",
+    "name": "工匠モグラ",
+    "element": "fire",
+    "role": "guard",
+    "rarity": 3,
+    "image": "v022/m257.png",
+    "category": "animal"
+  },
+  {
+    "id": "m258",
+    "name": "星占いタコ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m258.png",
+    "category": "animal"
+  },
+  {
+    "id": "m259",
+    "name": "虹クラゲ",
+    "element": "water",
+    "role": "support",
+    "rarity": 4,
+    "image": "v022/m259.png",
+    "category": "animal"
+  },
+  {
+    "id": "m260",
+    "name": "氷冠アザラシ",
+    "element": "water",
+    "role": "guard",
+    "rarity": 2,
+    "image": "v022/m260.png",
+    "category": "animal"
+  },
+  {
+    "id": "m261",
+    "name": "珊瑚クラブ",
+    "element": "water",
+    "role": "guard",
+    "rarity": 3,
+    "image": "v022/m261.png",
+    "category": "animal"
+  },
+  {
+    "id": "m262",
+    "name": "雪魔ペンギン",
+    "element": "water",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m262.png",
+    "category": "animal"
+  },
+  {
+    "id": "m263",
+    "name": "花傘クラゲ",
+    "element": "water",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m263.png",
+    "category": "animal"
+  },
+  {
+    "id": "m264",
+    "name": "水剣カワウソ",
+    "element": "water",
+    "role": "fighter",
+    "rarity": 3,
+    "image": "v022/m264.png",
+    "category": "animal"
+  },
+  {
+    "id": "m265",
+    "name": "雪豹ユキヒョウ",
+    "element": "water",
+    "role": "scout",
+    "rarity": 4,
+    "image": "v022/m265.png",
+    "category": "animal"
+  },
+  {
+    "id": "m266",
+    "name": "錦鯉ドラゴン",
+    "element": "water",
+    "role": "magic",
+    "rarity": 5,
+    "image": "v022/m266.png",
+    "category": "animal"
+  },
+  {
+    "id": "m267",
+    "name": "氷角ヤク",
+    "element": "water",
+    "role": "guard",
+    "rarity": 4,
+    "image": "v022/m267.png",
+    "category": "animal"
+  },
+  {
+    "id": "m268",
+    "name": "波帽タートル",
+    "element": "water",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m268.png",
+    "category": "animal"
+  },
+  {
+    "id": "m269",
+    "name": "翼イルカ",
+    "element": "water",
+    "role": "scout",
+    "rarity": 3,
+    "image": "v022/m269.png",
+    "category": "animal"
+  },
+  {
+    "id": "m270",
+    "name": "歯車岩亀",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 5,
+    "image": "v022/m270.png",
+    "category": "animal"
+  },
+  {
+    "id": "m271",
+    "name": "ふたばのココ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 1,
+    "image": "v022/m271.png",
+    "category": "plant"
+  },
+  {
+    "id": "m272",
+    "name": "桜花ミオ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m272.png",
+    "category": "plant"
+  },
+  {
+    "id": "m273",
+    "name": "つぼみローラ",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 1,
+    "image": "v022/m273.png",
+    "category": "plant"
+  },
+  {
+    "id": "m274",
+    "name": "紅薔薇ロゼ",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 4,
+    "image": "v022/m274.png",
+    "category": "plant"
+  },
+  {
+    "id": "m275",
+    "name": "太陽ヒマリ",
+    "element": "light",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m275.png",
+    "category": "plant"
+  },
+  {
+    "id": "m276",
+    "name": "百合のリリエ",
+    "element": "light",
+    "role": "support",
+    "rarity": 3,
+    "image": "v022/m276.png",
+    "category": "plant"
+  },
+  {
+    "id": "m277",
+    "name": "蓮花ルーナ",
+    "element": "water",
+    "role": "support",
+    "rarity": 4,
+    "image": "v022/m277.png",
+    "category": "plant"
+  },
+  {
+    "id": "m278",
+    "name": "大口ラフレ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 5,
+    "image": "v022/m278.png",
+    "category": "plant"
+  },
+  {
+    "id": "m279",
+    "name": "紫花パッシ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m279.png",
+    "category": "plant"
+  },
+  {
+    "id": "m280",
+    "name": "青鈴ベル",
+    "element": "water",
+    "role": "magic",
+    "rarity": 2,
+    "image": "v022/m280.png",
+    "category": "plant"
+  },
+  {
+    "id": "m281",
+    "name": "牙草バイト",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 3,
+    "image": "v022/m281.png",
+    "category": "plant"
+  },
+  {
+    "id": "m282",
+    "name": "袋草ネペン",
+    "element": "wood",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m282.png",
+    "category": "plant"
+  },
+  {
+    "id": "m283",
+    "name": "毒口ジャウ",
+    "element": "dark",
+    "role": "fighter",
+    "rarity": 4,
+    "image": "v022/m283.png",
+    "category": "plant"
+  },
+  {
+    "id": "m284",
+    "name": "露草モウセン",
+    "element": "wood",
+    "role": "magic",
+    "rarity": 2,
+    "image": "v022/m284.png",
+    "category": "plant"
+  },
+  {
+    "id": "m285",
+    "name": "黄花サボン",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 2,
+    "image": "v022/m285.png",
+    "category": "plant"
+  },
+  {
+    "id": "m286",
+    "name": "丸棘サボル",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 3,
+    "image": "v022/m286.png",
+    "category": "plant"
+  },
+  {
+    "id": "m287",
+    "name": "棘巨人スパイン",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 5,
+    "image": "v022/m287.png",
+    "category": "plant"
+  },
+  {
+    "id": "m288",
+    "name": "花葉リーフィ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 1,
+    "image": "v022/m288.png",
+    "category": "plant"
+  },
+  {
+    "id": "m289",
+    "name": "竹武者バンブー",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 4,
+    "image": "v022/m289.png",
+    "category": "plant"
+  },
+  {
+    "id": "m290",
+    "name": "大樹オーク",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 5,
+    "image": "v022/m290.png",
+    "category": "plant"
+  },
+  {
+    "id": "m291",
+    "name": "柳灯ウィロ",
+    "element": "water",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m291.png",
+    "category": "plant"
+  },
+  {
+    "id": "m292",
+    "name": "桜樹サクラント",
+    "element": "light",
+    "role": "support",
+    "rarity": 5,
+    "image": "v022/m292.png",
+    "category": "plant"
+  },
+  {
+    "id": "m293",
+    "name": "切株スタンプ",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 2,
+    "image": "v022/m293.png",
+    "category": "plant"
+  },
+  {
+    "id": "m294",
+    "name": "根樹ルート",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 3,
+    "image": "v022/m294.png",
+    "category": "plant"
+  },
+  {
+    "id": "m295",
+    "name": "森王トレント",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 5,
+    "image": "v022/m295.png",
+    "category": "plant"
+  },
+  {
+    "id": "m296",
+    "name": "蔓蛇ヴァイン",
+    "element": "wood",
+    "role": "scout",
+    "rarity": 3,
+    "image": "v022/m296.png",
+    "category": "plant"
+  },
+  {
+    "id": "m297",
+    "name": "紫蔓グレイプ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m297.png",
+    "category": "plant"
+  },
+  {
+    "id": "m298",
+    "name": "葉拳アイビー",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 2,
+    "image": "v022/m298.png",
+    "category": "plant"
+  },
+  {
+    "id": "m299",
+    "name": "シダのファーン",
+    "element": "wood",
+    "role": "scout",
+    "rarity": 1,
+    "image": "v022/m299.png",
+    "category": "plant"
+  },
+  {
+    "id": "m300",
+    "name": "叫根マンドラ",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m300.png",
+    "category": "plant"
+  },
+  {
+    "id": "m301",
+    "name": "人参キャロ",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 1,
+    "image": "v022/m301.png",
+    "category": "plant"
+  },
+  {
+    "id": "m302",
+    "name": "大根ダイロン",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 2,
+    "image": "v022/m302.png",
+    "category": "plant"
+  },
+  {
+    "id": "m303",
+    "name": "かぶのカブリ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 1,
+    "image": "v022/m303.png",
+    "category": "plant"
+  },
+  {
+    "id": "m304",
+    "name": "玉葱オニオン",
+    "element": "wood",
+    "role": "magic",
+    "rarity": 2,
+    "image": "v022/m304.png",
+    "category": "plant"
+  },
+  {
+    "id": "m305",
+    "name": "土芋ポテ",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 2,
+    "image": "v022/m305.png",
+    "category": "plant"
+  },
+  {
+    "id": "m306",
+    "name": "南瓜パンプ",
+    "element": "fire",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m306.png",
+    "category": "plant"
+  },
+  {
+    "id": "m307",
+    "name": "棘実パイン",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 3,
+    "image": "v022/m307.png",
+    "category": "plant"
+  },
+  {
+    "id": "m308",
+    "name": "臭棘ドリア",
+    "element": "dark",
+    "role": "guard",
+    "rarity": 4,
+    "image": "v022/m308.png",
+    "category": "plant"
+  },
+  {
+    "id": "m309",
+    "name": "葡萄グレープ",
+    "element": "wood",
+    "role": "magic",
+    "rarity": 2,
+    "image": "v022/m309.png",
+    "category": "plant"
+  },
+  {
+    "id": "m310",
+    "name": "赤傘マッシュ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 1,
+    "image": "v022/m310.png",
+    "category": "plant"
+  },
+  {
+    "id": "m311",
+    "name": "毒傘ポイズン",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 4,
+    "image": "v022/m311.png",
+    "category": "plant"
+  },
+  {
+    "id": "m312",
+    "name": "青光キノコ",
+    "element": "water",
+    "role": "magic",
+    "rarity": 3,
+    "image": "v022/m312.png",
+    "category": "plant"
+  },
+  {
+    "id": "m313",
+    "name": "巨傘ファンガ",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 5,
+    "image": "v022/m313.png",
+    "category": "plant"
+  },
+  {
+    "id": "m314",
+    "name": "苔玉モッシ",
+    "element": "wood",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m314.png",
+    "category": "plant"
+  },
+  {
+    "id": "m315",
+    "name": "花苔ゴーレム",
+    "element": "wood",
+    "role": "guard",
+    "rarity": 4,
+    "image": "v022/m315.png",
+    "category": "plant"
+  },
+  {
+    "id": "m316",
+    "name": "四葉クローバ",
+    "element": "light",
+    "role": "support",
+    "rarity": 2,
+    "image": "v022/m316.png",
+    "category": "plant"
+  },
+  {
+    "id": "m317",
+    "name": "綿毛ダンデ",
+    "element": "light",
+    "role": "scout",
+    "rarity": 1,
+    "image": "v022/m317.png",
+    "category": "plant"
+  },
+  {
+    "id": "m318",
+    "name": "牙花フローラ",
+    "element": "wood",
+    "role": "fighter",
+    "rarity": 4,
+    "image": "v022/m318.png",
+    "category": "plant"
+  },
+  {
+    "id": "m319",
+    "name": "紫花クイーン",
+    "element": "dark",
+    "role": "magic",
+    "rarity": 5,
+    "image": "v022/m319.png",
+    "category": "plant"
+  },
+  {
+    "id": "m320",
+    "name": "灯傘ランタン",
+    "element": "wood",
+    "role": "support",
+    "rarity": 3,
+    "image": "v022/m320.png",
+    "category": "plant"
+  }
+]
