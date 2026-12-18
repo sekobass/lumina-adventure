@@ -1,8 +1,8 @@
 import {effects,visual} from './battle-effects.js';
 import {profile,travel} from './motion.js?v=0.17';
-import {battleLabel} from './simple-language.js?v=0.17';
+import {battleLabel} from './simple-language.js?v=0.20';
 // Uses the tower battle's event snapshots and windup → impact → recovery model.
-import {art,regions,power,rank} from './game.js?v=0.17';
+import {art,regions,power,rank} from './game.js?v=0.20';
 
 const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
 export const playbackTiming=(count,boss,{rate=.45}={})=>({
