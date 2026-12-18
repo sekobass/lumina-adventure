@@ -32,12 +32,17 @@ const special={
 };
 export function expansion(existing){
  const roles={fighter:'strike',guard:'guard',magic:'magic',scout:'pierce',support:'heal'};
- return additions.map((m,i)=>{
+ // Match plant stats and class to their custom technique.
+ const plantRoles={heal:'support',guard:'guard',strike:'fighter',pierce:'scout',
+   magic:'magic',sleep:'magic',burn:'magic',weaken:'magic'};
+ return additions.map((entry,i)=>{
+   const m={...entry};
+   const [effect,skill]=special[m.id]??[roles[m.role],m.name+'の力'];
+   if(m.category==='plant')m.role=plantRoles[effect]??m.role;
    const candidates=existing.filter(x=>!x.secret&&x.rarity===m.rarity&&x.role===m.role);
    const fallback=existing.filter(x=>!x.secret&&x.rarity===m.rarity);
    const options=candidates.length?candidates:fallback;
    const template=options[i%options.length];
-   const [effect,skill]=special[m.id]??[roles[m.role],m.name+'の力'];
    const type=[232,233,237,238,253,270,287,290,295,313,315].includes(Number(m.id.slice(1)))?'重量':
       [225,227,244,246,247,269,317].includes(Number(m.id.slice(1)))?'飛行':roleType[m.role];
    return {...m,base:[...template.base],effect,skill,type,evolutionSkill:skill+'・極',evolution:m.id,evolutionLevel:6,dropStage:null};

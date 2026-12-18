@@ -57,7 +57,7 @@ test('unseen first, spaced review after 50 answers, oldest fallback for small po
  assert.deepEqual(studyPool(pool,history),[wrong]);
  history.push({id:wrong.id,correct:true});
  assert.deepEqual(studyPool(pool,history),[fresh]);
- assert.equal(new Set(questions.map(x=>x.text)).size,1000);
+ assert.equal(new Set(questions.map(x=>(x.passage??'')+x.text)).size,2000);
  for(const q of questions)assert.equal(questionFromId(q.id).answer,q.answer);
 });
 test('motion variants are reachable across the full roster',()=>{

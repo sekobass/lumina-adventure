@@ -56,11 +56,11 @@ test('turn exhaustion retains confirmed growth and rejects re-entry on the expir
   assert.equal(r.phase,'timeout');assert.equal(g.coins,reward.gold);
   assert.equal(planSortie(g,'t1','boss',2),null);
 });
-test('18 configurable ranks, directional adjacency, and no milestone farming from repeat answers',()=>{
+test('20 configurable ranks, directional adjacency, and no milestone farming from repeat answers',()=>{
   const g=current();
-  assert.equal(rank(0),'E−');assert.equal(rank(9999),'S＋');
-  assert.equal(new Set([0,...rules.individualThresholds].map(p=>rank(p))).size,18);
-  assert.equal(new Set([0,...rules.teamThresholds].map(p=>rank(p,true))).size,18);
+  assert.equal(rank(0),'E−');assert.equal(rank(9999),'SSS');
+  assert.equal(new Set([0,...rules.individualThresholds].map(p=>rank(p))).size,20);
+  assert.equal(new Set([0,...rules.teamThresholds].map(p=>rank(p,true))).size,20);
   assert.deepEqual(linksFor([byId.m001,null,null,byId.m004]),[[0,3]]);
   const base=lineup(g)[0].stats.atk;
   g.teams[0].slots[3]=recruit(g,'m004');

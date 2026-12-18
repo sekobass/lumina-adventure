@@ -1,7 +1,7 @@
 import {expansion} from './expansion-v022.js?v=0.22';
 import {secrets,secretPool,migrateSecrets,recordStudy,recordItem,checkSecrets} from './secrets.js';
 import {skillLevelFor} from './skill-rules.js?v=0.17';
-import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.21';
+import {adventureRules as rules,trainingMilestones} from './data/gameplay.js?v=0.22';
 import manifest from '../lumina_assets/manifest.json?v=0.9' with {type:'json'};
 import data from './data/adventure.json?v=0.9' with {type:'json'};
 import {questionFromId} from './data/questions.js?v=0.20';
@@ -19,6 +19,7 @@ for(const entry of roster.characters){
 }
 for(const m of secrets)byId[m.id]=m;
 for(const m of expansion(Object.values(byId)))byId[m.id]=m;
+export const regular=Object.values(byId).filter(m=>!m.secret);
 export function drawSecret(g,random=Math.random){
   const pool=secretPool(migrateSecrets(g,byId));
   if(!pool.length||g.secrets.tickets<1)return null;
@@ -182,7 +183,7 @@ export function summon(g,rare=false,random=Math.random) {
   else if (rare) g.materials.rare--; else g.coins-=75;
   const roll=random();
   const rarity=rare ? (roll<.2?5:4) : (roll<.035?5:roll<.11?4:roll<.28?3:roll<.55?2:1);
-  const pool=Object.values(byId).filter(m=>m.rarity===rarity);
+  const pool=regular.filter(m=>m.rarity===rarity);
   const id=recruit(g,pool[Math.floor(random()*pool.length)].id,random);
   migrateSecrets(g,byId).secrets.draws++;
   checkSecrets(g,byId);
