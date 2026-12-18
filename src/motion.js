@@ -19,7 +19,7 @@ export function profile(unit){
   const [entry,idle,ready,attacks]=poses[type];
   const side=unit.key.startsWith('1')?-1:1;
   const pose=([x,y,r])=>({transform:'translate('+x*side+'px,'+y+'px) rotate('+r*side+'deg)'});
-  return {type,number,name:unit.name,rarity:unit.rarity||1,seed:(number*137)%223,entry:pose(entry),idle:pose(idle),ready:pose(ready),
+  return {type,number,name:unit.name,rarity:unit.rarity||1,seed:(number*137)%331,entry:pose(entry),idle:pose(idle),ready:pose(ready),
     attack:pose(attacks[number%3]),glyph:'✦☄➶⬡◆羽岩♥♞♫'[Object.keys(poses).indexOf(type)]};
 }
 

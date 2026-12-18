@@ -18,7 +18,7 @@ const fight=(g,{won=true,heal=false,team=['m001'],id='scout'}={})=>{
 };
 test('twenty unique ZIP assets, stronger base power and bounded ultimate bonus',()=>{
  const normal=Object.values(byId).filter(m=>!m.secret);
- assert.equal(normal.length,200);
+ assert.equal(normal.length,300);
  const score=m=>power(stats(m,newMember(m.id)));
  const best=Math.max(...normal.filter(m=>m.rarity===5).map(score));
  const hashes=new Set();
