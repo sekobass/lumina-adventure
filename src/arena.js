@@ -1,8 +1,9 @@
+import {stageImage} from "./scenery.js";
 import {effects,visual} from './battle-effects.js';
 import {profile,travel} from './motion.js?v=0.22';
 import {battleLabel} from './simple-language.js?v=0.22';
 // Uses the tower battle's event snapshots and windup → impact → recovery model.
-import {art,regions,power,rank} from './game.js?v=0.22';
+import {art,power,rank} from './game.js?v=0.22';
 
 const tones={fire:'#ffac59',wood:'#a8f49b',water:'#8eeaff',light:'#fff4a0',dark:'#e7a3ff'};
 export const playbackTiming=(count,boss,{rate=.45}={})=>({
@@ -12,7 +13,7 @@ export const playbackTiming=(count,boss,{rate=.45}={})=>({
 export function mountArena(root,stage,units,result,{reduced=false,initialSpeed=1,finish}) {
   const field=root.querySelector('.battlefield');
   const message=root.querySelector('.battle-message');
-  field.style.backgroundImage='url("'+art(regions[stage.region].image)+'")';
+  field.style.backgroundImage='url("'+art(stageImage(stage))+'")';
   const positions=new Map(),motions=new Map(),continuous=new Set();
   const rest={transform:'none'};
   let ending=false;

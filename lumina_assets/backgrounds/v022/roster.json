@@ -1,0 +1,212 @@
+[
+  {
+    "id": "bg01",
+    "name": "草原",
+    "image": "backgrounds/v022/01_meadow.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg02",
+    "name": "深い森",
+    "image": "backgrounds/v022/02_forest.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg03",
+    "name": "花畑",
+    "image": "backgrounds/v022/03_flower.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg04",
+    "name": "竹林",
+    "image": "backgrounds/v022/04_bamboo.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg05",
+    "name": "巨大樹",
+    "image": "backgrounds/v022/05_ancient_tree.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg06",
+    "name": "密林",
+    "image": "backgrounds/v022/06_jungle.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg07",
+    "name": "巨大キノコの森",
+    "image": "backgrounds/v022/07_mushroom.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg08",
+    "name": "紅葉の森",
+    "image": "backgrounds/v022/08_autumn.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg09",
+    "name": "湿原",
+    "image": "backgrounds/v022/09_wetland.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg10",
+    "name": "果樹園",
+    "image": "backgrounds/v022/10_orchard.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg11",
+    "name": "湖",
+    "image": "backgrounds/v022/11_lake.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg12",
+    "name": "大滝",
+    "image": "backgrounds/v022/12_waterfall.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg13",
+    "name": "珊瑚の海岸",
+    "image": "backgrounds/v022/13_coral.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg14",
+    "name": "月夜の湖",
+    "image": "backgrounds/v022/14_moonlake.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg15",
+    "name": "雪原",
+    "image": "backgrounds/v022/15_snow.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg16",
+    "name": "氷の洞窟",
+    "image": "backgrounds/v022/16_icecave.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg17",
+    "name": "氷河",
+    "image": "backgrounds/v022/17_glacier.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg18",
+    "name": "天空神殿",
+    "image": "backgrounds/v022/18_sky.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg19",
+    "name": "海の断崖",
+    "image": "backgrounds/v022/19_cliff.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg20",
+    "name": "水晶の渓流",
+    "image": "backgrounds/v022/20_crystal_stream.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg21",
+    "name": "砂漠",
+    "image": "backgrounds/v022/21_desert.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg22",
+    "name": "岩の峡谷",
+    "image": "backgrounds/v022/22_canyon.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg23",
+    "name": "火山",
+    "image": "backgrounds/v022/23_volcano.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg24",
+    "name": "水晶洞窟",
+    "image": "backgrounds/v022/24_crystal_cave.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg25",
+    "name": "古代遺跡",
+    "image": "backgrounds/v022/25_ruins.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg26",
+    "name": "王城",
+    "image": "backgrounds/v022/26_castle.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg27",
+    "name": "地下迷宮",
+    "image": "backgrounds/v022/27_dungeon.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg28",
+    "name": "機械都市",
+    "image": "backgrounds/v022/28_machine.jpg",
+    "width": 511,
+    "height": 280
+  },
+  {
+    "id": "bg29",
+    "name": "光の聖域",
+    "image": "backgrounds/v022/29_sanctuary.jpg",
+    "width": 511,
+    "height": 279
+  },
+  {
+    "id": "bg30",
+    "name": "星の異世界",
+    "image": "backgrounds/v022/30_astral.jpg",
+    "width": 511,
+    "height": 279
+  }
+]
