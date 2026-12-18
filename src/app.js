@@ -26,7 +26,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.22';
+const version='v0.23';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -230,9 +230,9 @@ function secretBook(){
   }).map(m=>{
     if(g.seen[m.id])return '<button class="secret-card found" data-action="book-entry" data-value="'+m.id+'">'+img(m)+'<b>'+escape(m.name)+'</b>'+rarity(m)+'</button>';
     if(g.secrets.open.includes(m.id))return '<button class="secret-card waiting" data-action="nav" data-value="summoning"><img class="silhouette" src="'+art(m.image)+'" alt=""><b>ひみつガチャへ</b>'+rarity(m)+'</button>';
-    return '<div class="secret-card unknown"><span aria-hidden="true">✧</span><b>？？？</b><small>'+m.id.toUpperCase()+'</small></div>';
+    return '<div class="secret-card unknown"><span aria-hidden="true">✧</span><b>？？？</b><small>'+m.id.toUpperCase()+'</small>'+(m.hint?'<small>'+escape(m.hint)+'</small>':'')+'</div>';
   });
-  return '<h2>✦ シークレット　'+secrets.filter(m=>g.seen[m.id]).length+' / 20</h2><div class="book-grid">'+rows.join('')+'</div>';
+  return '<h2>✦ シークレット　'+secrets.filter(m=>g.seen[m.id]).length+' / '+secrets.length+'</h2><div class="book-grid">'+rows.join('')+'</div>';
 }
 
 function secretRoulette(prize,pool){
