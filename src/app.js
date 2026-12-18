@@ -1,5 +1,5 @@
 import {stageImage} from "./scenery.js";
-import {adaptiveLevel} from './data/study-v020.js?v=0.20';
+import {adaptiveLevel,difficultyPool} from './data/study-v020.js?v=0.24';
 import {secrets,secretPool,recordItem} from './secrets.js?v=0.23';
 import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.23';
 import {skillInformation,skillRole} from './skill-information.js?v=0.23';
@@ -26,7 +26,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.23';
+const version='v0.24';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -52,8 +52,13 @@ function render() {
   if(page!=='battle'&&page!=='title'&&g.secrets.pending.length)queueMicrotask(announceSecrets);
   document.body.classList.toggle('reduced',g.reduced);
   if(page==='title'){app.innerHTML=title();return;}
+  const previousStudy=page==='study'?app.querySelector('.study-content'):null;
+  const previousScroll=previousStudy?.scrollTop??0;
+  const previousQuestion=previousStudy?.dataset.question;
   const views={teams,adventure,book,study,parents,inventory,summoning};
   app.innerHTML='<div class="shell"><header class="top"><button class="brand" data-action="nav" data-value="adventure">✦ <span>ルミナのぼうけん</span></button><div class="wallet"><span>コイン <b>'+g.coins+'</b></span><span>学習ポイント <b>'+g.points+'</b></span></div>'+'</header><main id="main">'+(views[page]?.()??'')+'</main><nav class="nav" aria-label="ゲームメニュー">'+Object.entries(nav).map(([id,label])=>button(label,'nav',id,page===id?'current':'')).join('')+'</nav></div>';
+  const studyContent=page==='study'?app.querySelector('.study-content'):null;
+  if(studyContent&&previousQuestion===studyContent.dataset.question)studyContent.scrollTop=previousScroll;
 }
 function title() {
   return '<main class="title-scene" style="'+escape(scene())+'"><div class="title-copy"><span class="ornament">✧</span><h1>ルミナの<span>ぼうけん</span></h1><p>光のかけらと小さななかまたち</p><div class="actions title-actions">'+button('はじめから','new-game','','primary large')+(g.started?button('つづきから','start'):'<button disabled>つづきから</button>')+button('設定','nav','parents')+'</div>'+(loadIssue?'<p>セーブが読めないよ。「設定」でたしかめてね。</p>':'')+'<small class="version">'+version+'</small></div><div class="title-friends">'+[byId.m002,byId.m001,byId.m003].map(m=>img(m)).join('')+'</div></main>';
@@ -363,8 +368,7 @@ function drawQuestion(){
   }
   else {
     const level=adaptiveLevel(g.history,category);
-    const difficulty=pool.filter(q=>q.level===level);
-    const eligible=category!=='retry'&&difficulty.length?difficulty:pool;
+    const eligible=category==='retry'?pool:difficultyPool(pool,level,category);
     const selection=studyPool(eligible,g.history,category==='retry');
     question=selection.length?selection[Math.floor(Math.random()*selection.length)]:null;
     if(question) question={...question,options:question.options?[...question.options]:null};
@@ -378,12 +382,16 @@ function drawQuestion(){
 function studyChoices(){
   const locked=Boolean(feedback);
   const choices=question.options?question.options.map((x,i)=>'<button type="button" data-action="select-answer" data-value="'+i+'" aria-pressed="'+(selectedAnswer===i)+'" class="'+(selectedAnswer===i?'current':'')+'" '+(locked?'disabled':'')+'>'+escape(x)+'</button>').join(''):'<form id="dynamic-form"><input name="answer" aria-label="答え" inputmode="decimal" required value="'+escape(answerInput)+'" '+(locked?'disabled':'')+'></form>';
-  return '<div class="answers study-choices">'+choices+'</div><div class="study-fixed-controls"><button type="button" data-action="question" '+(!locked||performance.now()<nextAllowed?'disabled':'')+'>次の問題</button><button type="button" class="primary" data-action="confirm-answer" '+(locked||(!question.options? !answerInput.trim():selectedAnswer<0)?'disabled':'')+'>答える</button></div>';
+  return '<div class="answers study-choices">'+choices+'</div>';
+}
+function studyControls(){
+  const locked=Boolean(feedback);
+  return '<div class="study-fixed-controls"><button type="button" data-action="question" '+(!locked||performance.now()<nextAllowed?'disabled':'')+'>次の問題</button><button type="button" class="primary" data-action="confirm-answer" '+(locked||(!question.options? !answerInput.trim():selectedAnswer<0)?'disabled':'')+'>答える</button></div>';
 }
 function study(){
   if(!member()) uid=memberEntries()[0][0];
   const m=byId[member().species];
-  return '<section class="screen paper study"><div class="screen-heading"><div><h1>学習</h1></div>'+button('ぼうけんへ','nav','adventure')+'</div><div class="study-layout"><aside class="panel study-partner">'+img(m)+'<label>学習するなかま<select id="partner">'+memberEntries().map(([id,x])=>option(byId[x.species].name+' Lv.'+x.level,id,id===uid)).join('')+'</select></label><p>とけるとなかまが強くなるよ！</p><small>1問からできるよ。</small></aside><div class="panel question"><label>問題をえらぶ<select id="subject">'+[...Object.entries(studyLabels),['dynamic','計算（ランダム）'],['retry','まちがえた問題']].map(([id,l])=>option(l,id,category===id)).join('')+'</select></label>'+(question?'<div class="question-body">'+(question.passage?'<h2>'+escape(question.title)+'</h2><p class="passage">'+escape(question.passage)+'</p>':'')+'<h2>'+escape(question.text)+'</h2>'+studyChoices()+(feedback?'<div class="feedback"><b>'+(feedback.correct?'正解！　+'+feedback.xp+' すすんだ！'+(feedback.repeat?'':'　+3 ポイント'):'答え '+escape(question.answer))+'</b><p>'+escape(question.explanation)+'</p>'+(feedback.levels?'<p>レベルアップ！ もっと強くなった！ ＋'+feedback.delta+'</p>':'')+(feedback.promotion?'<p class="promotion">ランクアップ '+feedback.promotion+'</p>':'')+(feedback.reward?'<p>ゲット！ '+escape(simpleReward(feedback.reward))+'</p>':'')+(canEvolve(member())&&member().level>=byId[member().species].evolutionLevel?'<p>進化できるレベルになったよ！</p>':'')+'</div>':'<div class="actions">'+button('ヒント','hint')+'</div>'+(hinted?'<p class="hint">'+escape(question.hint)+(question.evidence?'　'+escape(question.evidence):'')+'</p>':''))+'</div>':'<p>'+(category==='retry'?'やりなおす問題はないよ。':'1問からできるよ。')+'</p>'+(category==='retry'?'':button('問題をとく','question','','primary')))+'</div></div></section>';
+  return '<section class="screen paper study"><div class="screen-heading"><div><h1>学習</h1></div>'+button('ぼうけんへ','nav','adventure')+'</div><div class="study-layout"><aside class="panel study-partner">'+img(m)+'<label>学習するなかま<select id="partner">'+memberEntries().map(([id,x])=>option(byId[x.species].name+' Lv.'+x.level,id,id===uid)).join('')+'</select></label><p>とけるとなかまが強くなるよ！</p><small>1問からできるよ。</small></aside><div class="panel question"><label>問題をえらぶ<select id="subject">'+[...Object.entries(studyLabels),['dynamic','計算（ランダム）'],['retry','まちがえた問題']].map(([id,l])=>option(l,id,category===id)).join('')+'</select></label>'+(question?'<div class="question-body"><div class="study-content" data-question="'+escape(question.id)+'" tabindex="0" aria-label="問題と解説">'+(question.passage?'<h2>'+escape(question.title)+'</h2><p class="passage">'+escape(question.passage)+'</p>':'')+'<h2>'+escape(question.text)+'</h2>'+studyChoices()+(feedback?'<div class="feedback"><b>'+(feedback.correct?'正解！　+'+feedback.xp+' すすんだ！'+(feedback.repeat?'':'　+3 ポイント'):'答え '+escape(question.answer))+'</b><p>'+escape(question.explanation)+'</p>'+(feedback.levels?'<p>レベルアップ！ もっと強くなった！ ＋'+feedback.delta+'</p>':'')+(feedback.promotion?'<p class="promotion">ランクアップ '+feedback.promotion+'</p>':'')+(feedback.reward?'<p>ゲット！ '+escape(simpleReward(feedback.reward))+'</p>':'')+(canEvolve(member())&&member().level>=byId[member().species].evolutionLevel?'<p>進化できるレベルになったよ！</p>':'')+'</div>':'<div class="actions">'+button('ヒント','hint')+'</div>'+(hinted?'<p class="hint">'+escape(question.hint)+(question.evidence?'　'+escape(question.evidence):'')+'</p>':''))+'</div>'+studyControls()+'</div>':'<p>'+(category==='retry'?'やりなおす問題はないよ。':'1問からできるよ。')+'</p>'+(category==='retry'?'':button('問題をとく','question','','primary')))+'</div></div></section>';
 }
 function parents(){
   const rows=Object.entries(subjects).map(([id,name])=>{const h=g.history.filter(x=>x.subject===id);const n=h.filter(x=>x.correct).length;return '<tr><th>'+name+'</th><td>'+h.length+'</td><td>'+(h.length?Math.round(n/h.length*100)+'%':'—')+'</td><td>'+(h.length?(h.reduce((a,x)=>a+x.ms,0)/h.length/1000).toFixed(1)+'秒':'—')+'</td><td>'+h.filter(x=>x.hinted).length+'</td></tr>';});
@@ -527,6 +535,7 @@ function answer(value) {
   const after=rank(power(stats(byId[member().species],member())));
   if(before!==after)feedback.promotion=before+' → '+after;
   save();render();
+  app.querySelector('.study .feedback')?.scrollIntoView({block:'nearest'});
   if(feedback.secretTicket)say('ひみつガチャ券を1枚ゲット！');
   const current=question;
   setTimeout(()=>{if(page==='study'&&question===current&&feedback){const b=app.querySelector('.study-fixed-controls [data-action="question"]');if(b)b.disabled=false;}},2050);
@@ -706,7 +715,7 @@ app.addEventListener('click',event=>{
   } else if(action==='question'){if(question&&(!feedback||performance.now()<nextAllowed))return;drawQuestion();render();}
   else if(action==='select-answer'){if(!question||feedback||!question.options||!Object.hasOwn(question.options,value))return;selectedAnswer=Number(value);render();}
   else if(action==='confirm-answer'){if(!question||feedback)return;if(question.options){if(selectedAnswer>=0)answer(question.options[selectedAnswer]);}else if(answerInput.trim()){const v=answerInput.normalize('NFKC').trim();answer(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)?String(Number(v)):v);}}
-  else if(action==='hint'){hinted=true;render();}
+  else if(action==='hint'){if(!question||feedback)return;hinted=true;render();app.querySelector('.study .hint')?.scrollIntoView({block:'nearest'});}
   else if(action==='export') {
     const raw=loadIssue?localStorage.getItem(saveKey):JSON.stringify(g,null,2);
     download('lumina-save.json',raw,'application/json');
