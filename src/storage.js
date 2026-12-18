@@ -1,7 +1,7 @@
 import {validSecrets} from './secrets.js';
-import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js?v=0.17';
+import {saveKey,byId,items,equipment,subjects,newGame,nextXp} from './game.js?v=0.20';
 
-import {prepareExpedition, encounterIds, turnLimit} from './expedition.js?v=0.17';
+import {prepareExpedition, encounterIds, turnLimit} from './expedition.js?v=0.20';
 
 const integer=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
