@@ -1,3 +1,4 @@
+import {stageImage} from "./scenery.js";
 import {adaptiveLevel} from './data/study-v020.js?v=0.20';
 import {secrets,secretPool,recordItem} from './secrets.js';
 import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.22';
@@ -12,7 +13,7 @@ import {
 import {enemiesFor} from './battle.js?v=0.22';
 import {questions,generateQuestion} from './data/questions.js?v=0.20';
 import {load,persist,parseSave,csv} from './storage.js?v=0.22';
-import {mountArena} from './arena.js?v=0.22';
+import {mountArena} from './arena.js?v=0.22-bg';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
@@ -31,7 +32,7 @@ const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
 const nav={adventure:'ぼうけん',teams:'チーム',book:'なかま',inventory:'アイテム',summoning:'仲間を呼ぶ',study:'学習',parents:'設定'};
 const stageLabel=s=>s.number+'．'+regionNames[s.region]+(s.boss?'のボス':'');
-const scene=(region='meadow')=>'--scene:url("'+art(regions[region].image)+'")';
+const scene=(region='meadow',image=regions[region].image)=>'--scene:url("'+art(image)+'")';
 function save() {
   if(loadIssue) return;
   try {persist(g);} catch {say('セーブできないよ。「設定」でデータをとっておこう。');}
@@ -108,7 +109,7 @@ function adventure(){
   const controls=active?(turnReady?button('次のターンへ','end-turn','',promptTurn?'primary turn-next':'turn-next'):'<button disabled>次のターンへ</button>')+
     button('にげる','retreat'):button(next,'next-stage','','primary')+
     '<label>行った階<select id="stage">'+stages.slice(0,g.frontier).map(s=>option(stageLabel(s),s.number,s.number===g.frontier)).join('')+'</select></label>';
-  return '<section class="adventure-v3" style="'+escape(scene(stage.region))+'">'+
+  return '<section class="adventure-v3" style="'+escape(scene(stage.region,stageImage(stage)))+'">'+
     '<header class="field-header"><h1>'+floor+'階 · '+regionNames[stage.region]+'</h1><div class="adventure-metrics"><b>残り '+(run?.remaining??'—')+' ターン</b><span>コンボ '+(run?.combo??0)+'</span><span>強さアップ ＋'+Math.round((run?.combo??0)*rules.comboPower*100)+'%</span><span>レベルアップしやすい ＋'+Math.round((run?.combo??0)*rules.comboXp*100)+'%</span><span>手に入れたコイン '+(run?.gold??0)+'</span>'+(bossFocus(g)>0?'<span>ボスに強い ＋'+Math.round(bossFocus(g)*100)+'%</span>':'')+'</div></header>'+
     '<div class="adventure-field">'+enemyCards+'</div>'+
     '<footer class="field-footer"><p class="field-goal" role="status">'+(hasKey(run)?'<span class="key-badge">◆ カギ</span> ':'')+simpleMessage(expeditionGoal(g))+'</p>'+(sortieMessage?'<p class="sortie-message" role="alert">'+escape(sortieMessage)+'</p>':'')+

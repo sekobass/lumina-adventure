@@ -594,3 +594,14 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
 .study-fixed-controls{display:flex;justify-content:space-between;gap:12px;margin:12px 0;min-height:44px}.study-fixed-controls button{min-width:110px}.study-choices button[aria-pressed=true]{outline:3px solid #ac477b;background:#f5dce8;color:#503040}.study-choices button:disabled{opacity:1}.study-fixed-controls button:disabled{opacity:.45;pointer-events:none}
 
 .rank-SS{background:linear-gradient(135deg,#8a2236,#d56735);color:#fff}.rank-SSS{background:linear-gradient(135deg,#5533a3,#ab347e);color:#fff;box-shadow:0 0 0 1px #e2b76a}.rank-tag{white-space:nowrap}
+
+/* Keep spell highlights and sprite edges legible on snow and bright skies. */
+.battlefield{background-color:#33283e35;background-blend-mode:multiply;container-type:size}
+.battlefield .fighter img,.adventure-v3 .field-enemy:not(:disabled) img{
+  filter:drop-shadow(0 1px 2px #24182cbf) drop-shadow(0 6px 5px #25183370)
+}
+@media(min-width:960px){
+  .battlefield .fighter img{height:min(17vh,24cqh,148px)}
+  .battlefield .boss-unit img{height:min(19vh,27cqh,175px)}
+  .battlefield .fighter-label{font-size:clamp(12px,1vw,14px)}
+}
