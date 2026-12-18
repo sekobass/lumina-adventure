@@ -1,19 +1,19 @@
 import {stageImage} from "./scenery.js";
 import {adaptiveLevel} from './data/study-v020.js?v=0.20';
-import {secrets,secretPool,recordItem} from './secrets.js';
-import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.22';
-import {skillInformation,skillRole} from './skill-information.js?v=0.22';
-import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.22';
-import {adventureRules as rules} from './data/gameplay.js?v=0.22';
-import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.22';
+import {secrets,secretPool,recordItem} from './secrets.js?v=0.23';
+import {regionNames,elementLabels,encounterLabels,roleLabels,studyLabels,xpRemaining,simpleSkill,childSkillDetails,simpleSkillName,simpleMessage,itemName,simpleReward} from './simple-language.js?v=0.23';
+import {skillInformation,skillRole} from './skill-information.js?v=0.23';
+import {gearNames,statNames,isGear,itemEffect,equipmentPreview,equipmentCandidates,useConsumable} from './inventory.js?v=0.23';
+import {adventureRules as rules} from './data/gameplay.js?v=0.23';
+import {prepareExpedition,encounterIds,encounter,beginExpedition,endTurn,retreat,sortieIssue,planSortie,commitSortie,hpRatio,autoEquip,autoTeam,bossFocus,hasKey,teamReadiness,expeditionGoal,addUnassignedTeam,encounterReward,readyTeamCount,sortieGuidance} from './expedition.js?v=0.23';
 import {
   art,regions,byId,regular,items,stages,starters,equipment,subjects,saveKey,newGame,teamById,
   lineup,addTeam,deleteTeam,setSlot,power,rank,stats,nextXp,drawSecret,drawBatch,studyPool,canEvolve,equip,availableEquipment,upgrade,train,retryQuestions,linksFor,linkDirections,arrows
-} from './game.js?v=0.22';
-import {enemiesFor} from './battle.js?v=0.22';
+} from './game.js?v=0.23';
+import {enemiesFor} from './battle.js?v=0.23';
 import {questions,generateQuestion} from './data/questions.js?v=0.20';
-import {load,persist,parseSave,csv} from './storage.js?v=0.22';
-import {mountArena} from './arena.js?v=0.22-bg';
+import {load,persist,parseSave,csv} from './storage.js?v=0.23';
+import {mountArena} from './arena.js?v=0.23';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
@@ -91,7 +91,7 @@ function adventure(){
   const stage=stages[floor-1];
   const active=run?.phase==='active';
   const enemyCards=encounterIds.map(id=>{
-    const e=enemiesFor(encounter(floor,id));
+    const e=enemiesFor(encounter(floor,id,run));
     const clear=run?.wins.includes(id);
     const locked=id==='boss'&&!hasKey(run);
     const selected=id===run?.selected;
@@ -122,7 +122,7 @@ function adventure(){
 function showEnemyInfo(id){
   const run=g.expedition;
   if(!run)return;
-  const stage=encounter(run.floor,id||run.selected);
+  const stage=encounter(run.floor,id||run.selected,run);
   const enemies=enemiesFor(stage);
   const {claimed,xp,gold}=encounterReward(g,stage);
   const rewards=claimed?'もう手に入れたよ':xp+' レベルアップに · コイン '+gold+(stage.boss?' · そうびやなかま':stage.id==='elite'?' · なかまになることがあるよ':'');

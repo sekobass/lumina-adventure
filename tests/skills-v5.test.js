@@ -6,9 +6,9 @@ import {skillInformation} from '../src/skill-information.js';
 import {parseSave} from '../src/storage.js';
 import {questions} from '../src/data/questions.js';
 
-test('all 320 species have complete information for base and awakened/evolved configurations',()=>{
+test('all 330 species have complete information for base and awakened/evolved configurations',()=>{
   const monsters=Object.values(byId);
-  assert.equal(monsters.length,320);
+  assert.equal(monsters.length,330);
   const counts={};
   for(const m of monsters){
     const g=newGame(),id=recruit(g,m.id,()=>.5);

@@ -1,6 +1,6 @@
 const config = {battle: {rounds: 18, step: 570, comboAttack: 0.04, comboDefense: 0.035, bossSupport: 0.015}};
 import {activation,skillChance,isUltimate,skillName,skillStrength,healAmount,isMagical,rearAttackFactor,buffTurns,debuffTurns,statusChance,modifiers,burnAmount} from './skill-rules.js?v=0.17';
-import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.22';
+import { byId, stats, newMember, seeded, lineup, comboFor } from './game.js?v=0.23';
 
 
 const advantages = { fire: 'wood', wood: 'water', water: 'fire', light: 'dark', dark: 'light' };
@@ -24,16 +24,17 @@ const alive = (units) => units.filter((u) => u.hp > 0);
 const snapshot = (units) =>
   units.map((u) => ({ key: u.key, hp: u.hp, max: u.stats.hp, effects: Object.keys(u.effects) }));
 
-export const enemyDifficulty = n => n<=20?1:n<=40?1.10:n<=60?1.20:n<=80?1.30:1.45;
+export const enemyDifficulty = (n=1) => n<=20?1:n<=40?1.10:n<=60?1.20:n<=80?1.30:1.45;
 export function enemiesFor(floor) {
+  const boost=floor.legacy?1:enemyDifficulty(floor.number);
   return floor.enemies.map((id, i) => {
     const slot = floor.slots[i],
       boss = floor.boss && i === 0;
     const member = { ...newMember(), level: floor.level + (boss ? 1 : 0), evolved: boss };
     const s = stats(byId[id], member);
     for (const key of ['hp', 'atk', 'mag', 'def', 'res'])
-      s[key] = Math.round(s[key] * floor.scale * enemyDifficulty(floor.number) * (boss ? 1.13 : 1));
-    if(floor.number>=70)s.spd=Math.round(s.spd*1.06);
+      s[key] = Math.round(s[key] * floor.scale * boost * (boss ? 1.13 : 1));
+    if(!floor.legacy&&floor.number>=70)s.spd=Math.round(s.spd*1.06);
     return {
       ...byId[id],
       slot,

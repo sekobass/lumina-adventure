@@ -5,7 +5,7 @@ import {skillInformation} from '../src/skill-information.js';
 import {battleLabel,simpleSkill,childSkillDetails,xpRemaining,simpleMessage} from '../src/simple-language.js';
 import {expeditionGoal,prepareExpedition,beginExpedition,sortieGuidance,endTurn} from '../src/expedition.js';
 
-test('simple skill cards use current combat-backed values for all 320 companions',()=>{
+test('simple skill cards use current combat-backed values for all 330 companions',()=>{
   for(const m of Object.values(byId)){
     const member=newGame().members.u1;
     for(const level of [1,12]){

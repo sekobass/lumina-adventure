@@ -35,16 +35,16 @@ const originalSecrets=roster.map(({id,name,image},i)=>{
 });
 
 const plantDesigns=[
- ['世界樹王ユグドラシル','wood','guard','防御','guard','世界樹の大結界','植物の仲間を30種類集めよう'],
+ ['世界樹王ユグドラシル','wood','guard','防御','guard','世界樹の大結界','通常の植物の仲間を30種類集めよう'],
  ['紅薔薇女王ローゼリア','wood','magic','魔法','weaken','紅薔薇の嵐','読解問題50種類に正解しよう'],
  ['毒菌魔王マイセリオン','dark','magic','魔法','sleep','魔王の毒胞子','間違えた問題10種類を解き直そう'],
- ['桜神サクラヒメ','light','support','回復','heal','桜吹雪のいのり','3日連続で学習しよう'],
+ ['桜神サクラヒメ','light','support','回復','heal','桜吹雪のいのり','3日連続で問題に正解しよう'],
  ['棘皇サボルザード','wood','fighter','重量','strike','千棘の大突撃','植物の仲間を入れて10勝しよう'],
- ['蔓竜ヴァインロード','wood','scout','飛行','pierce','翠竜のつる槍','植物の攻撃役5種類をLv.10にしよう'],
+ ['蔓竜ヴァインロード','wood','scout','飛行','pierce','翠竜のつる槍','通常の植物の攻撃役（たたく・後ろをねらう）計5種類をLv.10にしよう'],
  ['深蓮妃ロータス','water','support','回復','heal','蓮華の聖水','回復役を入れて15勝しよう'],
  ['叫根王マンドラゴ','wood','magic','魔法','sleep','大地の叫び','論理問題30種類に正解しよう'],
- ['巨花王ラフレシアス','dark','fighter','重量','strike','巨花の大牙','夕方18時から20時までに10種類正解しよう'],
- ['四季花神フローラディア','light','support','回復','heal','四季の生命光','植物のひみつの仲間5種類と新しい20問']
+ ['巨花王ラフレシアス','dark','fighter','重量','strike','巨花の大牙','18時台・19時台に合計10種類の問題に正解しよう'],
+ ['四季花神フローラディア','light','support','回復','heal','四季の生命光','植物のひみつの仲間5種類を集めてから、新しい20問に正解しよう']
 ];
 export const plantSecrets=plantDesigns.map(([name,element,role,type,effect,skill,hint],i)=>{
  const id='m'+(321+i);
@@ -54,10 +54,9 @@ export const secrets=[...originalSecrets,...plantSecrets];
 const isPlant=m=>m?.category==='plant';
 const newFields=['plantWins','plantFinalCorrect'];
 function plantConditions(g,owned){
- const correct=new Set(),wrong=new Set(),retried=new Set(),reading=new Set(),logic=new Set(),evening=new Set();
+ const wrong=new Set(),retried=new Set(),reading=new Set(),logic=new Set(),evening=new Set();
  for(const h of g.history){
    if(!h.correct){wrong.add(h.id);continue;}
-   correct.add(h.id);
    if(wrong.has(h.id))retried.add(h.id);
    if(h.subject==='reading')reading.add(h.id);
    if(h.subject==='logic')logic.add(h.id);
