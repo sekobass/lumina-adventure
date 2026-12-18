@@ -605,3 +605,38 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
   .battlefield .boss-unit img{height:min(19vh,27cqh,175px)}
   .battlefield .fighter-label{font-size:clamp(12px,1vw,14px)}
 }
+
+/* v0.24: use available viewport height, not screen aspect ratio.
+   The question and explanation scroll independently of the answer controls. */
+.study.screen{
+  height:100%;min-height:360px;display:grid;
+  grid-template-rows:auto minmax(0,1fr);gap:.35rem;
+  padding:clamp(8px,1.6dvh,18px) clamp(10px,2vw,28px);
+}
+.study .screen-heading{min-width:0;gap:.35rem}
+.study .screen-heading h1{font-size:clamp(1.45rem,3dvh,2.15rem);margin:0}
+.study .study-layout{
+  min-height:0;min-width:0;grid-template-columns:clamp(150px,20vw,240px) minmax(0,1fr);
+  gap:clamp(6px,1.2vw,13px);margin:0;align-items:stretch;
+}
+.study .study-partner{min-height:0;min-width:0;overflow:auto;align-self:start;max-height:100%;padding:clamp(8px,1.3dvh,14px)}
+.study .study-partner img{height:clamp(55px,15dvh,140px)}
+.study .question{min-width:0;min-height:0;padding:clamp(8px,1.3dvh,14px)}
+.study .question:has(.question-body){display:grid;grid-template-rows:auto minmax(0,1fr);gap:.3rem}
+.study .question-body{min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;margin:0}
+.study .study-content{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:4px 6px 4px 3px;overflow-wrap:anywhere}
+.study .study-content h2{font-size:clamp(1.05rem,2.3dvh,1.22rem);margin:.15rem 0 .4rem}
+.study .passage{padding:.45rem .6rem;line-height:1.5}
+.study .study-choices{margin:.45rem 0;gap:.4rem}
+.study .study-choices button{padding:.4rem .55rem;min-height:40px}
+.study .study-fixed-controls{margin:.35rem 0 0;padding-top:.35rem;border-top:1px solid var(--border);gap:8px;background:#fffaf0;min-height:0}
+.study .study-fixed-controls button{min-width:0;flex:1;min-height:42px}
+.study .feedback,.study .hint{margin:.4rem 0;padding:.5rem .65rem}
+@media(max-width:650px){
+  .study.screen{min-height:440px}
+  .study .study-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .study .study-partner{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:6px;overflow:visible;padding:5px 8px}
+  .study .study-partner img{height:46px;width:46px}
+  .study .study-partner p,.study .study-partner small{display:none}
+  .study .study-choices{grid-template-columns:1fr}
+}
