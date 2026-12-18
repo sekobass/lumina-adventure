@@ -65,11 +65,36 @@ function science(i){
  return q('science',i,'基礎知識',1+k%5,pick(names,k)+'の学習カードです。「'+clue+'」に当てはまる言葉は？',answer,wrong,'説明に合う言葉を選ぶ。',clue+'は「'+answer+'」です。');
 }
 export const refreshed=[...Array.from({length:600},(_,i)=>reading(i)),...Array.from({length:400},(_,i)=>word(i)),...Array.from({length:200},(_,i)=>calc(i)),...Array.from({length:200},(_,i)=>language(i)),...Array.from({length:400},(_,i)=>logic(i)),...Array.from({length:200},(_,i)=>science(i))];
+// Replay the saved per-subject answers, so difficulty survives a reload without a save migration.
 export function adaptiveLevel(history,subject){
- const recent=history.filter(h=>h.subject===subject).slice(-15);
- if(recent.length<5)return 1;
- const rate=recent.filter(h=>h.correct).length/recent.length;
- const base=Math.min(5,1+Math.floor(new Set(history.filter(h=>h.subject===subject&&h.correct).map(h=>h.id)).size/12));
- if(rate<.5)return 1;
- return Math.max(1,Math.min(5,base+(rate>=.85?1:rate<.5?-2:rate<.7?-1:0)));
+ let level=1,correctStreak=0,wrongStreak=0;
+ for(const h of history){
+  if(h.subject!==subject)continue;
+  if(h.correct){
+   wrongStreak=0;
+   if(++correctStreak===5){
+    level=Math.min(5,level+1);
+    correctStreak=0;
+   }
+  }else{
+   correctStreak=0;
+   if(++wrongStreak===3){
+    level=Math.max(1,level-1);
+    wrongStreak=0;
+   }
+  }
+ }
+ return level;
+}
+
+// At beginner reading levels, do not serve the long-passage variants merely
+// because their nominal question level is low. Keep the existing IDs and answers.
+export function difficultyPool(pool,level,subject){
+ const matching=pool.filter(q=>q.level===level);
+ if(!matching.length)return pool;
+ if(subject==='reading'&&level<=2){
+  const short=matching.filter(q=>!q.unit?.startsWith('長文・'));
+  if(short.length)return short;
+ }
+ return matching;
 }
