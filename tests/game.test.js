@@ -8,7 +8,7 @@ import {questions,generateQuestion,questionFromId} from '../src/data/questions.j
 import {campaign} from './simulate.js';
 
 test('content IDs, acquisition routes, stage formations and all deliverable art',()=>{
-  assert.deepEqual([Object.keys(byId).length,Object.keys(items).length,Object.keys(regions).length,stages.length],[320,80,8,100]);
+  assert.deepEqual([Object.keys(byId).length,Object.keys(items).length,Object.keys(regions).length,stages.length],[330,80,8,100]);
   for(const entry of [...Object.values(byId),...Object.values(items),...Object.values(regions)]) {
     assert(readFileSync(new URL('../lumina_assets/'+entry.image,import.meta.url)).length>100);
   }
