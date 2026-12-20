@@ -13,13 +13,13 @@ import {
 } from './game.js?v=0.23';
 import {enemiesFor} from './battle.js?v=0.23';
 import {questions,generateQuestion} from './data/questions.js?v=0.20';
-import {load,persist,parseSave,csv} from './storage.js?v=0.23';
+import {load,persist,parseSave,csv} from './storage.js?v=0.27';
 import {mountArena} from './arena.js?v=0.25';
 
 const app=document.querySelector('#app');
 const notice=document.querySelector('#notice');
-let g,loadIssue=false;
-try {g=load();} catch {g=prepareExpedition(newGame());loadIssue=true;}
+let g,loadIssue=false,resumeIssue=false;
+try {g=load();} catch(error) {console.error('Lumina save load failed',error);g=prepareExpedition(newGame());loadIssue=true;}
 let bulkMode=false,bulkSelected=new Set();
 let statusOrder=[],openTeam=null,sortieMessage='',itemFlow=null;
 let page='title',uid=null,arena,question,feedback,startedAt,hinted=false,category='reading',teamQuery='',bookQuery='',bookFilter='all',noticeTimer;
@@ -27,7 +27,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.26';
+const version='v0.27';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -62,7 +62,7 @@ function render() {
   if(studyContent&&previousQuestion===studyContent.dataset.question)studyContent.scrollTop=previousScroll;
 }
 function title() {
-  return '<main class="title-scene" style="'+escape(scene())+'"><div class="title-copy"><span class="ornament">✧</span><h1>ルミナの<span>ぼうけん</span></h1><p>光のかけらと小さななかまたち</p><div class="actions title-actions">'+button('はじめから','new-game','','primary large')+(g.started?button('つづきから','start'):'<button disabled>つづきから</button>')+button('設定','nav','parents')+'</div>'+(loadIssue?'<p>セーブが読めないよ。「設定」でたしかめてね。</p>':'')+'<small class="version">'+version+'</small></div><div class="title-friends">'+[byId.m002,byId.m001,byId.m003].map(m=>img(m)).join('')+'</div></main>';
+  return '<main class="title-scene" style="'+escape(scene())+'"><div class="title-copy"><span class="ornament">✧</span><h1>ルミナの<span>ぼうけん</span></h1><p>光のかけらと小さななかまたち</p><div class="actions title-actions">'+button('はじめから','new-game','','primary large')+(g.started?button('つづきから','start'):'<button disabled>つづきから</button>')+button('設定','nav','parents')+'</div>'+(loadIssue?'<p role="alert">セーブが読めないよ。はじめから遊ばず、セーブを保存して大人に見せてね。</p>':resumeIssue?'<p role="alert">ぼうけん画面を開けないよ。セーブは残っているよ。</p>':'')+((loadIssue||resumeIssue)?button('セーブを取り出す','export'):'')+'<small class="version">'+version+'</small></div><div class="title-friends">'+[byId.m002,byId.m001,byId.m003].map(m=>img(m)).join('')+'</div></main>';
 }
 function ensureRun(){
   if(!g.expedition){beginExpedition(g);save();}
@@ -545,13 +545,27 @@ function openStatus(id,ordered){
   showStatus();
 }
 function startGame(fresh){
-  g.started=true;ensureRun();save();go('adventure');
+  if(loadIssue)return;
+  const previous=g;
+  try{
+    // Do not overwrite the saved progress until the adventure view opens.
+    g=JSON.parse(JSON.stringify(g));
+    g.started=true;
+    if(!g.expedition)beginExpedition(g);
+    go('adventure');
+    resumeIssue=false;
+    save();
+  }catch(error){
+    console.error('Lumina adventure resume failed',error);
+    g=previous;resumeIssue=true;page='title';render();
+    return;
+  }
   if(fresh)modal('<div class="reveal starter"><h2>なかまが3体ふえた！</h2><div class="starter-art">'+starters.map(id=>img(byId[id])).join('')+'</div><div class="actions">'+button('たたかいにいこう！','quick','','primary')+button('ぼうけんへ','close')+'</div></div>');
 }
 function resetGame(start){
   const next=prepareExpedition(newGame());
   try {persist(next);} catch {say('データを変えられないよ。');return;}
-  g=next;uid=null;statusOrder=[];question=null;feedback=null;loadIssue=false;
+  g=next;uid=null;statusOrder=[];question=null;feedback=null;loadIssue=false;resumeIssue=false;
   if(start)startGame(true);else go('title');
 }
 
@@ -792,7 +806,10 @@ app.addEventListener('click',event=>{
   else if(action==='confirm-answer'){if(!question||feedback)return;if(question.options){if(selectedAnswer>=0)answer(question.options[selectedAnswer]);}else if(answerInput.trim()){const v=answerInput.normalize('NFKC').trim();answer(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)?String(Number(v)):v);}}
   else if(action==='hint'){if(!question||feedback)return;hinted=true;render();app.querySelector('.study .hint')?.scrollIntoView({block:'nearest'});}
   else if(action==='export') {
-    const raw=loadIssue?localStorage.getItem(saveKey):JSON.stringify(g,null,2);
+    let raw;
+    try{raw=(loadIssue||resumeIssue)?localStorage.getItem(saveKey):JSON.stringify(g,null,2);}
+    catch(error){console.error('Lumina save export failed',error);say('セーブを取り出せないよ。ブラウザの保存設定を確認してね。');return;}
+    if(raw===null){say('保存されたセーブが見つからないよ。');return;}
     download('lumina-save.json',raw,'application/json');
   } else if(action==='csv') download('lumina-training.csv',csv(g),'text/csv;charset=utf-8');
   else if(action==='reset'&&confirm('なかまと学習のきろくを全部消す？')){
@@ -837,6 +854,6 @@ app.addEventListener('change',async event=>{
   }
 });
 app.addEventListener('scroll',event=>{
-  if(event.target.classList?.contains('team-scroll')){g.teamScroll=event.target.scrollTop;save();}
+  if(event.target.classList?.contains('team-scroll')){g.teamScroll=Math.max(0,Math.round(event.target.scrollTop));save();}
 },true);
 render();
