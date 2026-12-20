@@ -1,3 +1,4 @@
+import {pickerRows,pickerPage} from './team-picker.js?v=0.26';
 import {stageImage} from "./scenery.js";
 import {adaptiveLevel,difficultyPool} from './data/study-v020.js?v=0.24';
 import {secrets,secretPool,recordItem} from './secrets.js?v=0.23';
@@ -26,7 +27,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.25';
+const version='v0.26';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -294,10 +295,69 @@ function teamDetails(t){
   return '<div class="team-details" id="details-'+t.id+'"><p>'+rankTag(rank(summary.score,true))+'　強さ '+summary.score+'　リンク '+summary.links.length+'（強さ ＋'+Math.round(summary.links.length*rules.linkPower*100)+'%）　'+escape(simpleMessage(issue||'たたかえる'))+'</p><div class="actions"><input id="rename" maxlength="24" value="'+escape(t.name)+'" aria-label="チーム名">'+button('チームを決める','rename',t.id)+button('なかまをえらび直す','auto-team',t.id)+button('なかまを外す','clear-team',t.id)+button('チームをコピー','duplicate',t.id)+button('チームを消す','delete',t.id)+button('このチームにする','team-active',t.id)+'</div><div class="slots v2-slots">'+t.slots.map((id,i)=>{
     const m=g.members[id];
     const u=summary.party.find(x=>x.uid===id);
-    const choices=memberEntries().filter(([other])=>other===id||!t.slots.includes(other));
-    return '<div class="slot"><span>'+(i<3?'前 ':'後ろ ')+(i%3+1)+'</span>'+(m?'<div class="slot-body '+(memberState(id)?'spent':'')+'">'+img(u)+'<div><b>'+escape(u.name)+'</b> '+rankTag(rank(power(u.stats)))+' <small class="skill-role">'+roleLabels[skillRole(u)]+'</small><br>Lv.'+m.level+'　'+linkDirections(u).map(d=>arrows[d]).join('')+(u.link?' · リンク':'')+(memberState(id)?' · '+memberState(id):'')+'<br><small>そうび '+Object.keys(m.gear).length+'/3</small>'+gauge('体力',Math.ceil(u.stats.hp*hpRatio(g,id)),u.stats.hp)+levelGauge(m)+'<button data-action="status" data-value="'+id+'" data-team-id="'+t.id+'">くわしく見る</button>'+'</div></div>':'<div class="empty-slot">あき</div>')+'<label>なかまを変える<select data-team="'+t.id+'" data-slot="'+i+'">'+option('あき','',!id)+choices.map(([u,m])=>option(byId[m.species].name+' · '+roleLabels[skillRole(byId[m.species])]+' · Lv.'+m.level+' ('+u+')',u,u===id)).join('')+'</select></label></div>';
+    return '<div class="slot"><span>'+(i<3?'前 ':'後ろ ')+(i%3+1)+'</span>'+(m?'<div class="slot-body '+(memberState(id)?'spent':'')+'">'+img(u)+'<div><b>'+escape(u.name)+'</b> '+rankTag(rank(power(u.stats)))+' <small class="skill-role">'+roleLabels[skillRole(u)]+'</small><br>Lv.'+m.level+'　'+linkDirections(u).map(d=>arrows[d]).join('')+(u.link?' · リンク':'')+(memberState(id)?' · '+memberState(id):'')+'<br><small>そうび '+Object.keys(m.gear).length+'/3</small>'+gauge('体力',Math.ceil(u.stats.hp*hpRatio(g,id)),u.stats.hp)+levelGauge(m)+'<button data-action="status" data-value="'+id+'" data-team-id="'+t.id+'">くわしく見る</button>'+'</div></div>':'<div class="empty-slot">あき</div>')+button(m?'なかまを変える':'＋ なかまをえらぶ','pick-member',t.id+':'+i,'team-pick-button primary')+'</div>';
   }).join('')+'</div></div>';
 }
+// Only transient UI state; no save schema changes.
+let pickerPrefs={element:'all',role:'all',rarity:'all',group:'all',query:'',sort:'power'};
+function openTeamPicker(teamId,slot){
+  const t=teamById(g,teamId);
+  if(!t||!Number.isInteger(slot)||slot<0||slot>=t.slots.length)return;
+  const current=t.slots[slot];
+  const assigned=new Set(g.teams.flatMap(team=>team.slots).filter(Boolean));
+  const candidates=memberEntries().flatMap(([id,m])=>{
+    const s=byId[m.species];
+    if(!s||t.slots.some((other,i)=>other===id&&i!==slot))return [];
+    return [{id,m,s,name:s.name,element:s.element,role:skillRole(s),rarity:s.rarity,level:m.level,power:power(stats(s,m)),favorite:!!m.favorite,assigned:assigned.has(id),current:id===current}];
+  });
+  let filters={...pickerPrefs},pageIndex=0;
+  const opts=(key,label,values)=>'<label>'+label+'<select data-picker-filter="'+key+'">'+values.map(([v,l])=>option(l,v,String(filters[key])===String(v))).join('')+'</select></label>';
+  const position=(slot<3?'前 ':'後ろ ')+(slot%3+1);
+  const dialog=modal('<section class="team-picker"><header class="picker-header"><div><h2>なかまをえらぶ</h2><p>'+escape(t.name)+' · '+position+'</p></div><button type="button" data-action="close">とじる</button></header><div class="picker-filters"><label class="picker-query">名前でさがす<input data-picker-filter="query" type="search" placeholder="なかまの名前・番号" value="'+escape(filters.query)+'"></label>'+opts('element','属性',[['all','全部'],...Object.entries(elementLabels)])+opts('rarity','レア度',[['all','全部'],...[6,5,4,3,2,1].map(n=>[String(n),'★'+n])])+opts('role','わざのタイプ',[['all','全部'],...Object.entries(roleLabels)])+opts('group','なかま',[['all','全部'],['favorite','お気に入り'],['unassigned','未編成']])+opts('sort','ならべかえ',[['power','強さ順'],['level','レベル順'],['rarity','レア度順'],['name','名前順']])+'<button type="button" data-picker-reset>絞り込みを解除</button></div><div class="picker-summary"><span class="picker-count" role="status" aria-live="polite"></span>'+(current?'<button type="button" data-picker-remove>この枠を空ける</button>':'')+'</div><div class="picker-grid" aria-label="なかま一覧"></div><footer class="picker-footer"><button type="button" data-picker-page="-1">← 前</button><span class="picker-page"></span><button type="button" data-picker-page="1">次 →</button></footer></section>');
+  dialog.classList.add('team-picker-dialog');
+  const grid=dialog.querySelector('.picker-grid');
+  function refresh(){
+    const rows=pickerRows(candidates,filters);
+    const result=pickerPage(rows,pageIndex);
+    pageIndex=result.index;
+    dialog.querySelector('.picker-count').textContent=rows.length+' / '+candidates.length+' 人';
+    dialog.querySelector('.picker-page').textContent=(pageIndex+1)+' / '+result.pages+' ページ';
+    dialog.querySelector('[data-picker-page="-1"]').disabled=pageIndex===0;
+    dialog.querySelector('[data-picker-page="1"]').disabled=pageIndex>=result.pages-1;
+    grid.innerHTML=result.items.map(x=>'<button type="button" class="picker-card '+(x.current?'picker-current':'')+'" data-picker-member="'+escape(x.id)+'" aria-pressed="'+x.current+'">'+img(x.s)+'<b>'+escape(x.name)+'</b>'+rarity(x.s)+'<span>Lv.'+x.level+' · '+rankTag(rank(x.power))+' · 強さ '+x.power+'</span><small>'+escape(elementLabels[x.element]??x.element)+' · '+escape(roleLabels[x.role]??x.role)+'</small><small>'+escape(x.id)+(x.favorite?' · ♥':'')+(x.current?' · 選択中':x.assigned?' · 編成済み':' · 未編成')+'</small></button>').join('')||'<p class="picker-empty">見つからなかったよ。絞り込みを変えてね。</p>';
+    grid.scrollTop=0;
+  }
+  function choose(id){
+    if(id&&!candidates.some(x=>x.id===id))return;
+    if(!setSlot(g,teamId,slot,id)){say('このなかまはえらべないよ。');return;}
+    pickerPrefs={...filters};
+    dialog.close();save();go('teams');
+    app.querySelector('[data-action="pick-member"][data-value="'+teamId+':'+slot+'"]')?.focus({preventScroll:true});
+  }
+  function filterChange(event){
+    const key=event.target.dataset.pickerFilter;
+    if(!key)return;
+    filters[key]=event.target.value;
+    pickerPrefs={...filters};pageIndex=0;refresh();
+  }
+  dialog.addEventListener('input',event=>{if(event.target.matches('input[data-picker-filter]'))filterChange(event);});
+  dialog.addEventListener('change',event=>{if(event.target.matches('select[data-picker-filter]'))filterChange(event);});
+  dialog.addEventListener('click',event=>{
+    const node=event.target.closest('button');
+    if(!node||node.disabled)return;
+    if(node.hasAttribute('data-picker-member'))choose(node.dataset.pickerMember);
+    else if(node.hasAttribute('data-picker-remove'))choose('');
+    else if(node.hasAttribute('data-picker-page')){pageIndex+=Number(node.dataset.pickerPage);refresh();}
+    else if(node.hasAttribute('data-picker-reset')){
+      filters={element:'all',role:'all',rarity:'all',group:'all',query:'',sort:'power'};
+      pickerPrefs={...filters};
+      for(const el of dialog.querySelectorAll('[data-picker-filter]'))el.value=filters[el.dataset.pickerFilter];
+      pageIndex=0;refresh();
+    }
+  });
+  refresh();
+}
+
 function bulkControls(){return bulkMode?'<div class="actions">'+button('すべて選択','bulk-all')+button('選択を解除','bulk-none')+button('選んだチームを消す（'+bulkSelected.size+'）','bulk-delete')+button('キャンセル','bulk-mode')+'</div>':button('一括削除','bulk-mode');}
 function teams(){
   return '<section class="screen paper teams-v3"><div class="team-toolbar"><h1>チーム <small>'+g.teams.length+' / 50</small></h1><div class="actions">'+button('おまかせでチームを作る','auto-add','','primary')+button('チームを作る','add-team')+bulkControls()+'</div><div class="filters"><input id="team-search" aria-label="チームをさがす" placeholder="名前・なかまをさがす" value="'+escape(teamQuery)+'"><select id="team-sort" aria-label="ならべかえ">'+[['name','名前順'],['power','強さ順'],['level','レベル順']].map(([v,l])=>option(l,v,g.sort===v)).join('')+'</select></div></div><div class="team-scroll">'+teamRows()+'</div></section>';
@@ -605,6 +665,9 @@ app.addEventListener('click',event=>{
     uid=statusOrder[(index+Number(value)+statusOrder.length)%statusOrder.length];
     showStatus(value);
   }
+  else if(action==='pick-member'){
+    const [teamId,slot]=value.split(':');openTeamPicker(teamId,Number(slot));
+  }
   else if(action==='auto-team'||action==='clear-team'){
     if(action==='auto-team')autoTeam(g,value);else team.slots.fill(null);
     save();go('teams');
@@ -740,7 +803,6 @@ app.addEventListener('change',async event=>{
   if(id==='partner'){uid=value;render();}
   if(id==='individual'){statusOrder=statusOrder.map(x=>x===uid?value:x);uid=value;showStatus();}
   if(id==='subject'){category=value;drawQuestion();render();}
-  if(el.dataset.team){setSlot(g,el.dataset.team,Number(el.dataset.slot),value);save();go('teams');}
   if(el.dataset.equip){
     const slot=el.dataset.equip;
     const before=member().gear[slot];

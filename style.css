@@ -644,3 +644,29 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
 /* v0.25 — named skills remain readable without a fading animation. */
 .battle-message.named-skill{font-size:clamp(1.05rem,2.3vw,1.65rem);line-height:1.3;padding:.35rem 1rem;max-width:90%;overflow-wrap:anywhere;box-shadow:0 3px 12px #27172b66;}
 .battle-message.ultimate-caption{background:#4d234cf5;color:#fff3d2;border:2px solid #f3c675;}
+
+
+/* v0.26: visual, filtered team member picker */
+.teams-v3 .slot .team-pick-button{height:auto;min-height:42px;display:block;width:100%;padding:.5rem .25rem;font-size:.86rem}
+.team-picker-dialog{box-sizing:border-box;width:min(1040px,calc(100vw - 24px));height:min(740px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);padding:12px;overflow:hidden}
+.team-picker{height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+.picker-header,.picker-summary,.picker-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.picker-header h2,.picker-header p{margin:0}
+.picker-header p{font-size:.85rem}
+.picker-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:6px;align-items:end;flex-shrink:0}
+.picker-filters label{display:grid;gap:2px;min-width:0;font-size:.82rem}
+.picker-filters input,.picker-filters select{box-sizing:border-box;width:100%;min-width:0;padding:.38rem}
+.picker-filters .picker-query{grid-column:span 2}
+.picker-filters button,.picker-summary button,.picker-footer button,.picker-header button{min-height:36px;padding:.35rem .6rem}
+.picker-grid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));align-content:start;gap:7px;padding:3px}
+.picker-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;padding:6px;background:#fffaf1;color:var(--ink);text-align:center;white-space:normal;overflow-wrap:anywhere}
+.picker-card img{width:100%;height:80px;object-fit:contain}
+.picker-card b,.picker-card span,.picker-card small{max-width:100%}
+.picker-card small{font-size:.74rem}
+.picker-card .rank-tag{font-size:.85rem}
+.picker-card.picker-current{outline:3px solid #a36b29;outline-offset:-3px;background:#fff0cf}
+.picker-card:focus-visible{outline:3px solid #8755be;outline-offset:-3px}
+.picker-empty{grid-column:1/-1;text-align:center}
+.picker-footer{justify-content:center}
+@media(max-height:650px){.picker-card img{height:64px}.team-picker-dialog{padding:8px}.team-picker{gap:5px}}
+@media(max-width:520px){.picker-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card img{height:62px}.picker-filters .picker-query{grid-column:1/-1}}
