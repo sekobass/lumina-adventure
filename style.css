@@ -670,3 +670,11 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
 .picker-footer{justify-content:center}
 @media(max-height:650px){.picker-card img{height:64px}.team-picker-dialog{padding:8px}.team-picker{gap:5px}}
 @media(max-width:520px){.picker-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-card img{height:62px}.picker-filters .picker-query{grid-column:1/-1}}
+
+/* Keep team rank, power and level visibly grouped, even on 16:9 screens. */
+.party-rank-summary{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;min-width:0;text-align:center}
+.party-rank-summary small{font-size:.72rem;line-height:1.25;white-space:normal}
+.field-enemy .party-rank-summary{flex-direction:column;background:#fff8e6ef;border-radius:8px;padding:.2rem .35rem}
+.field-footer .party-rank-summary{flex-direction:column}
+.rank-comparison{margin:.35rem 0;padding:.5rem}
+.rank-comparison p{margin:.3rem 0}
