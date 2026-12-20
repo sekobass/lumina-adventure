@@ -91,6 +91,17 @@ function readinessTag(teamId){
   const note=state.used.length?(run.remaining===1?'次はぼうけんが終わるよ':'次のターンでたたかえる'):'';
   return '<small class="readiness '+(state.issue?'unavailable':'')+'">' +simpleMessage(state.label)+(note?'<span>'+note+'</span>':'')+'</small>';
 }
+// Rank is based on combat power, not experience level. Use identical team metrics for both sides.
+function partyMetrics(party){
+  const score=party.reduce((sum,m)=>sum+power(m.stats),0);
+  const levels=party.map(m=>m.level);
+  const min=levels.length?Math.min(...levels):0,max=levels.length?Math.max(...levels):0;
+  return {score,rank:rank(score,true),level:!levels.length?'—':min===max?'Lv.'+min:'Lv.'+min+'〜'+max,count:party.length};
+}
+function partyRankSummary(party){
+  const m=partyMetrics(party);
+  return '<span class="party-rank-summary">'+rankTag(m.rank)+' <small>チームの強さ '+m.score+' · '+m.level+' · '+m.count+'体</small></span>';
+}
 function adventure(){
   const run=g.expedition;
   const floor=run?.floor??g.frontier;
@@ -103,7 +114,7 @@ function adventure(){
     const selected=id===run?.selected;
     const label=clear?'CLEAR':locked?'ボス · カギがいる':id==='boss'?'ボス · たたかえる':encounterLabels[id]+' · たたかえる';
     const name=e[0].name+(e.length>1?' ＋'+(e.length-1):'');
-    return '<div class="field-foe '+(locked||clear?'inactive-foe':'')+'"><button class="field-enemy '+(selected?'selected':'')+'" data-action="enemy" data-value="'+id+'" aria-label="'+escape(name+' '+label)+'">'+img(e[0])+'<span class="enemy-type">'+label+'</span><b>'+escape(name)+'</b>'+rankTag(rank(e.reduce((p,m)=>p+power(m.stats),0),true))+'</button>'+
+    return '<div class="field-foe '+(locked||clear?'inactive-foe':'')+'"><button class="field-enemy '+(selected?'selected':'')+'" data-action="enemy" data-value="'+id+'" aria-label="'+escape(name+' '+label)+'">'+img(e[0])+'<span class="enemy-type">'+label+'</span><b>'+escape(name)+'</b>'+partyRankSummary(e)+'</button>'+
       '<button class="foe-info" data-action="enemy-info" data-value="'+id+'" aria-label="'+escape(name+'のてきの強さ')+'">てきの強さ</button></div>';
   }).join('');
   const team=teamById(g);
@@ -119,7 +130,7 @@ function adventure(){
     '<header class="field-header"><h1>'+floor+'階 · '+regionNames[stage.region]+'</h1><div class="adventure-metrics"><b>残り '+(run?.remaining??'—')+' ターン</b><span>コンボ '+(run?.combo??0)+'</span><span>強さアップ ＋'+Math.round((run?.combo??0)*rules.comboPower*100)+'%</span><span>レベルアップしやすい ＋'+Math.round((run?.combo??0)*rules.comboXp*100)+'%</span><span>手に入れたコイン '+(run?.gold??0)+'</span>'+(bossFocus(g)>0?'<span>ボスに強い ＋'+Math.round(bossFocus(g)*100)+'%</span>':'')+'</div></header>'+
     '<div class="adventure-field">'+enemyCards+'</div>'+
     '<footer class="field-footer"><p class="field-goal" role="status">'+(hasKey(run)?'<span class="key-badge">◆ カギ</span> ':'')+simpleMessage(expeditionGoal(g))+'</p>'+(sortieMessage?'<p class="sortie-message" role="alert">'+escape(sortieMessage)+'</p>':'')+
-    '<div class="adventure-team"><label>たたかうチーム<select id="active">'+g.teams.map(t=>option(t.name,t.id,t.id===g.active)).join('')+'</select></label>'+rankTag(rank(teamScore(team).score,true))+readinessTag(team.id)+
+    '<div class="adventure-team"><label>たたかうチーム<select id="active">'+g.teams.map(t=>option(t.name,t.id,t.id===g.active)).join('')+'</select></label>'+partyRankSummary(party)+readinessTag(team.id)+
     '<div class="roster-mini">'+party.map(m=>{const state=memberState(m.uid);return '<div class="'+(state?'spent':'')+'" title="'+escape(state)+'">'+img(m)+'<small>'+escape(state?(state.includes('たおれた')?'たおれた':'おやすみ中'):'Lv.'+m.level)+'</small>'+gauge('体力',Math.ceil(m.stats.hp*hpRatio(g,m.uid)),m.stats.hp)+levelGauge(g.members[m.uid])+'</div>';}).join('')+'</div></div>'+
     '<div class="actions adventure-actions">'+controls+button('チームを作る','nav','teams')+(active?'<b class="ready-count">たたかえる '+available+'チーム</b>':'')+'</div>'+
     (active?'<small class="turn-help">'+(run.remaining===1?'最後のターン。次はぼうけんが終わるよ。':'またたたかえる · ターン −1 · 体力 '+Math.round(rules.recovery*100)+'% もどる')+'</small>':'')+
@@ -130,12 +141,13 @@ function showEnemyInfo(id){
   if(!run)return;
   const stage=encounter(run.floor,id||run.selected,run);
   const enemies=enemiesFor(stage);
+  const allies=lineup(g);
   const {claimed,xp,gold}=encounterReward(g,stage);
   const rewards=claimed?'もう手に入れたよ':xp+' レベルアップに · コイン '+gold+(stage.boss?' · そうびやなかま':stage.id==='elite'?' · なかまになることがあるよ':'');
   modal('<section class="monster-info"><div class="screen-heading"><h2>てきの強さ</h2>'+button('とじる','close')+'</div>'+
-    '<p>'+encounterLabels[stage.id]+' '+rankTag(rank(enemies.reduce((sum,m)=>sum+power(m.stats),0),true))+'</p>'+
+    '<div class="panel stat-panel rank-comparison"><p><b>てきチーム</b> '+partyRankSummary(enemies)+'</p><p><b>自分のチーム</b> '+partyRankSummary(allies)+'</p><p>Lv.は成長の段階。ランクはHPや攻撃・守りなどの強さで決まるよ。同じLv.でも、なかまの種類・そうび・てきの強化で強さが変わるよ。チームの強さは全員の合計（体力満タン時の目安）。相性やぼうけんの強化で勝ち負けは変わるよ。</p></div>'+
     '<p>もらえるもの '+rewards+'</p><p>'+(hasKey(run)?'カギを持っているよ':'てきをたおしてカギを手に入れよう！')+'</p>'+(run.phase==='active'&&!run.wins.includes(stage.id)&&(stage.id!=='boss'||hasKey(run))?button('このてきとたたかう','set-target',stage.id):'')+
-    enemies.map(m=>'<article>'+img(m)+'<div><b>'+escape(m.name)+'</b> '+rankTag(rank(power(m.stats)))+' · Lv.'+m.level+' · '+elementLabels[m.element]+''+
+    enemies.map(m=>'<article>'+img(m)+'<div><b>'+escape(m.name)+'</b> '+rankTag(rank(power(m.stats)))+' · Lv.'+m.level+' · '+elementLabels[m.element]+'<p>1体の強さ '+power(m.stats)+'（個人ランク）</p>'+
       gauge('体力',Math.ceil(m.stats.hp*(run.foes[stage.id]?.[m.slot]??1)),m.stats.hp)+
       '<p>たたく力 '+m.stats.atk+' · 守り '+m.stats.def+' · まほう '+m.stats.mag+' · まほうへの守り '+m.stats.res+' · すばやさ '+m.stats.spd+'</p><p>わざ：'+escape(simpleSkillName(m.boss?m.evolutionSkill:m.skill))+'</p></div></article>').join('')+'</section>');
   app.querySelector('dialog').classList.add('monster-dialog');
@@ -292,10 +304,10 @@ function teamRows(){
 function teamDetails(t){
   const summary=teamScore(t);
   const issue=sortieIssue(g,t.id);
-  return '<div class="team-details" id="details-'+t.id+'"><p>'+rankTag(rank(summary.score,true))+'　強さ '+summary.score+'　リンク '+summary.links.length+'（強さ ＋'+Math.round(summary.links.length*rules.linkPower*100)+'%）　'+escape(simpleMessage(issue||'たたかえる'))+'</p><div class="actions"><input id="rename" maxlength="24" value="'+escape(t.name)+'" aria-label="チーム名">'+button('チームを決める','rename',t.id)+button('なかまをえらび直す','auto-team',t.id)+button('なかまを外す','clear-team',t.id)+button('チームをコピー','duplicate',t.id)+button('チームを消す','delete',t.id)+button('このチームにする','team-active',t.id)+'</div><div class="slots v2-slots">'+t.slots.map((id,i)=>{
+  return '<div class="team-details" id="details-'+t.id+'"><p>'+rankTag(rank(summary.score,true))+'　チームの強さ '+summary.score+'　リンク '+summary.links.length+'（強さ ＋'+Math.round(summary.links.length*rules.linkPower*100)+'%）　'+escape(simpleMessage(issue||'たたかえる'))+'</p><div class="actions"><input id="rename" maxlength="24" value="'+escape(t.name)+'" aria-label="チーム名">'+button('チームを決める','rename',t.id)+button('なかまをえらび直す','auto-team',t.id)+button('なかまを外す','clear-team',t.id)+button('チームをコピー','duplicate',t.id)+button('チームを消す','delete',t.id)+button('このチームにする','team-active',t.id)+'</div><div class="slots v2-slots">'+t.slots.map((id,i)=>{
     const m=g.members[id];
     const u=summary.party.find(x=>x.uid===id);
-    return '<div class="slot"><span>'+(i<3?'前 ':'後ろ ')+(i%3+1)+'</span>'+(m?'<div class="slot-body '+(memberState(id)?'spent':'')+'">'+img(u)+'<div><b>'+escape(u.name)+'</b> '+rankTag(rank(power(u.stats)))+' <small class="skill-role">'+roleLabels[skillRole(u)]+'</small><br>Lv.'+m.level+'　'+linkDirections(u).map(d=>arrows[d]).join('')+(u.link?' · リンク':'')+(memberState(id)?' · '+memberState(id):'')+'<br><small>そうび '+Object.keys(m.gear).length+'/3</small>'+gauge('体力',Math.ceil(u.stats.hp*hpRatio(g,id)),u.stats.hp)+levelGauge(m)+'<button data-action="status" data-value="'+id+'" data-team-id="'+t.id+'">くわしく見る</button>'+'</div></div>':'<div class="empty-slot">あき</div>')+button(m?'なかまを変える':'＋ なかまをえらぶ','pick-member',t.id+':'+i,'team-pick-button primary')+'</div>';
+    return '<div class="slot"><span>'+(i<3?'前 ':'後ろ ')+(i%3+1)+'</span>'+(m?'<div class="slot-body '+(memberState(id)?'spent':'')+'">'+img(u)+'<div><b>'+escape(u.name)+'</b> '+rankTag(rank(power(stats(byId[m.species],m))))+' <small class="skill-role">'+roleLabels[skillRole(u)]+'</small><br>Lv.'+m.level+'　'+linkDirections(u).map(d=>arrows[d]).join('')+(u.link?' · リンク':'')+(memberState(id)?' · '+memberState(id):'')+'<br><small>個人の強さ '+power(stats(byId[m.species],m))+' · そうび '+Object.keys(m.gear).length+'/3</small>'+gauge('体力',Math.ceil(u.stats.hp*hpRatio(g,id)),u.stats.hp)+levelGauge(m)+'<button data-action="status" data-value="'+id+'" data-team-id="'+t.id+'">くわしく見る</button>'+'</div></div>':'<div class="empty-slot">あき</div>')+button(m?'なかまを変える':'＋ なかまをえらぶ','pick-member',t.id+':'+i,'team-pick-button primary')+'</div>';
   }).join('')+'</div></div>';
 }
 // Only transient UI state; no save schema changes.
