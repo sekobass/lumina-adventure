@@ -125,3 +125,21 @@ test('no-training early campaign and measurable training growth',()=>{
   assert(a.cleared>=15);
   assert(b.level>a.level&&b.power>a.power);
 });
+
+
+test('fractional team scroll values do not prevent continuing a saved adventure',()=>{
+  const g=newGame();
+  g.started=true;
+  g.teamScroll=123.5;
+  const restored=parseSave(JSON.stringify(g));
+  assert.equal(restored.teamScroll,124);
+  assert.equal(restored.started,true);
+  assert.deepEqual(restored.members,g.members);
+  assert.deepEqual(restored.teams,g.teams);
+  g.teamScroll=-0.5;
+  assert.equal(parseSave(JSON.stringify(g)).teamScroll,0);
+  delete g.teamScroll;
+  assert.equal(parseSave(JSON.stringify(g)).teamScroll,0);
+  g.coins=-1;
+  assert.throws(()=>parseSave(JSON.stringify(g)));
+});

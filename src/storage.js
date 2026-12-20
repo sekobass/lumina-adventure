@@ -10,7 +10,10 @@ export function parseSave(json) {
   const assert=valid=>{if(!valid) throw new Error('セーブデータの形式が正しくありません。');};
   assert(object(g)&&[1,2].includes(g.version)&&object(g.members)&&object(g.seen)&&object(g.inventory)&&object(g.materials));
   assert(typeof g.started==='boolean'&&typeof g.reduced==='boolean'&&integer(g.unlocked,1,100));
-  for(const key of ['wins','points','coins','teamScroll']) assert(integer(g[key],0,Number.MAX_SAFE_INTEGER));
+  for(const key of ['wins','points','coins']) assert(integer(g[key],0,Number.MAX_SAFE_INTEGER));
+  // Browser zoom and device pixel ratio can yield fractional scrollTop values.
+  // Normalize presentation state without losing game progress.
+  g.teamScroll=Number.isFinite(g.teamScroll)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.round(g.teamScroll))):0;
   for(const key of ['nextTeam','nextMember']) assert(integer(g[key],1,Number.MAX_SAFE_INTEGER-1));
   const gearUse={};
   for(const [id,m] of Object.entries(g.members)) {
