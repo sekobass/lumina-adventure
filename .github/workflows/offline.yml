@@ -32,3 +32,35 @@ jobs:
           name: lumina-offline
           path: dist/offline/
           if-no-files-found: error
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: npm test
+      - run: python -m pip install pyinstaller==6.12.0
+      - name: Prepare game payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force offline/game
+          Copy-Item -Recurse -Path index.html,style.css,src,lumina_assets,design -Destination offline/game
+      - name: Build portable EXE
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name Lumina_Adventure --add-data "offline/game;game" --distpath dist/windows offline/windows-launcher.py
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          $exe = Get-Item dist/windows/Lumina_Adventure.exe
+          if ($exe.Length -lt 1000000) { throw "EXE too small" }
+          Get-FileHash $exe.FullName -Algorithm SHA256
+          Write-Host "Bytes:" $exe.Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumina-windows-x64
+          path: dist/windows/Lumina_Adventure.exe
+          if-no-files-found: error
