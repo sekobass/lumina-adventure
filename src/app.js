@@ -27,7 +27,7 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const img=(m,cls='')=>'<img class="'+cls+'" src="'+art(m.image)+'" alt="'+escape(m.name)+'">';
 const button=(label,action,value='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" data-value="'+escape(value)+'">'+label+'</button>';
 const option=(label,value,selected)=>'<option value="'+escape(value)+'"'+(selected?' selected':'')+'>'+escape(label)+'</option>';
-const version='v0.28';
+const version='v0.29';
 const member=()=>g.members[uid];
 const memberEntries=()=>Object.entries(g.members);
 const rarity=m=>'<span class="stars" aria-label="レア '+m.rarity+'">'+'★'.repeat(m.rarity)+'</span>';
@@ -338,6 +338,7 @@ function openTeamPicker(teamId,slot){
     dialog.querySelector('[data-picker-page="1"]').disabled=pageIndex>=result.pages-1;
     grid.innerHTML=result.items.map(x=>'<button type="button" class="picker-card '+(x.current?'picker-current':'')+'" data-picker-member="'+escape(x.id)+'" aria-pressed="'+x.current+'">'+img(x.s)+'<b>'+escape(x.name)+'</b>'+rarity(x.s)+'<span>Lv.'+x.level+' · '+rankTag(rank(x.power))+' · 強さ '+x.power+'</span><small>'+escape(elementLabels[x.element]??x.element)+' · '+escape(roleLabels[x.role]??x.role)+'</small><small>'+escape(x.id)+(x.favorite?' · ♥':'')+(x.current?' · 選択中':x.assigned?' · 編成済み':' · 未編成')+'</small></button>').join('')||'<p class="picker-empty">見つからなかったよ。絞り込みを変えてね。</p>';
     grid.scrollTop=0;
+    if(dialog.scrollHeight>dialog.clientHeight)dialog.scrollTop=0;
   }
   function choose(id){
     if(id&&!candidates.some(x=>x.id===id))return;
@@ -396,6 +397,7 @@ function openStudyPicker(){
     dialog.querySelector('[data-picker-page="1"]').disabled=pageIndex>=result.pages-1;
     grid.innerHTML=result.items.map(x=>'<div class="study-picker-item"><button type="button" class="picker-card '+(x.current?'picker-current':'')+'" data-picker-member="'+escape(x.id)+'" aria-pressed="'+x.current+'">'+img(x.s)+'<b>'+escape(x.name)+'</b>'+rarity(x.s)+'<span>Lv.'+x.level+' · '+rankTag(rank(x.power))+' · 強さ '+x.power+'</span><small>'+escape(elementLabels[x.element]??x.element)+' · '+escape(roleLabels[x.role]??x.role)+'</small><small>'+escape(x.id)+(x.favorite?' · ♥':'')+(x.current?' · 選択中':x.assigned?' · 編成済み':' · 未編成')+'</small></button><button type="button" class="study-favorite" data-study-favorite="'+escape(x.id)+'" aria-pressed="'+x.favorite+'" aria-label="'+escape(x.name+' お気に入り')+'">'+(x.favorite?'★':'☆')+'</button></div>').join('')||'<p class="picker-empty">見つからなかったよ。絞り込みを変えてね。</p>';
     grid.scrollTop=0;
+    if(dialog.scrollHeight>dialog.clientHeight)dialog.scrollTop=0;
   }
   function choose(id){
     if(!g.members[id]||!candidates.some(x=>x.id===id))return;
