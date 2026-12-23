@@ -678,3 +678,12 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
 .field-footer .party-rank-summary{flex-direction:column}
 .rank-comparison{margin:.35rem 0;padding:.5rem}
 .rank-comparison p{margin:.3rem 0}
+
+/* Study picker: independent favorite toggle; no nested buttons. */
+.study-picker-item{position:relative;min-width:0;min-height:0;display:flex;}
+.study-picker-item .picker-card{width:100%;height:100%;min-width:0;}
+.study-picker-item .study-favorite{position:absolute;top:4px;right:4px;min-width:36px;min-height:36px;padding:3px 6px;font-size:20px;background:#fff8e7;color:#795420;border:1px solid #bda172;border-radius:8px;z-index:1;}
+.study-picker-item .study-favorite[aria-pressed=true]{color:#a65f00;background:#ffebad;}
+.study-selected{display:grid;gap:3px;justify-items:center;overflow-wrap:anywhere;}
+.study-partner .actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.study-partner .actions button{white-space:normal;max-width:100%;}

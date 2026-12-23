@@ -7,6 +7,8 @@ export function pickerRows(candidates, filters={}){
     if(filters.rarity&&filters.rarity!=='all'&&x.rarity!==Number(filters.rarity))return false;
     if(filters.group==='favorite'&&!x.favorite)return false;
     if(filters.group==='unassigned'&&x.assigned)return false;
+    if(filters.group==='active'&&!x.active)return false;
+    if(filters.group?.startsWith('team:')&&!x.teams?.includes(filters.group.slice(5)))return false;
     return !query||[x.name,x.id,x.s?.id].some(v=>String(v??'').normalize('NFKC').toLowerCase().includes(query));
   });
   const tie=(a,b)=>a.name.localeCompare(b.name,'ja')||a.id.localeCompare(b.id);
