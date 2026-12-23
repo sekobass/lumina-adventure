@@ -9,6 +9,10 @@
     "simulate:v3": "node tests/simulate-v3.js",
     "simulate:v4": "node tests/simulate-v4.js",
     "simulate:v5": "node tests/simulate-v5.js",
-    "simulate:v6": "node tests/simulate-v6.js"
+    "simulate:v6": "node tests/simulate-v6.js",
+    "build:offline": "node tools/build-offline.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }
