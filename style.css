@@ -687,3 +687,49 @@ dialog:has(.secret-spin),dialog:has(.summon-reveal.star-6){padding:0;background:
 .study-selected{display:grid;gap:3px;justify-items:center;overflow-wrap:anywhere;}
 .study-partner .actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
 .study-partner .actions button{white-space:normal;max-width:100%;}
+
+/* v0.29 — available CSS viewport, including short laptop screens and browser zoom. */
+.study .study-partner .actions button{min-width:0;overflow-wrap:anywhere}
+.study .study-selected{min-width:0;text-align:center}
+.study-picker-item .picker-card{height:auto;align-self:stretch;padding-top:38px}
+.study-picker-item .study-favorite{min-width:36px;min-height:36px}
+.team-picker-dialog{max-width:calc(100vw - 16px);margin:auto}
+.picker-header>div,.picker-footer>span{min-width:0;overflow-wrap:anywhere}
+.picker-header button,.picker-footer button{flex-shrink:0}
+.picker-grid{min-width:0;grid-template-columns:repeat(auto-fill,minmax(min(135px,100%),1fr));grid-auto-rows:max-content}
+.picker-filters{grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr))}
+@media(max-width:850px), (max-height:650px){
+  .study.screen{height:auto;min-height:100%;display:block;padding:8px}
+  .study .screen-heading{margin-bottom:6px}
+  .study .study-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:8px}
+  .study .study-partner{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:8px;max-height:none;overflow:visible;padding:6px}
+  .study .study-partner img{width:56px;height:56px}
+  .study .study-partner p,.study .study-partner>small{display:none}
+  .study .study-partner .actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+  .study .study-partner .actions button{padding:6px;font-size:.85rem;min-height:40px}
+  .study .study-selected{justify-items:start;text-align:left;gap:0}
+  .study .question:has(.question-body),.study .question-body{display:block}
+  .study .study-content{overflow:visible;scrollbar-gutter:auto}
+  .study .study-fixed-controls{position:sticky;bottom:0;z-index:1;padding:6px 0;background:#fffaf0}
+  .team-picker-dialog{height:auto;max-height:calc(100dvh - 16px);overflow-y:auto;overflow-x:hidden;padding:8px}
+  .team-picker{height:auto;min-height:0;display:block}
+  .picker-header{position:sticky;top:0;background:var(--paper);z-index:3;padding:4px 0}
+  .picker-filters{margin:6px 0;gap:4px}
+  .picker-grid{overflow:visible;display:grid;margin:6px 0}
+  .picker-footer{position:sticky;bottom:0;background:var(--paper);z-index:3;padding:6px 0}
+}
+@media(max-width:520px){
+  .study .study-partner{grid-template-columns:48px minmax(0,1fr)}
+  .study .study-partner img{width:48px;height:48px}
+  .study .study-partner .actions{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto}
+  .study .study-choices{grid-template-columns:1fr}
+  .picker-filters,.picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .picker-filters .picker-query{grid-column:1/-1}
+  .picker-header h2{font-size:1rem}
+}
+@media(max-width:320px){
+  .picker-grid,.picker-filters{grid-template-columns:minmax(0,1fr)}
+  .picker-filters .picker-query{grid-column:1/-1}
+  .study .study-partner .actions{grid-template-columns:minmax(0,1fr)}
+  .picker-footer{flex-wrap:wrap}
+}
